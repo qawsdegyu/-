@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MessageCircle, Phone } from 'lucide-react';
 import { TEACHER_INFO } from '../../data/siteData';
 import { Ext } from '../kit';
 import type { QA } from '../lessons';
@@ -82,6 +83,10 @@ export function Shell({
   children,
   byline,
   toc = true,
+  kicker,
+  media,
+  extra,
+  lesson = false,
 }: {
   ctx: PageCtx;
   crumb: string;
@@ -92,6 +97,14 @@ export function Shell({
   byline?: ReactNode;
   /** فهرس محتويات يُبنى من عناوين h2 */
   toc?: boolean;
+  /** سطر صغير فوق العنوان */
+  kicker?: ReactNode;
+  /** فيديو أو صورة بجانب العنوان */
+  media?: ReactNode;
+  /** أرقام وأزرار تحت الإجابة */
+  extra?: ReactNode;
+  /** صفحة درس: عرض كامل مع شريط جانبي */
+  lesson?: boolean;
 }) {
   const { root } = ctx;
   return (
@@ -114,39 +127,57 @@ export function Shell({
               </a>
             ))}
           </nav>
+          <a href={TEACHER_INFO.phoneTel} className="btn btn-gold doc-nav-call">
+            <Phone size={16} aria-hidden="true" />
+            <span dir="ltr">{TEACHER_INFO.phone}</span>
+          </a>
         </div>
+        <div className="doc-progress" aria-hidden="true" />
       </header>
 
-      <main id="content" className="doc">
-        <div className="container doc-container">
-          <nav className="doc-crumbs" aria-label="مسار الصفحة">
-            <a href={root}>الرئيسية</a>
-            {parents.map(([name, path]) => (
-              <span key={path}>
-                <span aria-hidden="true">‹ </span>
-                <a href={root + path}>{name}</a>
-              </span>
-            ))}
-            <span aria-hidden="true">‹</span>
-            <span aria-current="page">{crumb}</span>
-          </nav>
-          <article>
-            <h1>{h1}</h1>
-            <p className="doc-byline">
-              {byline} آخر تحديث: <time dateTime={ctx.updated}>{ctx.updatedLabel}</time>
-            </p>
-            <p className="doc-answer">{answer}</p>
+      <main id="content" className={lesson ? 'doc doc-lesson' : 'doc'}>
+        <article>
+          <header className="hero-stage doc-hero">
+            <div className="hero-architectural-grid" />
+            <div className={media ? 'container doc-hero-inner has-media' : 'container doc-hero-inner'}>
+              <div>
+                <nav className="doc-crumbs" aria-label="مسار الصفحة">
+                  <a href={root}>الرئيسية</a>
+                  {parents.map(([name, path]) => (
+                    <span key={path}>
+                      <span aria-hidden="true">‹ </span>
+                      <a href={root + path}>{name}</a>
+                    </span>
+                  ))}
+                  <span aria-hidden="true">‹</span>
+                  <span aria-current="page">{crumb}</span>
+                </nav>
+                {kicker && <p className="hero-kicker">{kicker}</p>}
+                <h1>{h1}</h1>
+                <p className="doc-answer">{answer}</p>
+                {extra}
+                <p className="doc-byline">
+                  {byline} آخر تحديث: <time dateTime={ctx.updated}>{ctx.updatedLabel}</time>
+                </p>
+              </div>
+              {media}
+            </div>
+          </header>
+          <div className="container doc-container">
             {toc && <div data-toc="" />}
             {children}
-          </article>
+          </div>
+        </article>
 
-          <aside className="doc-teacher" aria-label="عن الأستاذ">
+        <div className="container doc-container doc-after">
+          <aside className="concierge-banner doc-teacher" aria-label="عن الأستاذ">
             <img
               src={asset(root, TEACHER_INFO.portraitJoAcademy)}
               alt={TEACHER_INFO.name}
               width={96}
               height={96}
               loading="lazy"
+              className="cv-avatar-img"
             />
             <div>
               <p className="doc-teacher-name">{TEACHER_INFO.name}</p>
@@ -154,12 +185,13 @@ export function Shell({
                 يدرّس الثقافة المالية والمحاسبة للتوجيهي منذ {TEACHER_INFO.experienceYears} عاماً، عبر جو
                 أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.
               </p>
-              <div className="doc-actions">
-                <Ext href={TEACHER_INFO.whatsappDirect} className="btn btn-gold">
-                  اسأل الأستاذ عبر واتساب
-                </Ext>
-                <Share ctx={ctx} text={h1} />
-              </div>
+            </div>
+            <div className="doc-actions">
+              <Ext href={TEACHER_INFO.whatsappDirect} className="btn btn-gold">
+                <MessageCircle size={17} aria-hidden="true" />
+                اسأل الأستاذ عبر واتساب
+              </Ext>
+              <Share ctx={ctx} text={h1} />
             </div>
           </aside>
         </div>

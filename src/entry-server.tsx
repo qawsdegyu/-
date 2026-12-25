@@ -80,7 +80,8 @@ function withToc(html: string): string {
   const list = items.map(([id, text]) => `<li><a href="#${id}">${text}</a></li>`).join('');
   const toc =
     items.length >= 4 ? `<details class="doc-toc"><summary>محتويات الصفحة</summary><ol>${list}</ol></details>` : '';
-  return out.replace(/<div data-toc=""><\/div>/, () => toc);
+  const side = `<nav class="lesson-toc" aria-label="محتويات الدرس"><p>محتويات الدرس</p><ol>${list}</ol></nav>`;
+  return out.replace('<div data-toc=""></div>', () => toc).replace('<div data-toc="side"></div>', () => side);
 }
 
 export function render({ config, dates, assets }: RenderInput) {
