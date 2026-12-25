@@ -1,0 +1,99 @@
+// محتوى الموقع والحاسبات: أي خطأ هنا يصل إلى الطالب، لذلك يمنع النشر
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { GLOSSARY } from '../src/seo/glossary.ts';
+import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
+import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
+import { DRILLS, DRILL_ACCOUNTS } from '../src/tools/journalData.ts';
+import { parseNumber } from '../src/tools/number.ts';
+import { computeRatios, conflicts } from '../src/tools/ratiosCore.ts';
+import { build, guessKind } from '../src/tools/statementsCore.ts';
+import { readJson } from '../automation/lib.mjs';
+
+test('بنك الأسئلة: 8 أسئلة لكل درس، وأربعة خيارات مختلفة، وإجابة صحيحة', () => {
+  for (const l of LESSON_INDEX) assert.equal(questionsOf(l.key).length, 8, l.name);
+  assert.equal(new Set(QUESTIONS.map((x) => x.q)).size, QUESTIONS.length, 'سؤال مكرر');
+  for (const x of QUESTIONS) {
+    assert.equal(new Set(x.options).size, LETTERS.length, x.q);
+    assert.ok(x.options[x.answer] && x.why, x.q);
+  }
+});
+
+test('الإجابات الصحيحة موزعة على الحروف الأربعة', () => {
+  for (let i = 0; i < 4; i++) {
+    const share = QUESTIONS.filter((x) => x.answer === i).length / QUESTIONS.length;
+    assert.ok(share > 0.12 && share < 0.4, `الحرف ${LETTERS[i]}: ${share}`);
+  }
+});
+
+test('القاموس: لا تكرار، وكل مصطلح مربوط بدرس موجود', () => {
+  const keys = new Set(LESSON_INDEX.map((l) => l.key));
+  assert.equal(new Set(GLOSSARY.map((t) => t.ar)).size, GLOSSARY.length);
+  for (const t of GLOSSARY) assert.ok(t.en && t.def && keys.has(t.lesson), t.ar);
+});
+
+test('مدرّب القيود: حسابان مختلفان ومعروفان لكل عملية', () => {
+  for (const d of DRILLS) {
+    assert.ok(d.text.includes('{n}') && d.debit !== d.credit, d.text);
+    assert.ok(DRILL_ACCOUNTS.includes(d.debit) && DRILL_ACCOUNTS.includes(d.credit), d.text);
+    assert.ok(d.range[0] < d.range[1], d.text);
+  }
+});
+
+test('قراءة الأرقام العربية والسالبة', () => {
+  assert.equal(parseNumber('٤٬٥٠٠'), 4500);
+  assert.equal(parseNumber('4,500.5'), 4500.5);
+  assert.equal(parseNumber('(600)'), -600);
+  assert.equal(parseNumber('١٢٫٥'), 12.5);
+  assert.equal(parseNumber('abc'), undefined);
+  assert.equal(parseNumber(''), undefined);
+});
+
+test('النسب المالية', () => {
+  const input = { currentAssets: 90000, currentLiabilities: 45000, totalAssets: 240000, totalDebt: 90000, equity: 150000, revenue: 200000, netIncome: 30000 };
+  const values = Object.fromEntries(computeRatios(input).map((r) => [r.def.id, r.value]));
+  assert.deepEqual(values, { current: 2, npm: 15, roa: 12.5, roe: 20, de: 60, da: 37.5 });
+  assert.deepEqual(conflicts(input), []);
+  assert.equal(conflicts({ ...input, equity: 100000 }).length, 1);
+  assert.equal(computeRatios({ netIncome: 5, revenue: 0 }).find((r) => r.def.id === 'npm').value, undefined);
+});
+
+test('القوائم المالية متوازنة في الربح والخسارة', () => {
+  const rows = (salaries) => [
+    { name: 'البنك', kind: 'currentAsset', amount: 23600 - salaries },
+    { name: 'رأس المال', kind: 'capital', amount: 20000 },
+    { name: 'إيرادات', kind: 'revenue', amount: 3000 },
+    { name: 'دائنون', kind: 'currentLiability', amount: 1000 },
+    { name: 'رواتب', kind: 'expense', amount: salaries },
+    { name: 'مسحوبات', kind: 'drawings', amount: 400 },
+  ];
+  for (const [salaries, income] of [[900, 2100], [5000, -2000]]) {
+    const r = build(rows(salaries));
+    assert.ok(r.balanced);
+    assert.equal(r.netIncome, income);
+    assert.equal(r.totalAssets, r.totalLiabilities + r.equity);
+    for (const c of r.closing) {
+      const total = (side) => side.reduce((s, l) => s + l.amount, 0);
+      assert.equal(total(c.debit), total(c.credit), c.title);
+    }
+  }
+  assert.equal(build([]).balanced, false);
+  assert.equal(guessKind('مصروف الرواتب'), 'expense');
+  assert.equal(guessKind('المسحوبات الشخصية'), 'drawings');
+});
+
+test('ملفات البيانات صالحة', async () => {
+  const { videos } = await readJson('data/videos.json');
+  assert.ok(videos.length >= 16);
+  assert.equal(new Set(videos.map((v) => v.id)).size, videos.length);
+  const keys = new Set(LESSON_INDEX.map((l) => l.key));
+  for (const v of videos) {
+    assert.match(v.id, /^[\w-]{11}$/);
+    assert.ok(v.title && v.description && !Number.isNaN(Date.parse(v.published)), v.id);
+    assert.ok(v.duration === undefined || /^PT(\d+H)?(\d+M)?(\d+S)?$/.test(v.duration), v.id);
+    assert.ok(['foundation', 'full', 'summary', 'worksheet', 'review'].includes(v.kind), v.id);
+    for (const k of v.lessons) assert.ok(keys.has(k) || /^s2u[4-7]l\d$/.test(k), `${v.id}: ${k}`);
+  }
+  const jo = await readJson('data/joacademy.json');
+  for (const [id, c] of Object.entries(jo.courses)) assert.match(c.duration, /^\d+:\d\d$/, id);
+});

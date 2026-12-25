@@ -1,0 +1,183 @@
+{
+  "channel": {
+    "id": "UCBz-FrX6MaUu4zawFlbTnfQ",
+    "url": "https://www.youtube.com/@mukhtaryassen87"
+  },
+  "videos": [
+    {
+      "id": "yLgW-YP30fg",
+      "title": "مقدمة المادة لجيل 2009",
+      "kind": "foundation",
+      "lessons": [],
+      "published": "2026-08-15T04:00:28-07:00",
+      "duration": "PT19M19S",
+      "description": "تعريف بمادة الثقافة المالية لجيل 2009 وما يحتاجه الطالب قبل بداية الوحدة الأولى."
+    },
+    {
+      "id": "QjlpJL_S3PQ",
+      "title": "الحصة التأسيسية الأولى",
+      "kind": "foundation",
+      "lessons": [],
+      "published": "2026-08-17T09:40:41-07:00",
+      "duration": "PT27M2S",
+      "description": "الحصة الأولى من التأسيس في الثقافة المالية لطلبة جيل 2009."
+    },
+    {
+      "id": "RpUvC6yA2Iw",
+      "title": "الحصة التأسيسية الثانية",
+      "kind": "foundation",
+      "lessons": [],
+      "published": "2026-08-19T10:11:45-07:00",
+      "duration": "PT15M6S",
+      "description": "الحصة الثانية من التأسيس في الثقافة المالية لطلبة جيل 2009."
+    },
+    {
+      "id": "k6HDyOw8A_w",
+      "title": "الحصة التأسيسية الثالثة",
+      "kind": "foundation",
+      "lessons": [],
+      "published": "2026-08-26T04:00:06-07:00",
+      "duration": "PT32M15S",
+      "description": "الحصة الثالثة من التأسيس في الثقافة المالية لطلبة جيل 2009."
+    },
+    {
+      "id": "ElDZq7Pv3cA",
+      "title": "شرح الدرس الأول: الدورة المحاسبية",
+      "kind": "full",
+      "lessons": [
+        "l1"
+      ],
+      "published": "2026-09-02T01:14:57-07:00",
+      "duration": "PT47M13S",
+      "description": "حصة كاملة في شرح الدورة المحاسبية، الدرس الأول من الوحدة الأولى."
+    },
+    {
+      "id": "dJTHEDMbpDc",
+      "title": "ملخص الدرس الأول: الدورة المحاسبية",
+      "kind": "summary",
+      "lessons": [
+        "l1"
+      ],
+      "published": "2026-09-20T06:00:20-07:00",
+      "duration": "PT12M18S",
+      "description": "خلاصة مراحل الدورة المحاسبية والمفاهيم الأساسية في الدرس الأول."
+    },
+    {
+      "id": "q0u4sYzkJdE",
+      "title": "شرح القيد المزدوج: الجزء الخامس",
+      "kind": "full",
+      "lessons": [
+        "l2"
+      ],
+      "published": "2026-09-14T03:46:50-07:00",
+      "duration": "PT41M27S",
+      "description": "الجزء الخامس من شرح نظرية القيد المزدوج مع تطبيقات على العمليات المالية."
+    },
+    {
+      "id": "-l37AwkfbGQ",
+      "title": "حل ورقة عمل القيد المزدوج",
+      "kind": "worksheet",
+      "lessons": [
+        "l2"
+      ],
+      "published": "2026-09-16T06:00:16-07:00",
+      "duration": "PT25M47S",
+      "description": "حل ورقة عمل الدرس الثاني خطوة بخطوة."
+    },
+    {
+      "id": "_l2NF3QAIng",
+      "title": "ملخص الدرس الثاني: القيد المزدوج",
+      "kind": "summary",
+      "lessons": [
+        "l2"
+      ],
+      "published": "2026-09-28T06:00:08-07:00",
+      "duration": "PT13M51S",
+      "description": "شرح مركز لقاعدة القيد المزدوج وتحديد المدين والدائن."
+    },
+    {
+      "id": "azh-8838atc",
+      "title": "ملخص الدرس الثالث: القيود المحاسبية",
+      "kind": "summary",
+      "lessons": [
+        "l3"
+      ],
+      "published": "2026-10-03T05:00:18-07:00",
+      "duration": "PT7M38S",
+      "description": "تطبيقات سريعة على كتابة القيود المحاسبية البسيطة والمركبة."
+    },
+    {
+      "id": "nHw1giicCKw",
+      "title": "مراجعة الدروس الثاني والثالث والرابع",
+      "kind": "review",
+      "lessons": [
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "published": "2026-09-24T04:47:33-07:00",
+      "duration": "PT41M44S",
+      "description": "مراجعة تربط القيد المزدوج والقيود المحاسبية ودفتر اليومية."
+    },
+    {
+      "id": "9SbtocIfBt0",
+      "title": "مراجعة الوحدة الأولى كاملة",
+      "kind": "review",
+      "lessons": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6"
+      ],
+      "published": "2026-10-19T06:59:58-07:00",
+      "duration": "PT55M5S",
+      "description": "مراجعة كل دروس الوحدة الأولى: الدورة المحاسبية في المؤسسات الخدمية."
+    },
+    {
+      "id": "-2jHIQBssGg",
+      "title": "ملخص الدرس السادس: ميزان المراجعة",
+      "kind": "summary",
+      "lessons": [
+        "l6"
+      ],
+      "published": "2026-10-31T07:36:37-07:00",
+      "duration": "PT3M40S",
+      "description": "أهم أفكار ميزان المراجعة في أقل من أربع دقائق."
+    },
+    {
+      "id": "SaUxyA-QxWs",
+      "title": "ملخص القوائم المالية",
+      "kind": "summary",
+      "lessons": [
+        "u2l1"
+      ],
+      "published": "2026-11-14T07:13:01-08:00",
+      "duration": "PT3M40S",
+      "description": "أهم أفكار درس القوائم المالية في أقل من أربع دقائق."
+    },
+    {
+      "id": "nMaWQqvPB-I",
+      "title": "حل ورقة عمل القوائم المالية",
+      "kind": "worksheet",
+      "lessons": [
+        "u2l1"
+      ],
+      "published": "2026-11-02T04:55:41-08:00",
+      "duration": "PT26M35S",
+      "description": "حل ورقة عمل القوائم المالية خطوة بخطوة."
+    },
+    {
+      "id": "L8dbKntIC2E",
+      "title": "شرح الأصول المالية: الجزء الأول",
+      "kind": "full",
+      "lessons": [
+        "u3l2"
+      ],
+      "published": "2026-12-06T02:34:40-08:00",
+      "duration": "PT19M54S",
+      "description": "الجزء الأول من شرح درس الأصول المالية في الوحدة الثالثة."
+    }
+  ]
+}

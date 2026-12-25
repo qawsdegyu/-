@@ -1,0 +1,106 @@
+import {
+  JO_ACADEMY_COURSES,
+  JO_COURSES_COUNT,
+  ONLINE_EXAMS,
+  TEACHER_INFO,
+  courseHours,
+  coursePrice,
+  jod,
+} from '../../data/siteData';
+import { Ext, Table } from '../kit';
+import type { QA } from '../lessons';
+import { Faq, Shell } from './Shell';
+import type { PageCtx } from './types';
+
+const recorded = jod(coursePrice('c-recorded-1-2009'));
+const live = jod(coursePrice('c-interactive-1-2009'));
+const old = jod(coursePrice('c-takmeeli-2008-1'));
+
+export const JO = {
+  title: 'مختار ياسين على جو أكاديمي: دورات الثقافة المالية وأسعارها',
+  description:
+    'دورات الأستاذ مختار ياسين في الثقافة المالية على منصة جو أكاديمي: الأسعار والمدد والفرق بين التفاعلي والمسجل والتكميلي، والدورة التأسيسية المجانية.',
+  h1: 'دورات الثقافة المالية مع مختار ياسين على جو أكاديمي',
+  answer: `يقدّم الأستاذ مختار ياسين الثقافة المالية للتوجيهي على منصة جو أكاديمي. لجيل 2009 دورة تأسيسية مجانية، ودورة مسجلة سعرها ${recorded} ودورة تفاعلية سعرها ${live} لكل فصل، ولجيل 2008 دورات تكميلي سعرها ${old}.`,
+  faq: [
+    {
+      q: 'هل دورة مختار ياسين التأسيسية على جو أكاديمي مجانية؟',
+      a: `نعم، الدورة التأسيسية لجيل 2009 سعرها 0 دينار ومدتها ${courseHours('c-foundation-2009')} ساعة.`,
+    },
+    {
+      q: 'ما الفرق بين الدورة التفاعلية والدورة المسجلة؟',
+      a: `المسجلة تشاهدها في أي وقت وسعرها ${recorded} للفصل. التفاعلية تحمل على المنصة وسم 6G وسعرها ${live} للفصل.`,
+    },
+    {
+      q: 'هل هذا موقع جو أكاديمي الرسمي؟',
+      a: 'لا، هذا موقع الأستاذ مختار ياسين. التسجيل والدفع يتمان على موقع جو أكاديمي نفسه.',
+    },
+  ] as QA[],
+};
+
+export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
+  const { root } = ctx;
+  return (
+    <Shell ctx={ctx} crumb="دورات جو أكاديمي" h1={JO.h1} answer={JO.answer}>
+      <h2>كم سعر كل دورة وكم مدتها؟</h2>
+      <Table
+        caption={`دورات مختار ياسين المختارة على جو أكاديمي (${ctx.updatedLabel})`}
+        head={['الدورة', 'النوع', 'المدة', 'السعر']}
+        rows={JO_ACADEMY_COURSES.map((c) => [
+          <Ext href={c.url}>{c.title}</Ext>,
+          c.badge,
+          <span data-live="">{c.duration}</span>,
+          c.price,
+        ])}
+      />
+      <p>
+        دورات الفصل الثاني ما زالت تُضاف إليها الحصص، فمدتها ستزيد. الأسعار قد تتغير، والسعر المعتمد هو الظاهر
+        على <Ext href={TEACHER_INFO.joAcademyProfile}>صفحة الأستاذ في جو أكاديمي</Ext>، وفيها كل دوراته، وعددها{' '}
+        {JO_COURSES_COUNT}.
+      </p>
+
+      <h2>أي دورة تناسبك؟</h2>
+      <ul>
+        <li>
+          <strong>لم تبدأ بعد:</strong> جرّب الدورة التأسيسية المجانية أولاً.
+        </li>
+        <li>
+          <strong>تريد الدراسة بحسب وقتك:</strong> الدورة المسجلة.
+        </li>
+        <li>
+          <strong>تفضّل التفاعل أثناء الشرح:</strong> الدورة التفاعلية.
+        </li>
+        <li>
+          <strong>جيل 2008 وتعيد المادة:</strong> دورات التكميلي، ومنها نسخة مكثفة.
+        </li>
+        <li>
+          <strong>مدرستك مشتركة ببرنامج المدارس:</strong> دورة المدارس بتفعيل البطاقة.
+        </li>
+      </ul>
+
+      <h2>كيف تسجّل؟</h2>
+      <ol>
+        <li>افتح الدورة من الجدول أعلاه.</li>
+        <li>سجّل الدخول إلى حسابك على جو أكاديمي أو أنشئ حساباً.</li>
+        <li>اختر الشراء، أو «احصل على الدورة مجاناً» للدورة التأسيسية.</li>
+      </ol>
+
+      <h2>امتحانات إلكترونية على جو أكاديمي</h2>
+      <ul>
+        {ONLINE_EXAMS.map((e) => (
+          <li key={e.id}>
+            <Ext href={e.url}>
+              {e.title}: {e.topic}
+            </Ext>
+          </li>
+        ))}
+      </ul>
+      <p>
+        قبل الامتحان راجع <a href={`${root}financial-literacy/#lessons`}>شرح الدروس</a> أو{' '}
+        <a href={`${root}summaries/unit-1/`}>ملخص الوحدة الأولى</a>.
+      </p>
+
+      <Faq items={JO.faq} />
+    </Shell>
+  );
+}

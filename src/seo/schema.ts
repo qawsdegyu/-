@@ -1,0 +1,185 @@
+import { JO_ACADEMY_COURSES, SCHOOLS, TEACHER_INFO, coursePrice } from '../data/siteData';
+import type { Video } from '../data/videos';
+import type { Term } from './glossary';
+import type { QA } from './lessons';
+import type { PageDef, PageMeta } from './pages/types';
+
+export type Node = Record<string, unknown>;
+
+const JO: Node = { '@type': 'EducationalOrganization', name: 'جو أكاديمي', alternateName: 'Jo Academy', url: 'https://www.joacademy.com' };
+const LEVEL = 'الصف الثاني عشر (التوجيهي الأردني)';
+
+/** 28:56 ← PT28H56M */
+const workload = (duration: string) => {
+  const [h, m] = duration.match(/\d+/g) ?? [];
+  return `PT${Number(h)}H${Number(m)}M`;
+};
+
+export function createSchema(site: string) {
+  const abs = (path: string) => `${site}/${path.replace(/^\.?\//, '')}`;
+  const personId = abs('#person');
+  const siteId = abs('#website');
+  const pageId = (path: string) => `${abs(path)}#webpage`;
+  const byPerson = { '@id': personId };
+
+  const person: Node = {
+    '@type': 'Person',
+    '@id': personId,
+    name: TEACHER_INFO.shortName,
+    honorificPrefix: 'الأستاذ',
+    alternateName: ['الأستاذ مختار ياسين', 'أ. مختار ياسين', 'Mukhtar Yassin', 'Mukhtar Yassen', 'Mukhtar Yaseen'],
+    jobTitle: ['معلم الثقافة المالية والمحاسبة للتوجيهي', TEACHER_INFO.nccdRole],
+    description: `معلم الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن بخبرة ${TEACHER_INFO.experienceYears} عاماً، عبر منصة جو أكاديمي والمدارس الخاصة.`,
+    url: abs(''),
+    image: abs('images/teacher-portrait.jpg'),
+    telephone: '+962796169709',
+    knowsLanguage: 'ar',
+    knowsAbout: ['الثقافة المالية', 'المحاسبة', 'الدورة المحاسبية', 'القيد المزدوج', 'القوائم المالية', 'النسب المالية', 'التوجيهي الأردني'],
+    worksFor: [
+      { '@type': 'Organization', name: 'المركز الوطني لتطوير المناهج', alternateName: 'National Center for Curriculum Development (NCCD)', url: 'https://www.nccd.gov.jo' },
+      JO,
+      ...SCHOOLS.map((s) => ({ '@type': 'School', name: s.name, address: { '@type': 'PostalAddress', addressCountry: 'JO' } })),
+    ],
+    sameAs: [
+      TEACHER_INFO.joAcademyProfile,
+      'https://www.youtube.com/@mukhtaryassen87',
+      'https://www.instagram.com/mukhtar_yassen',
+      'https://www.threads.com/@mukhtar_yassen',
+      'https://www.facebook.com/share/1EipPwH5ga/',
+    ],
+  };
+
+  const website: Node = {
+    '@type': 'WebSite',
+    '@id': siteId,
+    url: abs(''),
+    name: TEACHER_INFO.name,
+    alternateName: ['مختار ياسين', 'Mukhtar Yassin'],
+    inLanguage: 'ar-JO',
+    publisher: byPerson,
+  };
+
+  const faq = (items: QA[], path: string, lang: string): Node => ({
+    '@type': 'FAQPage',
+    '@id': `${abs(path)}#faq`,
+    inLanguage: lang,
+    isPartOf: { '@id': pageId(path) },
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+
+  const crumbs = (page: PageDef): Node => ({
+    '@type': 'BreadcrumbList',
+    '@id': `${abs(page.path)}#breadcrumb`,
+    itemListElement: [[page.lang === 'en' ? 'Home' : 'الرئيسية', ''], ...(page.parents ?? []), [page.label, page.path]].map(
+      ([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })
+    ),
+  });
+
+  const webPage = (page: PageDef, meta: PageMeta, image: string): Node => ({
+    '@type': page.schemaType ?? 'WebPage',
+    '@id': pageId(page.path),
+    url: abs(page.path),
+    name: page.title,
+    description: page.description,
+    inLanguage: page.lang ?? 'ar-JO',
+    isPartOf: { '@id': siteId },
+    about: byPerson,
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) },
+    datePublished: meta.published,
+    dateModified: meta.modified,
+    ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
+    ...(page.schemaType === 'ProfilePage' ? { mainEntity: byPerson } : {}),
+    // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
+    ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
+  });
+
+  const video = (v: Video): Node => ({
+    '@type': 'VideoObject',
+    name: `${v.title} مع الأستاذ مختار ياسين`,
+    description: v.description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    uploadDate: v.published,
+    duration: v.duration,
+    inLanguage: 'ar',
+    creator: byPerson,
+  });
+
+  /** شرح أو ملخص أو أسئلة: مادة تعليمية مجانية */
+  const learning = (
+    page: PageDef,
+    meta: PageMeta,
+    o: { type: string; teaches: string[]; image: string; article?: boolean }
+  ): Node => ({
+    '@type': o.article ? ['Article', 'LearningResource'] : 'LearningResource',
+    '@id': `${abs(page.path)}#content`,
+    ...(o.article ? { headline: page.title } : {}),
+    name: page.title,
+    description: page.description,
+    inLanguage: 'ar-JO',
+    educationalLevel: LEVEL,
+    learningResourceType: o.type,
+    teaches: o.teaches,
+    isAccessibleForFree: true,
+    image: abs(o.image),
+    mainEntityOfPage: { '@id': pageId(page.path) },
+    publisher: byPerson,
+    datePublished: meta.published,
+    dateModified: meta.modified,
+  });
+
+  const app = (page: PageDef): Node => ({
+    '@type': 'WebApplication',
+    '@id': `${abs(page.path)}#app`,
+    name: page.label,
+    description: page.description,
+    url: abs(page.path),
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: 'ar-JO',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'JOD' },
+    publisher: byPerson,
+  });
+
+  const terms = (page: PageDef, list: Term[]): Node => ({
+    '@type': 'DefinedTermSet',
+    '@id': `${abs(page.path)}#terms`,
+    name: page.label,
+    inLanguage: ['ar', 'en'],
+    hasDefinedTerm: list.map((t) => ({ '@type': 'DefinedTerm', name: t.ar, alternateName: t.en, description: t.def })),
+  });
+
+  const courses = (): Node[] =>
+    JO_ACADEMY_COURSES.map((c) => {
+      // دورة المدارس بلا سعر معلن: تُفتح ببطاقة
+      const price = c.id === 'c-schools-2009' ? undefined : coursePrice(c.id);
+      return {
+        '@type': 'Course',
+        name: c.title,
+        description: `${c.title} مع الأستاذ مختار ياسين على منصة جو أكاديمي.`,
+        url: c.url,
+        inLanguage: 'ar',
+        provider: JO,
+        ...(price !== undefined && {
+          isAccessibleForFree: price === 0,
+          offers: { '@type': 'Offer', category: price === 0 ? 'Free' : 'Paid', price, priceCurrency: 'JOD', url: c.url },
+        }),
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'Online',
+          courseWorkload: workload(c.duration),
+          instructor: byPerson,
+        },
+      };
+    });
+
+  return { abs, person, website, faq, crumbs, webPage, video, learning, app, terms, courses };
+}
+
+export type Schema = ReturnType<typeof createSchema>;

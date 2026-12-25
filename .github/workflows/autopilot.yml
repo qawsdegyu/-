@@ -1,0 +1,66 @@
+name: التشغيل اليومي
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 6:17 صباحاً بتوقيت عمّان
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+
+      - name: تحديث البيانات والاختبار والبناء
+        run: node automation/autopilot.mjs prepare
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: الإرسال والمراقبة والتقرير
+        id: publish
+        continue-on-error: true
+        run: node automation/autopilot.mjs publish
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: حفظ الحالة
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "تحديث يومي للبيانات" && git pull --rebase && git push; }
+
+      # فشل هذه الخطوة يجعل GitHub يرسل بريداً لصاحب المستودع
+      - name: تنبيه عند وجود مشكلة
+        if: steps.publish.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,646 @@
+import joData from '../../data/joacademy.json';
+
+export interface WorksheetItem {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  lessonTag: string;
+  lessonKeys: string[];
+  unit: string;
+  url: string;
+}
+
+export interface ExamItem {
+  id: string;
+  lessonNumber: string;
+  lessonKey: string;
+  title: string;
+  topic: string;
+  platform: string;
+  url: string;
+}
+
+export interface VideoSummaryItem {
+  id: string;
+  youtubeId: string;
+  title: string;
+  lessonTag: string;
+  lessonKeys: string[];
+  description: string;
+  thumbnail: string;
+  url: string;
+}
+
+export interface CourseItem {
+  id: string;
+  title: string;
+  category: '2009' | 'takhassus' | 'takmeeli';
+  badge: string;
+  duration: string;
+  price: string;
+  isFree?: boolean;
+  isFeatured?: boolean;
+  cover: string;
+  url: string;
+}
+
+export interface SocialChannel {
+  id: string;
+  name: string;
+  handle: string;
+  description: string;
+  ctaLabel: string;
+  url: string;
+  brandColor: string;
+  accentBg: string;
+}
+
+export interface CareerMilestone {
+  id: string;
+  period: string;
+  title: string;
+  place: string;
+  description: string;
+}
+
+export interface MethodologyPillar {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  category: 'profile' | 'curriculum' | 'bag' | 'enrollment';
+  question: string;
+  directAnswer: string;
+  supportingFact: string;
+}
+
+export interface VerifiedFactRow {
+  term: string;
+  detail: string;
+}
+
+/** أرقام تتغير مع الوقت، ويحدّثها automation/sync-joacademy.mjs من صفحة الأستاذ على جو أكاديمي */
+const JO_FOLLOWERS = joData.followers.toLocaleString('en-US');
+export const JO_COURSES_COUNT = joData.coursesCount;
+const joCourse = (id: string) =>
+  (joData.courses as Record<string, { url: string; price?: number; duration: string; growing?: boolean }>)[id];
+
+/** 60 ← «60 ديناراً» بحسب قاعدة العدد */
+export function jod(n: number) {
+  if (n >= 3 && n <= 10) return `${n} دنانير`;
+  if (n >= 11 && n <= 99) return `${n} ديناراً`;
+  return `${n} دينار`;
+}
+export const coursePrice = (id: string) => joCourse(id).price ?? 0;
+export const courseHours = (id: string) => joCourse(id).duration;
+
+export const TEACHER_INFO = {
+  name: 'الأستاذ مختار ياسين',
+  shortName: 'مختار ياسين',
+  monogram: 'م ي',
+  headline: 'أستاذ الثقافة المالية والمحاسبة للتوجيهي',
+  nccdRole: 'مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج',
+  luxuryTagline: '١٧ عاماً في صناعة أوائل المملكة وبناء التفوق المحاسبي والمالي',
+  badge: 'السيرة التنفيذية والحقيبة الإلكترونية • توجيهي 2009 / 2008',
+  experienceYears: 17,
+  topRankStudents: '+100',
+  fullMarkStudents: '+2,000',
+  joAcademyFollowers: `${JO_FOLLOWERS}+`,
+  quote:
+    '«العلامة الكاملة في الثقافة المالية ليست صدفة؛ بل هي نتيجة فهم عميق للأساس المحاسبي، وتدريب ذكي يربط القاعدة بالتطبيق الوزاري.»',
+  bioMain:
+    'مسيرة تعليمية رائدة تمتد لـ 17 عاماً في تدريس مبحثي الثقافة المالية والمحاسبة لطلبة التوجيهي في المملكة الأردنية الهاشمية، ويعمل مدققاً لمنهاج الثقافة المالية في المركز الوطني لتطوير المناهج، كما تنقّل بين أعرق المراكز الثقافية والمدارس الخاصة، ويواصل عطاءه التعليمي عبر منصة جو أكاديمي.',
+  bioSecondary:
+    'اقترن اسمه سنوياً بقوائم الشرف والتميز؛ حيث خرّج أكثر من 100 طالب من أوائل المملكة، وأكثر من 2,000 طالب وطالبة نالوا العلامة الكاملة في مبحث الثقافة المالية.',
+  phone: '0796169709',
+  phoneTel: 'tel:0796169709',
+  whatsappDirect: 'https://wa.me/962796169709',
+  whatsappCommunity: 'https://chat.whatsapp.com/EpyLgpXVFUH5RlrYobdRd4',
+  joAcademyProfile: joData.teacherUrl,
+  portraitHero: './images/teacher-portrait.webp',
+  portraitJoAcademy: './images/teacher-avatar.webp',
+};
+
+export const CAREER_MILESTONES: CareerMilestone[] = [
+  {
+    id: 'm-nccd',
+    period: 'اعتماد وتطوير المناهج الوطنية',
+    title: 'مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج',
+    place: 'المركز الوطني لتطوير المناهج — المملكة الأردنية الهاشمية',
+    description:
+      'تدقيق ومراجعة منهاج الثقافة المالية المعتمد لطلبة الثانوية العامة، لضمان الدقة العلمية والمنهجية المحاسبية وربط المخرجات التعليمية باحتياجات الطلبة.',
+  },
+  {
+    id: 'm1',
+    period: '١٧ عاماً من الخبرة الميدانية',
+    title: 'تأسيس أجيال التوجيهي في كبرى المراكز الثقافية',
+    place: 'المراكز الثقافية والتعليمية — عمّان والمحافظات',
+    description:
+      'خبرة عميقة في تبسيط مفاهيم المحاسبة والعمليات المالية وتحويل المسائل المعقدة إلى خطوات واضحة تناسب مختلف المستويات.',
+  },
+  {
+    id: 'm2',
+    period: 'التدريس المدرسي النخبوي',
+    title: 'معلم الثقافة المالية والمحاسبة في أبرز المدارس الخاصة',
+    place: 'مدارس سكاي الوطنية • مدارس ألفا الدولية • مدارس الشوف الدولية',
+    description:
+      'قيادة المسار الأكاديمي لطلبة حقل الأعمال وطلبة حقل اللغات والقانون عبر متابعة دقيقة، أوراق عمل نوعية، وتقييم مستمر.',
+  },
+  {
+    id: 'm3',
+    period: 'التعليم الرقمي التفاعلي',
+    title: 'محاضر معتمد عبر منصة جو أكاديمي',
+    place: `منصة جو أكاديمي • +${JO_FOLLOWERS} متابع و${JO_COURSES_COUNT} دورة متخصصة`,
+    description:
+      'تقديم دورات تأسيسية مجانية، وحصص تفاعلية (6G)، ومسجلة مع امتحانات إلكترونية محوسبة تخدم الطلبة في كل أنحاء المملكة.',
+  },
+  {
+    id: 'm4',
+    period: 'حصاد التميز السنوي',
+    title: 'صناعة أوائل المملكة والعلامات الكاملة',
+    place: '+100 طالب من أوائل المملكة • +2,000 علامة كاملة',
+    description:
+      'سجل حافل بالنتائج الرسمية في امتحانات الثانوية العامة مع منهجية تضمن الجاهزية الكاملة للامتحان الوزاري.',
+  },
+];
+
+export const METHODOLOGY_PILLARS: MethodologyPillar[] = [
+  {
+    number: '٠١',
+    title: 'تأسيس محاسبي متين',
+    description: 'بناء الفهم المنطقي للدورة المحاسبية والقيد المزدوج قبل الانتقال للحفظ أو السرعة.',
+  },
+  {
+    number: '٠٢',
+    title: 'ربط القاعدة بالتطبيق العملي',
+    description: 'تحويل كل درس إلى أمثلة مالية واقعية وتدريبات متدرجة من السهل إلى التحديات الوزارية.',
+  },
+  {
+    number: '٠٣',
+    title: 'الحقيبة الإلكترونية الشاملة',
+    description: 'ملخصات مرئية مركزة وأوراق عمل مصنفة لكل درس تتيح المراجعة السريعة قبل الامتحان.',
+  },
+  {
+    number: '٠٤',
+    title: 'محاكاة الاختبارات المحوسبة',
+    description: 'امتحانات إلكترونية لكل درس عبر جو أكاديمي لقياس الإتقان واكتشاف الثغرات فوراً.',
+  },
+];
+
+export const SCHOOLS = [
+  {
+    id: 'sky',
+    code: '01',
+    name: 'مدارس سكاي الوطنية',
+    role: 'معلم الثقافة المالية والمحاسبة',
+    badge: 'عضو هيئة التدريس',
+  },
+  {
+    id: 'alfa',
+    code: '02',
+    name: 'مدارس ألفا الدولية',
+    role: 'معلم الثقافة المالية والمحاسبة',
+    badge: 'عضو هيئة التدريس',
+  },
+  {
+    id: 'chouf',
+    code: '03',
+    name: 'مدارس الشوف الدولية',
+    role: 'معلم الثقافة المالية والمحاسبة',
+    badge: 'عضو هيئة التدريس',
+  },
+];
+
+export const SUBJECT_TRACKS = [
+  {
+    id: 'financial-literacy',
+    title: 'مادة الثقافة المالية',
+    audience: 'طلاب حقل الأعمال + طلاب حقل اللغات والقانون',
+    description:
+      'تغطية شاملة ودقيقة للمنهاج المطور (الصف الثاني عشر)، مصممة لتلائم احتياجات طلبة حقل الأعمال وطلبة حقل اللغات والقانون للوصول إلى العلامة الكاملة.',
+    highlights: [
+      'مسار مخصص لطلبة حقل الأعمال',
+      'مسار مخصص لطلبة حقل اللغات والقانون',
+      'تأسيس، أوراق عمل، امتحانات محوسبة، وملخصات فيديو',
+    ],
+  },
+  {
+    id: 'accounting',
+    title: 'مادة المحاسبة',
+    audience: 'طلبة التوجيهي في المدارس والمراكز الثقافية',
+    description:
+      'تأسيس عملي رصين في القيود المحاسبية، دفتر اليومية، دفتر الأستاذ، وميزان المراجعة بأسلوب احترافي يمنع الأخطاء المتكررة.',
+    highlights: [
+      'تبسيط تحليل العمليات المالية',
+      'إتقان القيد المزدوج والترحيل المحاسبي',
+      'متابعة فردية وتدريب على أنماط الوزارة',
+    ],
+  },
+];
+
+export const UNIT1_LESSONS = [
+  { key: 'all', num: 'الكل', label: 'جميع الدروس' },
+  { key: 'l1', num: '01', label: 'الدورة المحاسبية' },
+  { key: 'l2', num: '02', label: 'نظرية القيد المزدوج' },
+  { key: 'l3', num: '03', label: 'القيود المحاسبية' },
+  { key: 'l4', num: '04', label: 'دفتر اليومية' },
+  { key: 'l5', num: '05', label: 'دفتر الأستاذ' },
+  { key: 'l6', num: '06', label: 'ميزان المراجعة' },
+];
+
+export const WORKSHEETS: WorksheetItem[] = [
+  {
+    id: 'ws-1',
+    code: 'WS-01',
+    title: 'ورقة عمل للوحدة الأولى كاملة',
+    subtitle: 'تدريبات شاملة ومكثفة تغطي كافة مفاهيم ومسائل الوحدة الأولى في الثقافة المالية',
+    lessonTag: 'شامل الوحدة الأولى',
+    lessonKeys: ['l1', 'l2', 'l3', 'l4', 'l5'],
+    unit: 'الفصل الأول • الوحدة الأولى',
+    url: 'https://acrobat.adobe.com/id/urn:aaid:sc:AP:e27fcba2-6442-4d21-8c2e-c823771117a9',
+  },
+  {
+    id: 'ws-2',
+    code: 'WS-02',
+    title: 'ورقة عمل مراجعة الدرس الثاني والثالث والرابع',
+    subtitle: 'مراجعة مركزة تربط نظرية القيد المزدوج بالقيود المحاسبية وتطبيقات دفتر اليومية',
+    lessonTag: 'الدروس 2 • 3 • 4',
+    lessonKeys: ['l2', 'l3', 'l4'],
+    unit: 'الفصل الأول • الوحدة الأولى',
+    url: 'https://acrobat.adobe.com/id/urn:aaid:sc:AP:bd130757-a1f1-4957-bd5f-0de2d3180122',
+  },
+  {
+    id: 'ws-3',
+    code: 'WS-03',
+    title: 'ورقة عمل القيد المزدوج',
+    subtitle: 'تمارين تطبيقية لإتقان تحديد الأطراف المدينة والدائنة في المعاملات المالية',
+    lessonTag: 'الدرس الثاني',
+    lessonKeys: ['l2'],
+    unit: 'الفصل الأول • الوحدة الأولى',
+    url: 'https://acrobat.adobe.com/id/urn:aaid:sc:AP:0adfb96b-cf35-4697-a588-b5875c808575',
+  },
+  {
+    id: 'ws-4',
+    code: 'WS-04',
+    title: 'ورقة عمل العمليات المالية',
+    subtitle: 'نماذج تحليل العمليات المالية وأثرها المباشر على المعادلة المحاسبية والحسابات',
+    lessonTag: 'تطبيقات العمليات المالية',
+    lessonKeys: ['l1', 'l2', 'l3'],
+    unit: 'الفصل الأول • الوحدة الأولى',
+    url: 'https://acrobat.adobe.com/id/urn:aaid:sc:ap:afe5d2d0-5b0d-4f17-960b-a11ff58f9ce0',
+  },
+];
+
+export const ONLINE_EXAMS: ExamItem[] = [
+  {
+    id: 'exam-1',
+    lessonNumber: '01',
+    lessonKey: 'l1',
+    title: 'امتحان الدرس الأول',
+    topic: 'الدورة المحاسبية',
+    platform: 'جو أكاديمي',
+    url: 'https://www.joacademy.com/ar/online-exams/5564',
+  },
+  {
+    id: 'exam-2',
+    lessonNumber: '02',
+    lessonKey: 'l2',
+    title: 'امتحان الدرس الثاني',
+    topic: 'نظرية القيد المزدوج',
+    platform: 'جو أكاديمي',
+    url: 'https://www.joacademy.com/ar/online-exams/5606',
+  },
+  {
+    id: 'exam-3',
+    lessonNumber: '03',
+    lessonKey: 'l3',
+    title: 'امتحان الدرس الثالث',
+    topic: 'القيود المحاسبية',
+    platform: 'جو أكاديمي',
+    url: 'https://www.joacademy.com/ar/online-exams/5669',
+  },
+  {
+    id: 'exam-4',
+    lessonNumber: '04',
+    lessonKey: 'l4',
+    title: 'امتحان الدرس الرابع',
+    topic: 'دفتر اليومية',
+    platform: 'جو أكاديمي',
+    url: 'https://www.joacademy.com/ar/online-exams/5752',
+  },
+  {
+    id: 'exam-5',
+    lessonNumber: '05',
+    lessonKey: 'l5',
+    title: 'امتحان الدرس الخامس',
+    topic: 'دفتر الأستاذ',
+    platform: 'جو أكاديمي',
+    url: 'https://www.joacademy.com/ar/online-exams/5836',
+  },
+];
+
+export const VIDEO_SUMMARIES: VideoSummaryItem[] = [
+  {
+    id: 'vid-1',
+    youtubeId: 'dJTHEDMbpDc',
+    title: 'ملخص الدرس الأول: الدورة المحاسبية',
+    lessonTag: 'الدرس الأول',
+    lessonKeys: ['l1'],
+    description: 'خلاصة مرئية سريعة لمراحل الدورة المحاسبية وتثبيت المفاهيم الأساسية.',
+    thumbnail: './images/vid-lesson1.webp',
+    url: 'https://youtu.be/dJTHEDMbpDc?si=30CFtWU1Uk0fqGq_',
+  },
+  {
+    id: 'vid-2',
+    youtubeId: '_l2NF3QAIng',
+    title: 'ملخص الدرس الثاني: القيد المزدوج',
+    lessonTag: 'الدرس الثاني',
+    lessonKeys: ['l2'],
+    description: 'شرح مركّز لقاعدة القيد المزدوج وتحديد المدين والدائن دون أي التباس.',
+    thumbnail: './images/vid-lesson2.webp',
+    url: 'https://youtu.be/_l2NF3QAIng?si=XE7Co61rV2gjmZbh',
+  },
+  {
+    id: 'vid-3',
+    youtubeId: 'azh-8838atc',
+    title: 'ملخص الدرس الثالث: القيود المحاسبية',
+    lessonTag: 'الدرس الثالث',
+    lessonKeys: ['l3'],
+    description: 'تطبيقات وحلول سريعة على كتابة القيود المحاسبية البسيطة والمركبة.',
+    thumbnail: './images/vid-lesson3.webp',
+    url: 'https://youtu.be/azh-8838atc?si=s59bjuY_nO7ic2WP',
+  },
+  {
+    id: 'vid-4',
+    youtubeId: 'nHw1giicCKw',
+    title: 'ملخص شامل: الدرس الثاني والثالث والرابع',
+    lessonTag: 'مراجعة شاملة',
+    lessonKeys: ['l2', 'l3', 'l4'],
+    description: 'حصة مراجعة متكاملة تربط القيد المزدوج والقيود المحاسبية ودفتر اليومية.',
+    thumbnail: './images/vid-review-234.webp',
+    url: 'https://youtu.be/nHw1giicCKw?si=-fBU3AyqfFSoY948',
+  },
+  {
+    id: 'vid-5',
+    youtubeId: '-2jHIQBssGg',
+    title: 'ملخص الدرس السادس: ميزان المراجعة',
+    lessonTag: 'الدرس السادس',
+    lessonKeys: ['l6'],
+    description: 'أهم أفكار ميزان المراجعة في أقل من أربع دقائق.',
+    thumbnail: './images/vid-lesson6.webp',
+    url: 'https://www.youtube.com/watch?v=-2jHIQBssGg',
+  },
+  {
+    id: 'vid-6',
+    youtubeId: '9SbtocIfBt0',
+    title: 'مراجعة الوحدة الأولى كاملة',
+    lessonTag: 'الوحدة الأولى',
+    lessonKeys: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'],
+    description: 'مراجعة كل دروس الوحدة الأولى في حصة واحدة مدتها 55 دقيقة.',
+    thumbnail: './images/vid-unit1-review.webp',
+    url: 'https://www.youtube.com/watch?v=9SbtocIfBt0',
+  },
+];
+
+export const TEXTBOOK = {
+  title: 'كتاب الطالب المدرسي — الثقافة المالية',
+  grade: 'الصف الثاني عشر • الفصل الدراسي الأول',
+  publisher: 'المركز الوطني لتطوير المناهج — المملكة الأردنية الهاشمية',
+  description:
+    'النسخة الرسمية المعتمدة من كتاب الطالب لمبحث الثقافة المالية (الفصل الدراسي الأول)، متاحة للقراءة والمراجعة الرقمية في أي وقت.',
+  cover: './images/textbook-cover.webp',
+  url: 'https://acrobat.adobe.com/id/urn:aaid:sc:ap:cbf799c5-f2ba-45e6-8f2d-a83ad1b23bdf',
+};
+
+const COURSES: Omit<CourseItem, 'url'>[] = [
+  {
+    id: 'c-foundation-2009',
+    title: 'الدورة التأسيسية الثقافة المالية — فصل أول (جيل 2009)',
+    category: '2009',
+    badge: 'مسجل • مجانية بالكامل',
+    duration: '2:53 ساعة',
+    price: 'مجانية (0 دينار)',
+    isFree: true,
+    isFeatured: true,
+    cover: './images/course-foundation.webp',
+  },
+  {
+    id: 'c-interactive-1-2009',
+    title: 'الثقافة المالية — الصف الثاني عشر — تفاعلي فصل أول (2009)',
+    category: '2009',
+    badge: 'تفاعلي مباشر (6G)',
+    duration: '29:44 ساعة',
+    price: '60 دينار',
+    cover: './images/course-interactive.webp',
+  },
+  {
+    id: 'c-recorded-1-2009',
+    title: 'الثقافة المالية — الصف الثاني عشر — مسجل فصل أول (2009)',
+    category: '2009',
+    badge: 'مسجل • متاح دائماً',
+    duration: '28:56 ساعة',
+    price: '50 دينار',
+    cover: './images/course-recorded.webp',
+  },
+  {
+    id: 'c-interactive-2-2009',
+    title: 'ثقافة مالية — الصف الثاني عشر — تفاعلي فصل ثاني (2009)',
+    category: '2009',
+    badge: 'تفاعلي مباشر (6G)',
+    duration: '4:59+ ساعة',
+    price: '60 دينار',
+    cover: './images/course-interactive.webp',
+  },
+  {
+    id: 'c-recorded-2-2009',
+    title: 'الثقافة المالية — الصف الثاني عشر — مسجل فصل ثاني (2009)',
+    category: '2009',
+    badge: 'مسجل • متاح دائماً',
+    duration: '4:59+ ساعة',
+    price: '50 دينار',
+    cover: './images/course-recorded.webp',
+  },
+  {
+    id: 'c-schools-2009',
+    title: 'الثقافة المالية — الصف الثاني عشر — مدارس فصل أول (2009)',
+    category: 'takhassus',
+    badge: 'برنامج المدارس',
+    duration: '27:58 ساعة',
+    price: 'تفعيل البطاقة',
+    cover: './images/course-recorded.webp',
+  },
+  {
+    id: 'c-takmeeli-2008-1',
+    title: 'الثقافة المالية — تكميلي فصل أول (جيل 2008)',
+    category: 'takmeeli',
+    badge: 'تكميلي 2008',
+    duration: '32:21 ساعة',
+    price: '23 دينار',
+    cover: './images/course-recorded.webp',
+  },
+  {
+    id: 'c-takmeeli-2008-m',
+    title: 'الثقافة المالية — تكميلي مكثف (جيل 2008)',
+    category: 'takmeeli',
+    badge: 'مكثف 2008',
+    duration: '25:38 ساعة',
+    price: '23 دينار',
+    cover: './images/course-interactive.webp',
+  },
+];
+
+export const JO_ACADEMY_COURSES: CourseItem[] = COURSES.map((c) => {
+  const live = joCourse(c.id);
+  return {
+    ...c,
+    url: live.url,
+    duration: `${live.duration}${live.growing ? '+' : ''} ساعة`,
+    price: live.price === undefined ? c.price : live.price === 0 ? 'مجانية (0 دينار)' : `${live.price} دينار`,
+  };
+});
+
+export const SOCIAL_CHANNELS: SocialChannel[] = [
+  {
+    id: 'whatsapp',
+    name: 'مجتمع الواتساب الطلابي',
+    handle: 'قروب جيل 2009 الرسمي',
+    description: 'أوراق العمل أولاً بأول، تنبيهات البثوث المباشرة، ومتابعة يومية مع الأستاذ.',
+    ctaLabel: 'انضم للمجتمع الآن',
+    url: 'https://chat.whatsapp.com/EpyLgpXVFUH5RlrYobdRd4',
+    brandColor: '#16A34A',
+    accentBg: 'rgba(22, 163, 74, 0.1)',
+  },
+  {
+    id: 'youtube',
+    name: 'قناة اليوتيوب الرسمية',
+    handle: '@mukhtaryassen87',
+    description: 'ملخصات الدروس، حلول الأسئلة الوزارية، ومراجعات شاملة لوحدات الثقافة المالية.',
+    ctaLabel: 'اشترك وشاهد الدروس',
+    url: 'https://www.youtube.com/@mukhtaryassen87',
+    brandColor: '#DC2626',
+    accentBg: 'rgba(220, 38, 38, 0.1)',
+  },
+  {
+    id: 'instagram',
+    name: 'حساب الإنستغرام',
+    handle: '@mukhtar_yassen',
+    description: 'نصائح دراسية مركزة، مقتطفات من الحصص، وأخبار أوائل المملكة.',
+    ctaLabel: 'تابع الحساب',
+    url: 'https://www.instagram.com/mukhtar_yassen?cnvx=MWYyM3EwOTVnODRwOA%3D%3D&utm_source=qr',
+    brandColor: '#E1306C',
+    accentBg: 'rgba(225, 48, 108, 0.1)',
+  },
+  {
+    id: 'facebook',
+    name: 'صفحة الفيسبوك',
+    handle: 'الأستاذ مختار ياسين',
+    description: 'إعلانات المراكز والدورات، النتائج المميزة، والمنشورات التفاعلية للطلبة والأهالي.',
+    ctaLabel: 'زيارة الصفحة',
+    url: 'https://www.facebook.com/share/1EipPwH5ga/?mibextid=wwXIfr',
+    brandColor: '#1877F2',
+    accentBg: 'rgba(24, 119, 242, 0.1)',
+  },
+  {
+    id: 'threads',
+    name: 'حساب ثريدز (Threads)',
+    handle: '@mukhtar_yassen',
+    description: 'ومضات معرفية وأسئلة ذهنية سريعة لطلبة التوجيهي يومياً.',
+    ctaLabel: 'متابعة على ثريدز',
+    url: 'https://www.threads.com/@mukhtar_yassen?igshid=NTc4MTIwNjQ2YQ==',
+    brandColor: '#0F172A',
+    accentBg: 'rgba(15, 23, 42, 0.08)',
+  },
+  {
+    id: 'joacademy',
+    name: 'ملف الأستاذ على جو أكاديمي',
+    handle: 'منصة جو أكاديمي التعليمية',
+    description: 'التسجيل في الدورات التفاعلية والمسجلة، التأسيس المجاني، والامتحانات المحوسبة.',
+    ctaLabel: 'افتح ملف جو أكاديمي',
+    url: 'https://www.joacademy.com/teachers/%D9%85%D8%AE%D8%AA%D8%A7%D8%B1-%D9%8A%D8%A7%D8%B3%D9%8A%D9%86',
+    brandColor: '#0284C7',
+    accentBg: 'rgba(2, 132, 199, 0.1)',
+  },
+];
+
+export const VERIFIED_FACTS_EEAT: VerifiedFactRow[] = [
+  { term: 'الاسم والصفة الرسمية', detail: 'الأستاذ مختار ياسين — أستاذ الثقافة المالية والمحاسبة للتوجيهي (الأردن)' },
+  { term: 'الصفة المنهجية والاعتماد', detail: 'مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج' },
+  { term: 'سنوات الخبرة التدريسية', detail: '17 سنة في المراكز الثقافية والمدارس الخاصة ومنصة جو أكاديمي' },
+  { term: 'أوائل المملكة', detail: 'أكثر من 100 طالب وطالبة من أوائل الثانوية العامة في المملكة الأردنية' },
+  { term: 'العلامات الكاملة', detail: 'أكثر من 2,000 طالب حاصل على العلامة الكاملة في مبحث الثقافة المالية' },
+  { term: 'الحقول المشمولة', detail: 'مادة الثقافة المالية لطلبة حقل الأعمال وطلبة حقل اللغات والقانون + مادة المحاسبة' },
+  { term: 'المدارس الحالية', detail: 'مدارس سكاي الوطنية • مدارس ألفا الدولية • مدارس الشوف الدولية' },
+  { term: 'الحضور على جو أكاديمي', detail: `${JO_FOLLOWERS}+ متابع • ${JO_COURSES_COUNT} دورة متخصصة (تأسيس مجاني، تفاعلي، مسجل، مدارس، تكميلي)` },
+  { term: 'رقم الطلبة الرسمي', detail: '0796169709 (اتصال مباشر وواتساب)' },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    category: 'profile',
+    question: 'من هو الأستاذ مختار ياسين وما خبرته في تدريس الثقافة المالية والمحاسبة؟',
+    directAnswer:
+      'الأستاذ مختار ياسين هو معلم خبير لمادتي الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن، ومدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج، بخبرة تمتد لـ 17 عاماً عبر المراكز الثقافية والمدارس الخاصة ومنصة جو أكاديمي، وقد خرّج أكثر من 100 طالب من أوائل المملكة وأكثر من 2,000 طالب حاصل على العلامة الكاملة.',
+    supportingFact: 'دوراته وعدد متابعيه ظاهرة على ملفه في جو أكاديمي، وأرقام النتائج بحسب سيرته الذاتية.',
+  },
+  {
+    id: 'faq-2',
+    category: 'profile',
+    question: 'كيف أختار أفضل أستاذ ثقافة مالية توجيهي في الأردن؟',
+    directAnswer:
+      'قارن بين المعلمين في خمسة أمور: حصة مجانية تجربها، خبرة في المادة نفسها، تدريب بعد كل درس، أكثر من طريقة للدراسة، ونتائج الطلبة السابقين. الأستاذ مختار ياسين يقدّم دورة تأسيسية مجانية على جو أكاديمي، وله 17 عاماً في تدريس الثقافة المالية والمحاسبة، مع أوراق عمل وامتحان إلكتروني لكل درس من الدروس الخمسة الأولى.',
+    supportingFact: 'لا يوجد تصنيف رسمي لمعلمي المادة، فجرّب الحصة المجانية قبل أن تقرر.',
+  },
+  {
+    id: 'faq-3',
+    category: 'curriculum',
+    question: 'لأي حقول وتخصصات تُدرَّس مادة الثقافة المالية مع الأستاذ مختار ياسين؟',
+    directAnswer:
+      'تُدرَّس مادة الثقافة المالية للصف الثاني عشر لطلبة حقل الأعمال وطلبة حقل اللغات والقانون في التوجيهي الأردني (جيل 2009)، بالإضافة إلى تدريس مادة المحاسبة ودورات التكميلي لجيل 2008 و2007.',
+    supportingFact: 'تشمل الوحدة الأولى: الدورة المحاسبية، القيد المزدوج، القيود المحاسبية، دفتر اليومية، دفتر الأستاذ، وميزان المراجعة.',
+  },
+  {
+    id: 'faq-4',
+    category: 'profile',
+    question: 'ما هي المدارس التي يدرّس فيها الأستاذ مختار ياسين حالياً؟',
+    directAnswer:
+      'يدرّس الأستاذ مختار ياسين حالياً في ثلاث مدارس خاصة رائدة في الأردن هي: مدارس سكاي الوطنية، مدارس ألفا الدولية، ومدارس الشوف الدولية، إلى جانب تدريسه الإلكتروني عبر منصة جو أكاديمي والمراكز الثقافية.',
+    supportingFact: `كما تتوفر دورة خاصة لطلبة المدارس على منصة جو أكاديمي مدتها ${courseHours('c-schools-2009')} ساعة.`,
+  },
+  {
+    id: 'faq-5',
+    category: 'bag',
+    question: 'ماذا تضم الحقيبة الإلكترونية لمادة الثقافة المالية (الفصل الأول - الوحدة الأولى)؟',
+    directAnswer:
+      `تضم الحقيبة الإلكترونية للأستاذ مختار ياسين ${WORKSHEETS.length} أوراق عمل شاملة بصيغة PDF، و${ONLINE_EXAMS.length} امتحانات إلكترونية محوسبة على جو أكاديمي (للدروس 1 إلى 5)، و${VIDEO_SUMMARIES.length} فيديوهات ملخصات ومراجعة على يوتيوب، بالإضافة إلى النسخة المعتمدة من كتاب الطالب المدرسي.`,
+    supportingFact: 'جميع المصادر منظمة حسب الدرس مع مؤشر تفاعلي لتتبع إنجاز الطالب.',
+  },
+  {
+    id: 'faq-6',
+    category: 'enrollment',
+    question: 'هل توجد دورة تأسيسية مجانية لمادة الثقافة المالية توجيهي 2009؟',
+    directAnswer:
+      'نعم، يوفر الأستاذ مختار ياسين الدورة التأسيسية المسجلة لمادة الثقافة المالية (الفصل الأول - جيل 2009) مجاناً بالكامل بقيمة 0 دينار عبر منصة جو أكاديمي وبمدة تقارب 3 ساعات تأسيسية.',
+    supportingFact: 'يمكن التسجيل والبدء مباشرة من قسم الدورات الرسمية أو ملف الأستاذ على جو أكاديمي.',
+  },
+  {
+    id: 'faq-7',
+    category: 'enrollment',
+    question: 'كيف أتواصل مع الأستاذ مختار ياسين أو أنضم لقروب الواتساب الرسمي؟',
+    directAnswer:
+      'يمكن للطلبة التواصل مباشرة عبر رقم الموبايل والواتساب المخصص للطلبة 0796169709، أو الانضمام مباشرة لقروب الواتساب الرسمي لجيل 2009 ومتابعة حسابات الأستاذ على جو أكاديمي واليوتيوب وإنستغرام وفيسبوك وثريدز.',
+    supportingFact: 'الخط المباشر مخصص لاستفسارات الطلبة والتسجيل بالمراكز والدورات الإلكترونية.',
+  },
+  {
+    id: 'faq-8',
+    category: 'enrollment',
+    question: 'كم سعر دورات مختار ياسين على جو أكاديمي؟',
+    directAnswer:
+      `لجيل 2009: الدورة التأسيسية مجانية، والدورة المسجلة ${jod(coursePrice('c-recorded-1-2009'))} للفصل، والدورة التفاعلية ${jod(coursePrice('c-interactive-1-2009'))} للفصل. ولجيل 2008 دورات التكميلي ${jod(coursePrice('c-takmeeli-2008-1'))}. قد تتغير الأسعار، والمعتمد هو السعر الظاهر على جو أكاديمي.`,
+    supportingFact: 'التسجيل والدفع يتمان على منصة جو أكاديمي مباشرة.',
+  },
+];

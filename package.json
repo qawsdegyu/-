@@ -1,0 +1,32 @@
+{
+  "name": "mukhtar-yassin-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.ssr --emptyOutDir && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "seo:check": "node scripts/seo-check.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "images": "node scripts/make-images.mjs",
+    "autopilot": "node automation/autopilot.mjs",
+    "report": "node automation/autopilot.mjs publish",
+    "texts": "node scripts/account-texts.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

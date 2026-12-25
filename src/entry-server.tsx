@@ -1,0 +1,280 @@
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import {
+  FAQ_ITEMS,
+  JO_ACADEMY_COURSES,
+  ONLINE_EXAMS,
+  SOCIAL_CHANNELS,
+  TEACHER_INFO,
+  VERIFIED_FACTS_EEAT,
+  WORKSHEETS,
+} from './data/siteData';
+import { LESSON_PAGES } from './seo/lessons';
+import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
+import type { PageCtx, PageDef, PageMeta } from './seo/pages/types';
+import { createSchema, type Node, type Schema } from './seo/schema';
+import { KEY_POINTS } from './seo/summaries';
+
+export interface SiteConfig {
+  siteUrl: string;
+  lessonsReviewedByTeacherOn: string;
+  indexNowKey: string;
+  googleSiteVerification: string;
+  bingSiteVerification: string;
+}
+
+export interface RenderInput {
+  config: SiteConfig;
+  /** تاريخ النشر وآخر تعديل لكل صفحة بحسب مسارها */
+  dates: Record<string, { published: string; modified: string }>;
+  /** ملفات مجلد public الموجودة فعلاً، حتى لا نشير إلى صورة غير موجودة */
+  assets: string[];
+}
+
+export interface RenderedPage {
+  path: string;
+  head: string;
+  body: string;
+  lang: string;
+  dir: 'rtl' | 'ltr';
+  hydrate: boolean;
+  script?: string;
+  noindex: boolean;
+  /** النص الذي تُحسب منه بصمة المحتوى، دون التواريخ والأرقام المتغيرة */
+  fingerprint: string;
+}
+
+const DEFAULT_IMAGE = 'images/og-mukhtar-yassin.jpg';
+
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const label = (iso: string) =>
+  iso
+    ? new Intl.DateTimeFormat('ar-JO-u-nu-latn', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso))
+    : '';
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ').trim();
+const slugify = (text: string) =>
+  text
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+/** يعطي كل عنوان h2 معرّفاً، ويبني منها فهرس محتويات مكان data-toc */
+function withToc(html: string): string {
+  const items: [id: string, text: string][] = [];
+  const used = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const out = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_all, attrs: string, inner: string) => {
+    const text = plain(inner);
+    let id = / id="([^"]+)"/.exec(attrs)?.[1];
+    if (!id) {
+      const base = slugify(text) || 'section';
+      id = base;
+      for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+      used.add(id);
+      attrs += ` id="${id}"`;
+    }
+    items.push([id, text]);
+    return `<h2${attrs}>${inner}</h2>`;
+  });
+  const list = items.map(([id, text]) => `<li><a href="#${id}">${text}</a></li>`).join('');
+  const toc =
+    items.length >= 4 ? `<details class="doc-toc"><summary>محتويات الصفحة</summary><ol>${list}</ol></details>` : '';
+  return out.replace(/<div data-toc=""><\/div>/, () => toc);
+}
+
+export function render({ config, dates, assets }: RenderInput) {
+  const site = config.siteUrl.replace(/\/+$/, '');
+  const schema = createSchema(site);
+  const basePath = site ? new URL(site).pathname.replace(/\/$/, '') : '';
+  const has = new Set(assets);
+
+  const pages = [...PAGES, NOT_FOUND].map((page): RenderedPage => {
+    const noindex = page === NOT_FOUND;
+    const date = dates[page.path] ?? { published: '2000-01-01', modified: '2000-01-01' };
+    const meta: PageMeta = { ...date, reviewedOn: config.lessonsReviewedByTeacherOn };
+    const depth = page.path.split('/').length - 1;
+    const ctx: PageCtx = {
+      // صفحة 404 تظهر على أي مسار، لذلك تحتاج روابط من جذر الدومين
+      root: noindex ? `${basePath}/` : depth ? '../'.repeat(depth) : './',
+      site,
+      path: page.path,
+      updated: date.modified,
+      updatedLabel: label(date.modified),
+      reviewedLabel: label(config.lessonsReviewedByTeacherOn),
+    };
+    const image = has.has(shareImage(page.path)) ? shareImage(page.path) : DEFAULT_IMAGE;
+    const view = page.view(ctx);
+    const body = page.hydrate ? renderToString(view) : withToc(renderToStaticMarkup(view));
+    return {
+      path: page.path,
+      head: head(page, meta, image, { site, schema, config, noindex }),
+      body,
+      lang: page.lang ?? 'ar-JO',
+      dir: page.lang === 'en' ? 'ltr' : 'rtl',
+      hydrate: page.hydrate ?? false,
+      script: page.script,
+      noindex,
+      fingerprint: [page.title, page.description, body.replace(/<(\w+) data-live="">[^<]*<\/\1>/g, '').replace(/<time[^>]*>[^<]*<\/time>/g, '')].join('\n'),
+    };
+  });
+
+  const listed = pages.filter((p) => !p.noindex);
+  const files: Record<string, string> = {
+    'robots.txt': [
+      '# محركات البحث وزواحف الذكاء الاصطناعي مسموح لها بقراءة الموقع كاملاً',
+      'User-agent: *',
+      'Allow: /',
+      ...(site ? ['', `Sitemap: ${site}/sitemap.xml`, `Sitemap: ${site}/feed.xml`] : []),
+      '',
+    ].join('\n'),
+    'llms.txt': llms(site),
+  };
+  if (site) {
+    const modified = (p: RenderedPage) => dates[p.path]?.modified ?? '';
+    files['sitemap.xml'] = sitemap(site, listed.map((p) => ({ path: p.path, modified: modified(p) })), has);
+    files['feed.xml'] = feed(site, dates);
+    if (config.indexNowKey) files[`${config.indexNowKey}.txt`] = config.indexNowKey;
+  }
+  return { pages, files };
+}
+
+function head(
+  page: PageDef,
+  meta: PageMeta,
+  image: string,
+  o: { site: string; schema: Schema; config: SiteConfig; noindex: boolean }
+) {
+  const { site, schema, config, noindex } = o;
+  const url = `${site}/${page.path}`;
+  const graph: Node[] = noindex
+    ? []
+    : [
+        schema.website,
+        schema.person,
+        schema.webPage(page, meta, image),
+        ...(page.path ? [schema.crumbs(page)] : []),
+        ...(page.nodes?.(schema, meta) ?? []),
+        ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
+      ];
+  // الصفحة الرئيسية وصفحتها الإنجليزية تشير كل منهما إلى الأخرى
+  const pair = page.path === '' || page.lang === 'en';
+  const tag = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}" />`;
+  return [
+    `<title>${esc(page.title)}</title>`,
+    tag('name', 'description', page.description),
+    tag('name', 'robots', noindex ? 'noindex' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'),
+    tag('property', 'og:type', page.type),
+    tag('property', 'og:locale', page.lang === 'en' ? 'en_US' : 'ar_JO'),
+    tag('property', 'og:site_name', TEACHER_INFO.name),
+    tag('property', 'og:title', page.title),
+    tag('property', 'og:description', page.description),
+    tag('name', 'twitter:card', 'summary_large_image'),
+    ...(page.path === '' && config.googleSiteVerification ? [tag('name', 'google-site-verification', config.googleSiteVerification)] : []),
+    ...(page.path === '' && config.bingSiteVerification ? [tag('name', 'msvalidate.01', config.bingSiteVerification)] : []),
+    // الروابط المطلقة تحتاج دوميناً حقيقياً؛ رابط canonical لدومين غير موجود يمنع الأرشفة
+    ...(site && !noindex
+      ? [
+          `<link rel="canonical" href="${url}" />`,
+          ...(pair
+            ? [
+                `<link rel="alternate" hreflang="ar" href="${site}/" />`,
+                `<link rel="alternate" hreflang="en" href="${site}/en/" />`,
+                `<link rel="alternate" hreflang="x-default" href="${site}/" />`,
+              ]
+            : []),
+          `<link rel="alternate" type="application/atom+xml" title="${esc(TEACHER_INFO.name)}" href="${site}/feed.xml" />`,
+          tag('property', 'og:url', url),
+          tag('property', 'og:image', `${site}/${image}`),
+          tag('property', 'og:image:width', '1200'),
+          tag('property', 'og:image:height', '630'),
+          tag('property', 'og:image:alt', page.share || page.label),
+          ...(page.type === 'article'
+            ? [tag('property', 'article:published_time', meta.published), tag('property', 'article:modified_time', meta.modified)]
+            : []),
+        ]
+      : []),
+    ...(graph.length
+      ? [`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`]
+      : []),
+  ].join('\n    ');
+}
+
+function sitemap(site: string, list: { path: string; modified: string }[], has: Set<string>) {
+  const images = (path: string) => {
+    const slug = /^lessons\/([^/]+)\/$/.exec(path)?.[1];
+    return slug && has.has(lessonImage(slug)) ? `<image:image><image:loc>${site}/${lessonImage(slug)}</image:loc></image:image>` : '';
+  };
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+    list.map((p) => `  <url><loc>${site}/${p.path}</loc><lastmod>${p.modified}</lastmod>${images(p.path)}</url>`).join('\n') +
+    `\n</urlset>\n`
+  );
+}
+
+/** خلاصة Atom بالصفحات الأحدث تعديلاً، يقرؤها جوجل وقارئات الأخبار */
+function feed(site: string, dates: RenderInput['dates']) {
+  const at = (day: string) => `${day}T00:00:00Z`;
+  const items = PAGES.map((page) => ({ page, date: dates[page.path] }))
+    .filter((x) => x.date)
+    .sort((a, b) => b.date.modified.localeCompare(a.date.modified));
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">',
+    `  <title>${esc(TEACHER_INFO.name)}</title>`,
+    `  <id>${site}/</id>`,
+    `  <link href="${site}/" />`,
+    `  <link rel="self" href="${site}/feed.xml" />`,
+    `  <updated>${at(items[0]?.date.modified ?? '2000-01-01')}</updated>`,
+    `  <author><name>${esc(TEACHER_INFO.name)}</name></author>`,
+    ...items.map(({ page, date }) =>
+      [
+        '  <entry>',
+        `    <title>${esc(page.title)}</title>`,
+        `    <id>${site}/${page.path}</id>`,
+        `    <link href="${site}/${page.path}" />`,
+        `    <published>${at(date.published)}</published>`,
+        `    <updated>${at(date.modified)}</updated>`,
+        `    <summary>${esc(page.description)}</summary>`,
+        '  </entry>',
+      ].join('\n')
+    ),
+    '</feed>',
+    '',
+  ].join('\n');
+}
+
+function llms(site: string) {
+  return [
+    '# مختار ياسين (Mukhtar Yassin)',
+    '',
+    '> موقع الأستاذ مختار ياسين، معلم الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن: شرح الدروس وأسئلة وأدوات مجانية ودورات على جو أكاديمي.',
+    '> Website of Mukhtar Yassin, a Jordanian Tawjihi teacher of Financial Literacy and Accounting.',
+    '',
+    '## معلومات أساسية',
+    ...VERIFIED_FACTS_EEAT.map((f) => `- ${f.term}: ${f.detail}`),
+    '',
+    '## الصفحات',
+    ...PAGES.map((p) => `- [${p.label}](${site}/${p.path}): ${LESSON_PAGES.find((l) => p.path === `lessons/${l.slug}/`)?.answer ?? p.description}`),
+    '',
+    '## الدورات على جو أكاديمي',
+    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، ${c.duration}، ${c.price}`),
+    '',
+    '## أوراق العمل والامتحانات',
+    ...WORKSHEETS.map((w) => `- [${w.title}](${w.url})`),
+    ...ONLINE_EXAMS.map((e) => `- [${e.title}: ${e.topic}](${e.url})`),
+    '',
+    '## أسئلة شائعة',
+    ...FAQ_ITEMS.flatMap((f) => [`### ${f.question}`, f.directAnswer, '']),
+    '## الحسابات',
+    ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
+    '',
+  ].join('\n');
+}
+
+/** ما ترسمه scripts/make-images.mjs: صورة مشاركة لكل صفحة وملخص مصور لكل درس */
+export const imageJobs = () => ({
+  share: PAGES.filter((p) => p.path).map((p) => ({ file: shareImage(p.path), text: p.share, lang: p.lang ?? 'ar' })),
+  lessons: LESSON_PAGES.map((l) => ({ file: lessonImage(l.slug), title: l.name, unit: l.unit, ordinal: l.ordinal, points: KEY_POINTS[l.key] })),
+});
