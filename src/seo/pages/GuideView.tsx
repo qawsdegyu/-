@@ -8,7 +8,7 @@ import {
 } from '../../data/siteData';
 import { OFFICIAL } from '../../data/official';
 import { Ext, Table } from '../kit';
-import { LESSON_INDEX, UNITS, lessonsOf } from '../lessonIndex';
+import { LESSON_INDEX, SEMESTER_NAME, lessonsOf, unitsOf, type Semester } from '../lessonIndex';
 import type { QA } from '../lessons';
 import { TOOLS } from '../toolIndex';
 import { Faq, Shell } from './Shell';
@@ -17,10 +17,10 @@ import type { PageCtx } from './types';
 export const GUIDE = {
   title: 'الثقافة المالية توجيهي 2009: شرح الدروس وأفضل أستاذ',
   description:
-    'دليل الثقافة المالية للصف الثاني عشر في الأردن: شرح دروس الفصل الأول الأربعة عشر، ملخصات وأسئلة وأدوات مجانية، وكيف تختار أفضل أستاذ ثقافة مالية.',
+    'دليل الثقافة المالية للصف الثاني عشر في الأردن: شرح 28 درساً للفصلين الأول والثاني، ملخصات وأسئلة وأدوات مجانية، وكيف تختار أفضل أستاذ ثقافة مالية.',
   h1: 'دليل الثقافة المالية للتوجيهي في الأردن (جيل 2009)',
   answer:
-    'الثقافة المالية مبحث للصف الثاني عشر في الأردن يدرسه طلبة حقل الأعمال وحقل اللغات والقانون. كتاب الفصل الأول ثلاث وحدات فيها 14 درساً: الدورة المحاسبية في المؤسسات الخدمية، والقوائم المالية والتحليل المالي، والقطاع المالي. وتجد هنا شرح كل درس مجاناً مع أمثلة وأسئلة محلولة.',
+    'الثقافة المالية مبحث للصف الثاني عشر في الأردن يدرسه طلبة حقل الأعمال وحقل اللغات والقانون. المادة سبع وحدات فيها 28 درساً: ثلاث في الفصل الأول عن المحاسبة والقوائم والقطاع المالي، وأربع في الفصل الثاني عن المؤسسات الدولية والاستدامة والذكاء الاصطناعي والسياسات الاقتصادية. وتجد هنا شرح كل درس مجاناً مع أمثلة وأسئلة محلولة.',
   faq: [
     {
       q: 'من يدرس مادة الثقافة المالية في التوجيهي؟',
@@ -29,6 +29,10 @@ export const GUIDE = {
     {
       q: 'كم وحدة وكم درساً في الثقافة المالية الفصل الأول؟',
       a: 'ثلاث وحدات و14 درساً: ستة دروس في الوحدة الأولى، وأربعة في الثانية، وأربعة في الثالثة، بحسب الطبعة الثانية من كتاب الطالب (2026).',
+    },
+    {
+      q: 'كم وحدة وكم درساً في الثقافة المالية الفصل الثاني؟',
+      a: 'أربع وحدات و14 درساً: ثلاثة دروس في الوحدة الرابعة، وثلاثة في الخامسة، وأربعة في السادسة، وأربعة في السابعة.',
     },
     {
       q: 'هل الثقافة المالية صعبة؟',
@@ -45,33 +49,44 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
   const { root } = ctx;
   return (
     <Shell ctx={ctx} crumb="دليل الثقافة المالية" h1={GUIDE.h1} answer={GUIDE.answer}>
-      <h2 id="lessons">شرح دروس الفصل الأول</h2>
-      <p>في كل صفحة شرح مختصر وأمثلة محلولة وأخطاء شائعة وأسئلة. إذا كنت في البداية فابدأ بالدرس الأول.</p>
-      {UNITS.map((u) => (
-        <section key={u.no} aria-labelledby={`unit-${u.no}`}>
-          <h3 id={`unit-${u.no}`} className="doc-unit">
-            {u.ordinal}: {u.name}
-          </h3>
-          <ol className="doc-lessons">
-            {lessonsOf(u.no).map((l) => (
-              <li key={l.slug}>
-                <a href={`${root}lessons/${l.slug}/`}>{l.name}</a>
-                <span>{l.teaser}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="doc-actions">
-            <a href={`${root}summaries/unit-${u.no}/`} className="btn btn-ivory">
-              ملخص {u.ordinal}
-            </a>
-            <a href={`${root}questions/unit-${u.no}/`} className="btn btn-ivory">
-              أسئلة {u.ordinal}
-            </a>
-          </div>
+      {([1, 2] as Semester[]).map((s) => (
+        <section key={s}>
+          <h2 id={s === 1 ? 'lessons' : 'lessons-2'}>شرح دروس {SEMESTER_NAME[s]}</h2>
+          {s === 1 ? (
+            <p>في كل صفحة شرح مختصر وأمثلة محلولة وأخطاء شائعة وأسئلة. إذا كنت في البداية فابدأ بالدرس الأول.</p>
+          ) : (
+            <p>
+              وحدات الفصل الثاني مرقمة من الرابعة لأنها تكمل وحدات الفصل الأول. وفي صفحة{' '}
+              <a href={`${root}semester-2/`}>الفصل الثاني</a> ما تراجعه قبل أن تبدأ.
+            </p>
+          )}
+          {unitsOf(s).map((u) => (
+            <section key={u.no} aria-labelledby={`unit-${u.no}`}>
+              <h3 id={`unit-${u.no}`} className="doc-unit">
+                {u.ordinal}: {u.name}
+              </h3>
+              <ol className="doc-lessons">
+                {lessonsOf(u.no).map((l) => (
+                  <li key={l.slug}>
+                    <a href={`${root}lessons/${l.slug}/`}>{l.name}</a>
+                    <span>{l.teaser}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="doc-actions">
+                <a href={`${root}summaries/unit-${u.no}/`} className="btn btn-ivory">
+                  ملخص {u.ordinal}
+                </a>
+                <a href={`${root}questions/unit-${u.no}/`} className="btn btn-ivory">
+                  أسئلة {u.ordinal}
+                </a>
+              </div>
+            </section>
+          ))}
         </section>
       ))}
       <p className="doc-gap">
-        للفصل الثاني: <a href={`${root}semester-2/`}>الوحدات من الرابعة إلى السابعة</a>. ولمن يدرس من ملخصات قديمة:{' '}
+        لمن يدرس من ملخصات قديمة:{' '}
         <a href={`${root}book-2008-vs-2009/`}>ماذا تغيّر بين كتاب 2008 وكتاب 2009</a>.
       </p>
 
@@ -89,7 +104,7 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
         </li>
         <li>
           <a href={`${root}glossary/`}>قاموس المصطلحات</a>
-          <span>مصطلحات الفصل الأول بالعربية والإنجليزية مع تعريف كل منها.</span>
+          <span>مصطلحات الفصلين بالعربية والإنجليزية مع تعريف كل منها.</span>
         </li>
         <li>
           <a href={`${root}videos/`}>فيديوهات الدروس</a>
@@ -172,4 +187,4 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
   );
 }
 
-if (LESSON_INDEX.length !== 14) throw new Error('عدد الدروس تغيّر: حدّث نصوص دليل المادة');
+if (LESSON_INDEX.length !== 28) throw new Error('عدد الدروس تغيّر: حدّث نصوص دليل المادة');

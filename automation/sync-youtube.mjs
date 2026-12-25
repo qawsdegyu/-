@@ -1,7 +1,6 @@
 // يقرأ آخر الفيديوهات الطويلة من قناة الأستاذ، ويضيف حصص الدروس إلى data/videos.json.
 // يعرف الدرس من عنوان الفيديو. ما لا يعرفه يذكره في التقرير ولا ينشره.
 import { LESSON_INDEX, UNITS, lessonsOf } from '../src/seo/lessonIndex.ts';
-import { SEMESTER2 } from '../src/seo/semester2.ts';
 import { get, readJson, unescapeHtml, writeJson } from './lib.mjs';
 
 /** كلمات تدل على كل درس من دروس الفصل الأول */
@@ -22,10 +21,18 @@ const TOPICS = [
   [/الاستقرار (المصرفي|المالي)/, 'u3l4'],
 ];
 
-/** دروس الفصل الثاني تُعرف باسمها الكامل، من الأطول إلى الأقصر */
-const SECOND = SEMESTER2.flatMap((u, i) => u.lessons.map((l, j) => ({ key: `s2u${i + 4}l${j + 1}`, name: l.name }))).sort(
-  (a, b) => b.name.length - a.name.length
-);
+/** عبارات لا تدل إلا على درس واحد من الفصل الثاني. عبارة مثل «السياسة المالية» وحدها مشتركة بين درسين، فلا نخمّن */
+const TOPICS_2 = [
+  [/صندوق النقد/, 's2u4l2'],
+  [/البنك الدولي/, 's2u4l3'],
+  [/الاقتصاد الأخضر/, 's2u5l3'],
+  [/خصوصية البيانات/, 's2u6l3'],
+  [/أخلاقيات/, 's2u6l4'],
+  [/السياسة (التجارية|الصناعية)/, 's2u7l4'],
+];
+
+/** ثم الاسم الكامل للدرس، من الأطول إلى الأقصر */
+const SECOND = LESSON_INDEX.filter((l) => l.key.startsWith('s2')).sort((a, b) => b.name.length - a.name.length);
 
 const PROMO = /عل[ّ]?ق|بالتعليقات|كومنت|جزء من/;
 const PART = /الجزء\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)/;
@@ -40,21 +47,20 @@ export function classify(title) {
   const part = PART.exec(title)?.[1];
   const suffix = part ? `: الجزء ${part}` : '';
 
-  let lessons = TOPICS.filter(([pattern]) => pattern.test(title)).map(([, key]) => key);
-  let subject = LESSON_INDEX.find((l) => l.key === lessons[0])?.name;
   const unit = UNITS.find((u) => title.includes(u.ordinal));
+  const find = (topics) => topics.filter(([pattern]) => pattern.test(title)).map(([, key]) => key);
+  // إذا ذكر العنوان الفصل الثاني أو إحدى وحداته فلا نبحث في دروس الفصل الأول
+  let lessons = unit?.semester === 2 || /الفصل الثاني/.test(title) ? [] : find(TOPICS);
+  if (lessons.length === 0) lessons = find(TOPICS_2);
+  if (lessons.length === 0) lessons = SECOND.filter((l) => title.includes(l.name)).slice(0, 1).map((l) => l.key);
+  let subject = LESSON_INDEX.find((l) => l.key === lessons[0])?.name;
   if (kind === 'review' && unit && (lessons.length === 0 || /كاملة/.test(title))) {
     lessons = lessonsOf(unit.no).map((l) => l.key);
     subject = unit.ordinal;
   } else if (lessons.length > 1) {
     subject = lessons.map((key) => LESSON_INDEX.find((l) => l.key === key).name).join(' و');
   }
-  if (lessons.length === 0) {
-    const second = SECOND.find((l) => title.includes(l.name));
-    if (!second) return { skip: 'unknown' };
-    lessons = [second.key];
-    subject = second.name;
-  }
+  if (lessons.length === 0) return { skip: 'unknown' };
 
   const what = { full: 'شرح', summary: 'ملخص', worksheet: 'حل ورقة عمل', review: 'مراجعة' }[kind];
   const scope = subject.startsWith('الوحدة') ? subject : `درس ${subject}`;

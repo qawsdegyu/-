@@ -1,6 +1,6 @@
 import { GLOSSARY } from '../glossary';
 import { Table } from '../kit';
-import { UNITS, lessonsOf, type UnitNo } from '../lessonIndex';
+import { SEMESTER_NAME, lessonsOf, unitOf, type UnitNo } from '../lessonIndex';
 import { LESSON_PAGES } from '../lessons';
 import { KEY_POINTS, SUMMARY_META } from '../summaries';
 import { GUIDE_CRUMB, Shell } from './Shell';
@@ -8,7 +8,7 @@ import type { PageCtx } from './types';
 
 export function SummaryView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo }) {
   const { root } = ctx;
-  const u = UNITS.find((x) => x.no === unit)!;
+  const u = unitOf(unit);
   return (
     <Shell
       ctx={ctx}
@@ -16,7 +16,7 @@ export function SummaryView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo }) {
       crumb={`ملخص ${u.ordinal}`}
       h1={`ملخص ${u.ordinal}: ${u.name}`}
       answer={SUMMARY_META[unit].answer}
-      byline="الثقافة المالية، الصف الثاني عشر، الفصل الأول."
+      byline={`الثقافة المالية، الصف الثاني عشر، ${SEMESTER_NAME[u.semester]}.`}
     >
       <div
         className="doc-actions no-print"

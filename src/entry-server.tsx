@@ -8,6 +8,7 @@ import {
   VERIFIED_FACTS_EEAT,
   WORKSHEETS,
 } from './data/siteData';
+import { unitOf } from './seo/lessonIndex';
 import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
 import type { PageCtx, PageDef, PageMeta } from './seo/pages/types';
@@ -277,5 +278,5 @@ function llms(site: string) {
 /** ما ترسمه scripts/make-images.mjs: صورة مشاركة لكل صفحة وملخص مصور لكل درس */
 export const imageJobs = () => ({
   share: PAGES.filter((p) => p.path).map((p) => ({ file: shareImage(p.path), text: p.share, lang: p.lang ?? 'ar' })),
-  lessons: LESSON_PAGES.map((l) => ({ file: lessonImage(l.slug), title: l.name, unit: l.unit, ordinal: l.ordinal, points: KEY_POINTS[l.key] })),
+  lessons: LESSON_PAGES.map((l) => ({ file: lessonImage(l.slug), title: l.name, unit: unitOf(l.unit).ordinal, ordinal: l.ordinal, points: KEY_POINTS[l.key] })),
 });

@@ -1886,7 +1886,7 @@ html[dir='ltr'] .en-about {
 /* الصفحة الرئيسية: الدروس بحسب الوحدة */
 .unit-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 18px;
 }
 
@@ -1899,7 +1899,17 @@ html[dir='ltr'] .en-about {
   flex-direction: column;
 }
 
-.unit-card h3 {
+.unit-semester {
+  margin-bottom: 28px;
+}
+
+.unit-semester h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.unit-card h4 {
   font-size: 1.12rem;
   font-weight: 800;
   margin-bottom: 10px;
@@ -1910,8 +1920,11 @@ html[dir='ltr'] .en-about {
   padding-inline-start: 22px;
 }
 
+.unit-card li {
+  padding-block: 5px;
+}
+
 .unit-card li a {
-  display: inline-block;
   padding-block: 5px;
   color: var(--sapphire-600);
   font-weight: 600;

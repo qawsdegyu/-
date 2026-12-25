@@ -57,7 +57,7 @@ body{height:1350px;display:flex;flex-direction:column;padding:72px 72px 0}
 ul{list-style:none;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 li{font-size:${points.length > 6 ? 33 : points.length > 5 ? 36 : 40}px;line-height:1.6;padding-inline-start:30px;border-inline-start:6px solid #c99a3b}
 footer{margin:34px -72px 0;padding:26px 72px;background:#c99a3b;color:#050912;display:flex;justify-content:space-between;font-size:32px}
-</style><div class="k">الثقافة المالية، الوحدة ${['', 'الأولى', 'الثانية', 'الثالثة'][unit]}، ${esc(ordinal)}</div><h1>${esc(title)}</h1>
+</style><div class="k">الثقافة المالية، ${esc(unit)}، ${esc(ordinal)}</div><h1>${esc(title)}</h1>
 <ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
 <footer><span>الأستاذ مختار ياسين</span><bdi>@mukhtar_yassen</bdi></footer></html>`,
 });

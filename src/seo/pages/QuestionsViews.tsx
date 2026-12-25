@@ -1,6 +1,6 @@
 import { ONLINE_EXAMS } from '../../data/siteData';
 import { Ext } from '../kit';
-import { UNITS, lessonsOf, type UnitNo } from '../lessonIndex';
+import { SEMESTER_NAME, UNITS, lessonsOf, unitOf, unitsOf, type Semester, type UnitNo } from '../lessonIndex';
 import type { QA } from '../lessons';
 import { LETTERS, QUESTIONS, questionsOf } from '../questions';
 import { Faq, GUIDE_CRUMB, Shell } from './Shell';
@@ -12,9 +12,9 @@ const PER_LESSON = questionsOf('l1').length;
 
 export const HUB = {
   title: 'بنك أسئلة الثقافة المالية توجيهي 2009 مع الإجابات والتفسير',
-  description: `${TOTAL} سؤال اختيار من متعدد في الثقافة المالية للصف الثاني عشر الفصل الأول مع تفسير كل إجابة، وامتحان تجريبي إلكتروني يحدد الدروس التي تحتاج مراجعة.`,
+  description: `${TOTAL} سؤال اختيار من متعدد في الثقافة المالية للصف الثاني عشر، الفصل الأول والفصل الثاني، مع تفسير كل إجابة وامتحان تجريبي يحدد الدروس التي تحتاج مراجعة.`,
   h1: 'بنك أسئلة الثقافة المالية مع امتحان تجريبي',
-  answer: `هنا ${TOTAL} سؤال اختيار من متعدد على الفصل الأول، ${PER_LESSON} أسئلة لكل درس، ولكل إجابة تفسير. تدرّب على وحدة واحدة، أو جرّب امتحاناً عشوائياً يعطيك النتيجة ويسمّي الدروس التي تحتاج أن تراجعها.`,
+  answer: `هنا ${TOTAL} سؤال اختيار من متعدد على دروس الفصلين، ${PER_LESSON} أسئلة لكل درس، ولكل إجابة تفسير. تدرّب على وحدة واحدة، أو جرّب امتحاناً عشوائياً يعطيك النتيجة ويسمّي الدروس التي تحتاج أن تراجعها.`,
   faq: [
     {
       q: 'هل هذه أسئلة وزارية؟',
@@ -40,21 +40,25 @@ export function QuestionsHubView({ ctx }: { ctx: PageCtx }) {
         <p>الامتحان التفاعلي يحتاج إلى تفعيل JavaScript في المتصفح. يمكنك حل أسئلة كل وحدة من الروابط أدناه بدونه.</p>
       </div>
 
-      <h2>الأسئلة بحسب الوحدة</h2>
-      {UNITS.map((u) => (
-        <section key={u.no}>
-          <h3 className="doc-unit">
-            <a href={`${root}questions/unit-${u.no}/`}>
-              أسئلة {u.ordinal}: {u.name}
-            </a>
-          </h3>
-          <ul>
-            {lessonsOf(u.no).map((l) => (
-              <li key={l.slug}>
-                <a href={`${root}questions/unit-${u.no}/#${l.slug}`}>{l.name}</a>: {questionsOf(l.key).length} أسئلة
-              </li>
-            ))}
-          </ul>
+      {([1, 2] as Semester[]).map((s) => (
+        <section key={s}>
+          <h2>أسئلة {SEMESTER_NAME[s]} بحسب الوحدة</h2>
+          {unitsOf(s).map((u) => (
+            <section key={u.no}>
+              <h3 className="doc-unit">
+                <a href={`${root}questions/unit-${u.no}/`}>
+                  أسئلة {u.ordinal}: {u.name}
+                </a>
+              </h3>
+              <ul>
+                {lessonsOf(u.no).map((l) => (
+                  <li key={l.slug}>
+                    <a href={`${root}questions/unit-${u.no}/#${l.slug}`}>{l.name}</a>: {questionsOf(l.key).length} أسئلة
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </section>
       ))}
 
@@ -107,12 +111,44 @@ export const UNIT_QUESTIONS: Record<UnitNo, { title: string; description: string
     answer:
       'هذه أسئلة على دروس الوحدة الثالثة الأربعة. معظمها يختبر التمييز بين مفهومين متشابهين، مثل السوق الأولية والثانوية أو السهم والسند، فانتبه إلى الكلمة التي تفرق بينهما.',
   },
+  4: {
+    title: 'أسئلة الوحدة الرابعة ثقافة مالية: صندوق النقد والبنك الدولي',
+    description:
+      'أسئلة اختيار من متعدد على الوحدة الرابعة في الثقافة المالية، الفصل الثاني: المؤسسات المالية الدولية، وصندوق النقد الدولي، والبنك الدولي، مع تفسير كل إجابة.',
+    h1: 'أسئلة الوحدة الرابعة مع الإجابات: المؤسسات المالية الدولية',
+    answer:
+      'هذه أسئلة على دروس الوحدة الرابعة الثلاثة. اسأل نفسك في كل موقف: هل المشكلة نقدية ومالية أم مشروع تنمية؟ الأولى من عمل صندوق النقد الدولي، والثانية من عمل البنك الدولي. وانتبه إلى السنوات 1944 و1945 و1946.',
+  },
+  5: {
+    title: 'أسئلة الوحدة الخامسة ثقافة مالية: الاستدامة المالية مع الحل',
+    description:
+      'أسئلة محلولة على الوحدة الخامسة في الثقافة المالية، الفصل الثاني: عناصر الاستدامة المالية، والتحديات الداخلية والخارجية، والاقتصاد الأخضر، مع تفسير كل إجابة.',
+    h1: 'أسئلة الوحدة الخامسة مع الإجابات: الاستدامة المالية',
+    answer:
+      'هذه أسئلة على دروس الوحدة الخامسة الثلاثة، وأكثرها مواقف تطلب منك أن تسمي العنصر أو التحدي. اقرأ الموقف وحدد السبب أولاً، ثم اختر الاسم الذي يصفه.',
+  },
+  6: {
+    title: 'أسئلة الوحدة السادسة ثقافة مالية: الذكاء الاصطناعي مع الحل',
+    description:
+      'أسئلة اختيار من متعدد على الوحدة السادسة في الثقافة المالية، الفصل الثاني: الذكاء الاصطناعي التوليدي، والاحتيال الإلكتروني، وخصوصية البيانات، والأخلاقيات.',
+    h1: 'أسئلة الوحدة السادسة مع الإجابات: الذكاء الاصطناعي التوليدي',
+    answer:
+      'هذه أسئلة على دروس الوحدة السادسة الأربعة. معظمها يختبر مصطلحات متقاربة، مثل الهجمات الاستخراجية والتحليل الاستنتاجي، فابحث في السؤال عن الكلمة التي تميز أحدهما.',
+  },
+  7: {
+    title: 'أسئلة الوحدة السابعة ثقافة مالية: السياسات الاقتصادية',
+    description:
+      'أسئلة محلولة على الوحدة السابعة في الثقافة المالية، الفصل الثاني: الضرائب والنفقات، والسياسة المالية والنقدية، والتعرفة الجمركية والحصص، مع تفسير كل إجابة.',
+    h1: 'أسئلة الوحدة السابعة مع الإجابات: السياسات الاقتصادية',
+    answer:
+      'هذه أسئلة على دروس الوحدة السابعة الأربعة، وفيها مسائل حسابية قصيرة. حدد أولاً من ينفذ السياسة، الحكومة أم البنك المركزي، ثم حدد حالة الاقتصاد: ركود أم تضخم.',
+  },
 };
 
 export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo }) {
   const { root } = ctx;
   const meta = UNIT_QUESTIONS[unit];
-  const u = UNITS.find((x) => x.no === unit)!;
+  const u = unitOf(unit);
   return (
     <Shell ctx={ctx} parents={[GUIDE_CRUMB, QUESTIONS_CRUMB]} crumb={`أسئلة ${u.ordinal}`} h1={meta.h1} answer={meta.answer}>
       {lessonsOf(unit).map((l) => (
@@ -148,7 +184,7 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
       ))}
       <nav className="doc-pager" aria-label="التنقل بين الوحدات">
         {unit > 1 ? <a href={`${root}questions/unit-${unit - 1}/`}>أسئلة الوحدة السابقة</a> : <a href={`${root}questions/`}>بنك الأسئلة</a>}
-        {unit < 3 ? <a href={`${root}questions/unit-${unit + 1}/`}>أسئلة الوحدة التالية</a> : <a href={`${root}questions/#exam`}>جرّب الامتحان التجريبي</a>}
+        {unit < UNITS.length ? <a href={`${root}questions/unit-${unit + 1}/`}>أسئلة الوحدة التالية</a> : <a href={`${root}questions/#exam`}>جرّب الامتحان التجريبي</a>}
       </nav>
     </Shell>
   );

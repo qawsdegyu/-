@@ -1,7 +1,7 @@
 import { SOCIAL_CHANNELS } from '../../data/siteData';
 import { CHANNEL_URL, KIND_LABEL, VIDEOS, clock, watchUrl, type Video } from '../../data/videos';
 import { Ext } from '../kit';
-import { UNITS, lessonsOf } from '../lessonIndex';
+import { UNITS, lessonsOf, type UnitMeta } from '../lessonIndex';
 import { GUIDE_CRUMB, Shell } from './Shell';
 import type { PageCtx } from './types';
 
@@ -43,8 +43,8 @@ function VideoItem({ video }: { video: Video }) {
 export function VideosView({ ctx }: { ctx: PageCtx }) {
   const { root } = ctx;
   const general = VIDEOS.filter((v) => v.lessons.length === 0);
-  // مفاتيح دروس الفصل الثاني يكتبها automation/sync-youtube.mjs
-  const second = VIDEOS.filter((v) => v.lessons.some((k) => k.startsWith('s2')));
+  const hasVideo = (u: UnitMeta) => lessonsOf(u.no).some((l) => VIDEOS.some((v) => v.lessons.includes(l.key)));
+  const written = UNITS.filter((u) => !hasVideo(u));
   const whatsapp = SOCIAL_CHANNELS.find((c) => c.id === 'whatsapp')!;
   return (
     <Shell ctx={ctx} parents={[GUIDE_CRUMB]} crumb="فيديوهات الدروس" h1={VIDEOS_META.h1} answer={VIDEOS_META.answer}>
@@ -58,7 +58,7 @@ export function VideosView({ ctx }: { ctx: PageCtx }) {
           </ul>
         </section>
       )}
-      {UNITS.map((u) => {
+      {UNITS.filter(hasVideo).map((u) => {
         const keys = lessonsOf(u.no).map((l) => l.key);
         const reviews = VIDEOS.filter((v) => v.lessons.length > 1 && v.lessons.some((k) => keys.includes(k)));
         const lessons = lessonsOf(u.no)
@@ -108,17 +108,24 @@ export function VideosView({ ctx }: { ctx: PageCtx }) {
           </section>
         );
       })}
-      {second.length > 0 && (
+      {written.length > 0 && (
         <section>
-          <h2>فيديوهات الفصل الثاني</h2>
-          <ul className="video-list">
-            {second.map((v) => (
-              <VideoItem key={v.id} video={v} />
+          <h2>وحدات شرحها مكتوب حتى الآن</h2>
+          <p>لا توجد هنا فيديوهات لهذه الوحدات بعد. اقرأ شرحها المكتوب، وتُضاف الحصص إلى الصفحة عند نشرها:</p>
+          <ul>
+            {written.map((u) => (
+              <li key={u.no}>
+                <strong>{u.ordinal}:</strong>{' '}
+                {lessonsOf(u.no).map((l, i) => (
+                  <span key={l.slug}>
+                    {i > 0 && '، '}
+                    <a href={`${root}lessons/${l.slug}/`}>{l.name}</a>
+                  </span>
+                ))}
+                .
+              </li>
             ))}
           </ul>
-          <p>
-            دروس الفصل كلها: <a href={`${root}semester-2/`}>وحدات الفصل الثاني</a>
-          </p>
         </section>
       )}
       <h2>أين أتابع الحصص الجديدة؟</h2>

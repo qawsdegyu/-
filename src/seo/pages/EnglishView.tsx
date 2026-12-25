@@ -12,7 +12,7 @@ export const EN = {
   description:
     'Mukhtar Yassin teaches Financial Literacy and Accounting to Jordanian Tawjihi students on Jo Academy and in private schools. Free lessons, questions and tools.',
   h1: 'Mukhtar Yassin, Financial Literacy and Accounting Teacher in Jordan',
-  answer: `Mukhtar Yassin (مختار ياسين) teaches Financial Literacy and Accounting to Jordanian Tawjihi (Grade 12) students. He has ${TEACHER_INFO.experienceYears} years of experience, teaches on Jo Academy and in three private schools, and offers free written explanations of the 14 first-semester lessons on this site.`,
+  answer: `Mukhtar Yassin (مختار ياسين) teaches Financial Literacy and Accounting to Jordanian Tawjihi (Grade 12) students. He has ${TEACHER_INFO.experienceYears} years of experience, teaches on Jo Academy and in three private schools, and offers free written explanations of all 28 lessons on this site.`,
   faq: [
     {
       q: 'Who takes Financial Literacy in Tawjihi?',
@@ -115,7 +115,7 @@ export function EnglishView({ ctx }: { ctx: PageCtx }) {
             <h2>Free study material (in Arabic)</h2>
             <ul>
               <li>
-                <a href={`${root}financial-literacy/`}>Guide to the subject and all 14 lessons</a>
+                <a href={`${root}financial-literacy/`}>Guide to the subject and all 28 lessons</a>
               </li>
               <li>
                 <a href={`${root}questions/`}>Question bank</a>: {QUESTIONS.length} multiple-choice questions and a mock exam

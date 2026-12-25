@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Download, FileText, Messa
 import { ONLINE_EXAMS, TEACHER_INFO, WORKSHEETS } from '../../data/siteData';
 import { KIND_LABEL, clock, videosFor, watchUrl } from '../../data/videos';
 import { OFFICIAL } from '../../data/official';
-import { UNITS, lessonsOf } from '../lessonIndex';
+import { SEMESTER_NAME, lessonsOf, unitOf } from '../lessonIndex';
 import { LESSON_PAGES, type LessonPage } from '../lessons';
 import { Ext } from '../kit';
 import { questionsOf } from '../questions';
@@ -28,11 +28,13 @@ function toCards(body: ReactNode): ReactNode[][] {
 
 export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }) {
   const { root } = ctx;
-  const unit = UNITS.find((u) => u.no === lesson.unit)!;
-  const semester = 'الفصل الأول';
-  const i = LESSON_PAGES.indexOf(lesson);
-  const prev = LESSON_PAGES[i - 1];
-  const next = LESSON_PAGES[i + 1];
+  const unit = unitOf(lesson.unit);
+  const semester = SEMESTER_NAME[unit.semester];
+  // التنقل داخل الفصل نفسه، لأن لكل فصل كتاباً وامتحاناً
+  const siblings = LESSON_PAGES.filter((l) => unitOf(l.unit).semester === unit.semester);
+  const i = siblings.indexOf(lesson);
+  const prev = siblings[i - 1];
+  const next = siblings[i + 1];
   const unitLessons = lessonsOf(lesson.unit);
   const [main, ...others] = videosFor(lesson.key);
   const exam = ONLINE_EXAMS.find((e) => e.lessonKey === lesson.key);
@@ -290,7 +292,7 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
             <h2>المراجع</h2>
             <ul>
               <li>
-                <Ext href={OFFICIAL.semester1}>
+                <Ext href={unit.semester === 1 ? OFFICIAL.semester1 : OFFICIAL.semester2}>
                   كتاب الطالب: الثقافة المالية، الصف الثاني عشر، {semester} (PDF)
                 </Ext>
                 ، المركز الوطني لتطوير المناهج، الطبعة الثانية 2026.

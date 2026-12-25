@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
+import { KEY_POINTS } from '../src/seo/summaries.ts';
 import { DRILLS, DRILL_ACCOUNTS } from '../src/tools/journalData.ts';
 import { parseNumber } from '../src/tools/number.ts';
 import { computeRatios, conflicts } from '../src/tools/ratiosCore.ts';
@@ -17,6 +18,10 @@ test('بنك الأسئلة: 8 أسئلة لكل درس، وأربعة خيار�
     assert.equal(new Set(x.options).size, LETTERS.length, x.q);
     assert.ok(x.options[x.answer] && x.why, x.q);
   }
+});
+
+test('الملخصات: نقاط لكل درس', () => {
+  for (const l of LESSON_INDEX) assert.ok(KEY_POINTS[l.key]?.length >= 3, l.name);
 });
 
 test('الإجابات الصحيحة موزعة على الحروف الأربعة', () => {
@@ -92,7 +97,7 @@ test('ملفات البيانات صالحة', async () => {
     assert.ok(v.title && v.description && !Number.isNaN(Date.parse(v.published)), v.id);
     assert.ok(v.duration === undefined || /^PT(\d+H)?(\d+M)?(\d+S)?$/.test(v.duration), v.id);
     assert.ok(['foundation', 'full', 'summary', 'worksheet', 'review'].includes(v.kind), v.id);
-    for (const k of v.lessons) assert.ok(keys.has(k) || /^s2u[4-7]l\d$/.test(k), `${v.id}: ${k}`);
+    for (const k of v.lessons) assert.ok(keys.has(k), `${v.id}: ${k}`);
   }
   const jo = await readJson('data/joacademy.json');
   for (const [id, c] of Object.entries(jo.courses)) assert.match(c.duration, /^\d+:\d\d$/, id);

@@ -23,7 +23,16 @@ const FOOTER: { title: string; links: Crumb[] }[] = [
       ['ملخص الوحدة الأولى', 'summaries/unit-1/'],
       ['ملخص الوحدة الثانية', 'summaries/unit-2/'],
       ['ملخص الوحدة الثالثة', 'summaries/unit-3/'],
-      ['قاموس المصطلحات', 'glossary/'],
+    ],
+  },
+  {
+    title: 'الفصل الثاني',
+    links: [
+      ['وحدات الفصل الثاني', 'semester-2/'],
+      ['ملخص الوحدة الرابعة', 'summaries/unit-4/'],
+      ['ملخص الوحدة الخامسة', 'summaries/unit-5/'],
+      ['ملخص الوحدة السادسة', 'summaries/unit-6/'],
+      ['ملخص الوحدة السابعة', 'summaries/unit-7/'],
     ],
   },
   {
@@ -33,12 +42,12 @@ const FOOTER: { title: string; links: Crumb[] }[] = [
       ['مدرّب القيود المحاسبية', 'tools/journal-entry/'],
       ['حاسبة النسب المالية', 'tools/ratios/'],
       ['حاسبة القوائم المالية', 'tools/financial-statements/'],
+      ['قاموس المصطلحات', 'glossary/'],
     ],
   },
   {
     title: 'المادة والأستاذ',
     links: [
-      ['وحدات الفصل الثاني', 'semester-2/'],
       ['الفرق بين كتاب 2008 و2009', 'book-2008-vs-2009/'],
       ['دورات جو أكاديمي وأسعارها', 'joacademy/'],
       ['الأستاذ مختار ياسين', ''],

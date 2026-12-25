@@ -1,4 +1,4 @@
-import { LESSON_INDEX, UNITS } from '../seo/lessonIndex';
+import { LESSON_INDEX, SEMESTER_NAME, UNITS, unitsOf, type Semester } from '../seo/lessonIndex';
 import { LETTERS, QUESTIONS, type Question } from '../seo/questions';
 import { button, el, mount, shuffle } from './dom';
 
@@ -19,10 +19,14 @@ function draw(units: number[], count: number): Question[] {
 mount('exam-app', (root) => {
   const base = root.dataset.root ?? '../';
 
+  // الفصل الثاني يُدرّس من شباط، فيكون هو المختار أولاً حتى نهاية آب
+  const month = new Date().getMonth();
+  const current: Semester = month >= 1 && month <= 7 ? 2 : 1;
+
   const setup = () => {
     const units = UNITS.map((u) => ({
       no: u.no,
-      box: el('input', { type: 'checkbox', id: `ex-u${u.no}`, checked: true }),
+      box: el('input', { type: 'checkbox', id: `ex-u${u.no}`, checked: u.semester === current }),
       label: `${u.ordinal}: ${u.name}`,
     }));
     const count = el(
@@ -46,11 +50,15 @@ mount('exam-app', (root) => {
             run(draw(chosen, Number(count.value)));
           },
         },
-        el(
-          'fieldset',
-          {},
-          el('legend', {}, 'اختر الوحدات'),
-          ...units.map((u) => el('label', { class: 'tool-check', for: `ex-u${u.no}` }, u.box, ` ${u.label}`))
+        ...([1, 2] as Semester[]).map((s) =>
+          el(
+            'fieldset',
+            {},
+            el('legend', {}, `وحدات ${SEMESTER_NAME[s]}`),
+            ...units
+              .filter((u) => unitsOf(s).some((x) => x.no === u.no))
+              .map((u) => el('label', { class: 'tool-check', for: `ex-u${u.no}` }, u.box, ` ${u.label}`))
+          )
         ),
         el('div', { class: 'tool-field' }, el('label', { for: 'ex-count' }, 'عدد الأسئلة'), count),
         error,
