@@ -1,0 +1,162 @@
+{
+  "": {
+    "hash": "f7231fc87246d12a",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "financial-literacy/": {
+    "hash": "fc45a8117b9c995d",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "joacademy/": {
+    "hash": "bab565e4c102ec05",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/accounting-cycle/": {
+    "hash": "f7108da03101b7fa",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/double-entry/": {
+    "hash": "0bc4aa35cc64e8a0",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/journal-entries/": {
+    "hash": "ffd48e45eb7ea673",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/general-journal/": {
+    "hash": "41a0400f6e6c7c05",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/ledger/": {
+    "hash": "44280ddcb05c206f",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/trial-balance/": {
+    "hash": "cae944efd2cf3de7",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/financial-statements/": {
+    "hash": "2b6bb7847e87c2fe",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/closing-accounts/": {
+    "hash": "1451e310f9a2e215",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/financial-analysis/": {
+    "hash": "80a611fbc50b8500",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/financial-ratios/": {
+    "hash": "2653df4b62ea2754",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/financial-markets/": {
+    "hash": "8b130d9f1299a77d",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/financial-assets/": {
+    "hash": "3342d4be4eb77134",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/central-bank-monetary-policy/": {
+    "hash": "76f23501da6c4b74",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "lessons/banking-financial-stability/": {
+    "hash": "e54f2753ba5eab9b",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "summaries/unit-1/": {
+    "hash": "4182c74aa961064d",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "summaries/unit-2/": {
+    "hash": "ccbf7e960ca45e3c",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "summaries/unit-3/": {
+    "hash": "ac56c48a66631677",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "questions/": {
+    "hash": "65490d798292b104",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "questions/unit-1/": {
+    "hash": "06ef59a7bbcd994c",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "questions/unit-2/": {
+    "hash": "2f191b5d8ade0c5c",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "questions/unit-3/": {
+    "hash": "c5dfd39113bb291c",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "tools/journal-entry/": {
+    "hash": "a74c44a6a9a08cb8",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "tools/financial-statements/": {
+    "hash": "df4e3e36a816949b",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "tools/ratios/": {
+    "hash": "cc0c16d3f87e00b1",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "glossary/": {
+    "hash": "1f5f33058d078aaf",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "videos/": {
+    "hash": "f1e78f1a0f55b225",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "semester-2/": {
+    "hash": "65b88865324fd5c2",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "book-2008-vs-2009/": {
+    "hash": "f90162ee60a5196c",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  },
+  "en/": {
+    "hash": "630f147aa18741fe",
+    "published": "2026-12-25",
+    "modified": "2026-12-25"
+  }
+}
