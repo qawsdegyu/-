@@ -49,6 +49,9 @@ export function SummaryView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo }) {
           </section>
         );
       })}
+      <p className="no-print">
+        ملخصات كل الوحدات مع الكتاب وأوراق العمل: <a href={`${root}worksheets/`}>دوسية الثقافة المالية</a>
+      </p>
     </Shell>
   );
 }

@@ -3,6 +3,7 @@ import { SCHOOLS, TEACHER_INFO } from '../data/siteData';
 const STUDY_LINKS = [
   ['دليل الثقافة المالية', 'financial-literacy/'],
   ['بنك الأسئلة والامتحان التجريبي', 'questions/'],
+  ['كتاب المادة وأوراق العمل والدوسية', 'worksheets/'],
   ['فيديوهات الدروس', 'videos/'],
   ['قاموس المصطلحات', 'glossary/'],
   ['وحدات الفصل الثاني', 'semester-2/'],

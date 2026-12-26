@@ -7,7 +7,7 @@ export const NAV: [name: string, path: string][] = [
   ['الدروس', '#lessons'],
   ['الأسئلة والامتحانات', 'questions/'],
   ['الفيديوهات', 'videos/'],
-  ['أوراق العمل والكتاب', '#bag'],
+  ['أوراق العمل والكتاب', 'worksheets/'],
   ['الدورات', 'joacademy/'],
   ['عن الأستاذ', '#cv'],
 ];

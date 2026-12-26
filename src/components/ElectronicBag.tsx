@@ -462,6 +462,9 @@ export function ElectronicBag({
         <p className="bag-more" hidden={activeTab !== 'videos'}>
           <a href="./videos/">كل فيديوهات الدروس مرتبة بحسب الوحدة</a>
         </p>
+        <p className="bag-more" hidden={activeTab === 'videos'}>
+          <a href="./worksheets/">الكتاب وأوراق العمل ودوسية الملخصات في صفحة واحدة</a>
+        </p>
 
         {TEXTBOOKS.map((book) => (
           <article key={book.grade} className="textbook-showcase" hidden={activeTab !== 'textbook'}>

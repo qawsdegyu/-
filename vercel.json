@@ -4,6 +4,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/lessons/", "destination": "/financial-literacy/", "permanent": true },
+    { "source": "/summaries/", "destination": "/worksheets/", "permanent": true },
+    { "source": "/exams/", "destination": "/questions/", "permanent": true },
+    { "source": "/tools/", "destination": "/financial-literacy/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

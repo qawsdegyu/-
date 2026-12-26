@@ -43,7 +43,7 @@ export function createSchema(site: string) {
       'https://www.youtube.com/@mukhtaryassen87',
       'https://www.instagram.com/mukhtar_yassen',
       'https://www.threads.com/@mukhtar_yassen',
-      'https://www.facebook.com/share/1EipPwH5ga/',
+      'https://www.facebook.com/profile.php?id=100063463481268',
     ],
   };
 
@@ -52,7 +52,7 @@ export function createSchema(site: string) {
     '@id': siteId,
     url: abs(''),
     name: TEACHER_INFO.name,
-    alternateName: ['مختار ياسين', 'Mukhtar Yassin'],
+    alternateName: ['مختار ياسين', 'Mukhtar Yassin', ...(site ? [new URL(site).hostname.replace(/^www\./, '')] : [])],
     inLanguage: 'ar-JO',
     publisher: byPerson,
   };

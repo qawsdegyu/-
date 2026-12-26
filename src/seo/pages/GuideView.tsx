@@ -181,6 +181,9 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
           <Ext href={OFFICIAL.bookList}>كل كتب الصف الثاني عشر</Ext>
         </li>
       </ul>
+      <p>
+        ومع الكتاب <a href={`${root}worksheets/`}>أوراق العمل ودوسية الملخصات والامتحانات</a> في صفحة واحدة.
+      </p>
 
       <Faq items={GUIDE.faq} />
     </Shell>

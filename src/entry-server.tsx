@@ -111,7 +111,7 @@ export function render({ config, dates, assets }: RenderInput) {
     const body = page.hydrate ? renderToString(view) : withToc(renderToStaticMarkup(view));
     return {
       path: page.path,
-      head: head(page, meta, image, { site, schema, config, noindex }),
+      head: head(page, meta, image, { site, schema, config, noindex, basePath }),
       body,
       lang: page.lang ?? 'ar-JO',
       dir: page.lang === 'en' ? 'ltr' : 'rtl',
@@ -146,9 +146,9 @@ function head(
   page: PageDef,
   meta: PageMeta,
   image: string,
-  o: { site: string; schema: Schema; config: SiteConfig; noindex: boolean }
+  o: { site: string; schema: Schema; config: SiteConfig; noindex: boolean; basePath: string }
 ) {
-  const { site, schema, config, noindex } = o;
+  const { site, schema, config, noindex, basePath } = o;
   const url = `${site}/${page.path}`;
   const graph: Node[] = noindex
     ? []
@@ -167,6 +167,10 @@ function head(
     `<title>${esc(page.title)}</title>`,
     tag('name', 'description', page.description),
     tag('name', 'robots', noindex ? 'noindex' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'),
+    // ملفات حقيقية لا data URI، لأن جوجل يعرض الأيقونة بجانب النتيجة من رابط يستطيع تحميله
+    `<link rel="icon" href="${basePath}/favicon.ico" sizes="48x48" />`,
+    `<link rel="icon" type="image/png" href="${basePath}/icon-192.png" sizes="192x192" />`,
+    `<link rel="apple-touch-icon" href="${basePath}/apple-touch-icon.png" />`,
     tag('property', 'og:type', page.type),
     tag('property', 'og:locale', page.lang === 'en' ? 'en_US' : 'ar_JO'),
     tag('property', 'og:site_name', TEACHER_INFO.name),

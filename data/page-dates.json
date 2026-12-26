@@ -1,266 +1,271 @@
 {
   "": {
-    "hash": "f614978b438ff48e",
+    "hash": "2d6dd5293401b430",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "financial-literacy/": {
-    "hash": "f6ead424fcf1022e",
+    "hash": "0c327d496eb186ed",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "joacademy/": {
-    "hash": "1fa8b2f70b471bda",
+    "hash": "0e8095650327f9c1",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
+  "worksheets/": {
+    "hash": "2aaab3b27c822b9a",
+    "published": "2026-12-26",
+    "modified": "2026-12-26"
+  },
   "lessons/accounting-cycle/": {
-    "hash": "f1a5e5770053f8b3",
+    "hash": "5f1f25526f130f39",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/double-entry/": {
-    "hash": "870ace8c1cdff45e",
+    "hash": "9f82bb96cba0df1e",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/journal-entries/": {
-    "hash": "da1309aaa0bbf762",
+    "hash": "572b45aa347717f9",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/general-journal/": {
-    "hash": "63d4ee450fe9b0c4",
+    "hash": "9d80b6e5cf640578",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/ledger/": {
-    "hash": "be9778e9d61c3d24",
+    "hash": "f4017028211de446",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/trial-balance/": {
-    "hash": "c1575e2ec843dd83",
+    "hash": "8fedd5aa4491937d",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-statements/": {
-    "hash": "6ee3be76b9ea1856",
+    "hash": "b67961c5f7b9e684",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/closing-accounts/": {
-    "hash": "733b5666b0b72a31",
+    "hash": "a1988cf2cd91d4bc",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-analysis/": {
-    "hash": "58fbf0a0dda97eb4",
+    "hash": "f487456f512052a7",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-ratios/": {
-    "hash": "803759dba3cf140d",
+    "hash": "29caa4fd8d2d199b",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-markets/": {
-    "hash": "9d0299394b731653",
+    "hash": "48b90e66472533f6",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-assets/": {
-    "hash": "cd710e64ffe61be0",
+    "hash": "cca237a4015460c9",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/central-bank-monetary-policy/": {
-    "hash": "d369dfe6ae760397",
+    "hash": "7a273ffeac2d64fe",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/banking-financial-stability/": {
-    "hash": "564f7910efb69480",
+    "hash": "29e2f8cb8f068246",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/international-financial-institutions/": {
-    "hash": "fdccbfec88b68d73",
+    "hash": "c3ceb6e566c4370e",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/international-monetary-fund/": {
-    "hash": "23bf5ab84164ebb8",
+    "hash": "3f99ccef9b97cb46",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/world-bank/": {
-    "hash": "e4b296abf404303a",
+    "hash": "329eb77a492f11ed",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-sustainability/": {
-    "hash": "6c598f831371413f",
+    "hash": "e00f66abf6545d41",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/financial-sustainability-challenges/": {
-    "hash": "919fea8b9e054532",
+    "hash": "3ea23ba0dd61d8f0",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/green-economy/": {
-    "hash": "b80c1d62cadaf0eb",
+    "hash": "04c1cfea374daa57",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/generative-ai/": {
-    "hash": "c81aa98f2cab2c9e",
+    "hash": "529dc72083bd4449",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/generative-ai-in-finance/": {
-    "hash": "8544bb18e2917858",
+    "hash": "b5aa320bdd29069f",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/ai-data-privacy/": {
-    "hash": "2b04a22c263b357e",
+    "hash": "266b0d9db5671575",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/ai-business-ethics/": {
-    "hash": "49a4a6bd46f83678",
+    "hash": "e898ce693fca839e",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/economic-and-fiscal-policy/": {
-    "hash": "ef38d9280e4a2470",
+    "hash": "99416696f1c419d4",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/fiscal-policy-effects/": {
-    "hash": "21ed34b5c8649065",
+    "hash": "75736b8dead5793b",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/monetary-policy-effects/": {
-    "hash": "fb55642f218ce5c7",
+    "hash": "06f5ae2906dd9aeb",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "lessons/trade-and-industrial-policy/": {
-    "hash": "218bebc78b1ecfbd",
+    "hash": "f54da94fcfaae91d",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-1/": {
-    "hash": "fde2d979a2e28b10",
+    "hash": "619576cc3bf34a66",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-2/": {
-    "hash": "aa7100337234b608",
+    "hash": "4dbf26bd90a682ae",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-3/": {
-    "hash": "f2c5b7a11a7898f1",
+    "hash": "4916836245534f45",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-4/": {
-    "hash": "081f1cea3c3b4099",
+    "hash": "1f87ea1535932db0",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-5/": {
-    "hash": "96e9419ef362aa80",
+    "hash": "118789a1df8c6195",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-6/": {
-    "hash": "63fe2f5751ea7fb0",
+    "hash": "6cbc3121970a1a35",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "summaries/unit-7/": {
-    "hash": "334ec63eb23e7f1e",
+    "hash": "bf3333256df07513",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/": {
-    "hash": "0f31d4aa75b1acce",
+    "hash": "8148cbd9d59071b0",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-1/": {
-    "hash": "7dba8198aaa3c871",
+    "hash": "68d0f161758af213",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-2/": {
-    "hash": "d64c0781e53d3063",
+    "hash": "d6b83aba93b07d5e",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-3/": {
-    "hash": "c742c1dde1786c8d",
+    "hash": "eca6d931bd6a558b",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-4/": {
-    "hash": "8074ceb56b123de6",
+    "hash": "27470bc998af2301",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-5/": {
-    "hash": "a049fede316e14dc",
+    "hash": "2431f29f51a2bb30",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-6/": {
-    "hash": "b4847880e54ea064",
+    "hash": "331674d8c223db7b",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "questions/unit-7/": {
-    "hash": "73f86e01760154d6",
+    "hash": "0ab9a5c7521b82a3",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "tools/journal-entry/": {
-    "hash": "0306ebf54f5cfe15",
+    "hash": "c58f2dbcfad201f2",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "tools/financial-statements/": {
-    "hash": "456636eab3d1cd09",
+    "hash": "3fa3befe91666655",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "tools/ratios/": {
-    "hash": "5d955d374fb0bfb1",
+    "hash": "caa6bf5ae30bd8bc",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "glossary/": {
-    "hash": "245cb2fb9a77b8ac",
+    "hash": "ea209d2445a9ea5c",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "videos/": {
-    "hash": "795a1d88aae34c79",
+    "hash": "1e35a487d028ffdf",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "semester-2/": {
-    "hash": "218c1caa545fac51",
+    "hash": "d0abd4987a7e1bd1",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },
   "book-2008-vs-2009/": {
-    "hash": "2d8103a723c348b8",
+    "hash": "45c3928822ae3f54",
     "published": "2026-12-25",
     "modified": "2026-12-26"
   },

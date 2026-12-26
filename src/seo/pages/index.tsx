@@ -27,6 +27,7 @@ import {
 } from './ToolViews';
 import type { PageDef } from './types';
 import { VIDEOS_META, VideosView } from './VideosView';
+import { WORK, WorksheetsView } from './WorksheetsView';
 
 /** صورة المشاركة لكل صفحة، ويرسمها scripts/make-images.mjs */
 export const shareImage = (path: string) =>
@@ -184,6 +185,18 @@ export const PAGES: PageDef[] = [
     faq: JO.faq,
     view: (ctx) => <JoAcademyView ctx={ctx} />,
     nodes: (s) => s.courses(),
+  },
+  {
+    path: 'worksheets/',
+    label: 'الكتاب وأوراق العمل والدوسية',
+    title: WORK.title,
+    description: WORK.description,
+    type: 'website',
+    schemaType: 'CollectionPage',
+    share: 'كتاب الثقافة المالية وأوراق العمل',
+    parents: [GUIDE_CRUMB],
+    faq: WORK.faq,
+    view: (ctx) => <WorksheetsView ctx={ctx} />,
   },
   ...lessons,
   ...summaries,
