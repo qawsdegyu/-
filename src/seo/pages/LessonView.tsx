@@ -37,7 +37,7 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
   const next = siblings[i + 1];
   const unitLessons = lessonsOf(lesson.unit);
   const [main, ...others] = videosFor(lesson.key);
-  const exam = ONLINE_EXAMS.find((e) => e.lessonKey === lesson.key);
+  const exams = ONLINE_EXAMS.filter((e) => e.lessonKeys.includes(lesson.key) || (e.unit === lesson.unit && !e.lessonKeys.length));
   const sheets = WORKSHEETS.filter((w) => w.lessonKeys.includes(lesson.key));
   const tools = toolsFor(lesson.key);
   const questions = questionsOf(lesson.key).length;
@@ -252,11 +252,11 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
                   {t.name}
                 </a>
               ))}
-              {exam && (
-                <Ext href={exam.url} className="btn btn-glass-dark">
-                  امتحان الدرس على جو أكاديمي
+              {exams.map((e) => (
+                <Ext key={e.id} href={e.url} className="btn btn-glass-dark">
+                  {e.title} على جو أكاديمي
                 </Ext>
-              )}
+              ))}
             </div>
           </section>
 

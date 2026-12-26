@@ -1,5 +1,5 @@
 import { ONLINE_EXAMS } from '../../data/siteData';
-import { Ext } from '../kit';
+import { ExamList } from './ExamList';
 import { SEMESTER_NAME, UNITS, lessonsOf, unitOf, unitsOf, type Semester, type UnitNo } from '../lessonIndex';
 import type { QA } from '../lessons';
 import { LETTERS, QUESTIONS, questionsOf } from '../questions';
@@ -70,16 +70,8 @@ export function QuestionsHubView({ ctx }: { ctx: PageCtx }) {
       </ol>
 
       <h2>امتحانات إلكترونية على جو أكاديمي</h2>
-      <p>للأستاذ مختار ياسين أيضاً امتحانات محوسبة لدروس الوحدة الأولى:</p>
-      <ul>
-        {ONLINE_EXAMS.map((e) => (
-          <li key={e.id}>
-            <Ext href={e.url}>
-              {e.title}: {e.topic}
-            </Ext>
-          </li>
-        ))}
-      </ul>
+      <p>للأستاذ مختار ياسين أيضاً {ONLINE_EXAMS.length} امتحاناً إلكترونياً على جو أكاديمي، لكل دروس الفصل الأول ووحداته:</p>
+      <ExamList />
 
       <Faq items={HUB.faq} />
     </Shell>
@@ -182,6 +174,12 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
           </ol>
         </section>
       ))}
+      {ONLINE_EXAMS.some((e) => e.unit === unit) && (
+        <>
+          <h2>امتحانات {u.ordinal} على جو أكاديمي</h2>
+          <ExamList unit={unit} />
+        </>
+      )}
       <nav className="doc-pager" aria-label="التنقل بين الوحدات">
         {unit > 1 ? <a href={`${root}questions/unit-${unit - 1}/`}>أسئلة الوحدة السابقة</a> : <a href={`${root}questions/`}>بنك الأسئلة</a>}
         {unit < UNITS.length ? <a href={`${root}questions/unit-${unit + 1}/`}>أسئلة الوحدة التالية</a> : <a href={`${root}questions/#exam`}>جرّب الامتحان التجريبي</a>}

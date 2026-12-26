@@ -2,6 +2,7 @@ import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import {
   FAQ_ITEMS,
   JO_ACADEMY_COURSES,
+  EXAM_UNITS,
   ONLINE_EXAMS,
   SOCIAL_CHANNELS,
   TEACHER_INFO,
@@ -265,7 +266,7 @@ function llms(site: string) {
     '',
     '## أوراق العمل والامتحانات',
     ...WORKSHEETS.map((w) => `- [${w.title}](${w.url})`),
-    ...ONLINE_EXAMS.map((e) => `- [${e.title}: ${e.topic}](${e.url})`),
+    ...ONLINE_EXAMS.map((e) => `- [${e.title}، ${EXAM_UNITS[e.unit]}: ${e.topic}](${e.url})`),
     '',
     '## أسئلة شائعة',
     ...FAQ_ITEMS.flatMap((f) => [`### ${f.question}`, f.directAnswer, '']),

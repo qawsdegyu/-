@@ -18,8 +18,7 @@ export function Footer() {
           <div>
             <div className="footer-title">{TEACHER_INFO.name}</div>
             <p style={{ maxWidth: '390px', fontSize: '0.92rem', lineHeight: 1.8 }}>
-              خبرة 17 عاماً في تدريس الثقافة المالية والمحاسبة لطلبة التوجيهي، ومدقق
-              منهاج الثقافة المالية في المركز الوطني لتطوير المناهج، يدرّس في المدارس
+              خبرة 17 عاماً في تدريس الثقافة المالية والمحاسبة لطلبة التوجيهي، يدرّس في المدارس
               الخاصة والمراكز الثقافية ومنصة جو أكاديمي.
             </p>
           </div>
@@ -66,13 +65,13 @@ export function Footer() {
                 <li key={school.id}>{school.name}</li>
               ))}
               <li style={{ marginTop: '8px' }}>
-                هاتف الطلبة:{' '}
                 <a
-                  href={TEACHER_INFO.phoneTel}
-                  dir="ltr"
+                  href={TEACHER_INFO.whatsappDirect}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{ color: '#E6C372', fontWeight: 800 }}
                 >
-                  {TEACHER_INFO.phone}
+                  راسل الأستاذ عبر واتساب
                 </a>
               </li>
             </ul>

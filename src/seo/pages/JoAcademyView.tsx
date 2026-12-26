@@ -1,7 +1,6 @@
 import {
   JO_ACADEMY_COURSES,
   JO_COURSES_COUNT,
-  ONLINE_EXAMS,
   TEACHER_INFO,
   courseHours,
   coursePrice,
@@ -9,6 +8,7 @@ import {
 } from '../../data/siteData';
 import { Ext, Table } from '../kit';
 import type { QA } from '../lessons';
+import { ExamList } from './ExamList';
 import { Faq, Shell } from './Shell';
 import type { PageCtx } from './types';
 
@@ -86,18 +86,11 @@ export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
       </ol>
 
       <h2>امتحانات إلكترونية على جو أكاديمي</h2>
-      <ul>
-        {ONLINE_EXAMS.map((e) => (
-          <li key={e.id}>
-            <Ext href={e.url}>
-              {e.title}: {e.topic}
-            </Ext>
-          </li>
-        ))}
-      </ul>
+      <ExamList />
       <p>
         قبل الامتحان راجع <a href={`${root}financial-literacy/#lessons`}>شرح الدروس</a> أو{' '}
-        <a href={`${root}summaries/unit-1/`}>ملخص الوحدة الأولى</a>.
+        ملخص الوحدة: <a href={`${root}summaries/unit-1/`}>الأولى</a>، <a href={`${root}summaries/unit-2/`}>الثانية</a>،{' '}
+        <a href={`${root}summaries/unit-3/`}>الثالثة</a>.
       </p>
 
       <Faq items={JO.faq} />

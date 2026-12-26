@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { TEACHER_INFO } from '../../data/siteData';
 import { Ext } from '../kit';
 import type { QA } from '../lessons';
@@ -136,10 +136,10 @@ export function Shell({
               </a>
             ))}
           </nav>
-          <a href={TEACHER_INFO.phoneTel} className="btn btn-gold doc-nav-call">
-            <Phone size={16} aria-hidden="true" />
-            <span dir="ltr">{TEACHER_INFO.phone}</span>
-          </a>
+          <Ext href={TEACHER_INFO.whatsappDirect} className="btn btn-gold doc-nav-call">
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>واتساب</span>
+          </Ext>
         </div>
         <div className="doc-progress" aria-hidden="true" />
       </header>
@@ -226,9 +226,7 @@ export function Shell({
             <span>
               © {ctx.updated.slice(0, 4)} {TEACHER_INFO.name}
             </span>
-            <a href={TEACHER_INFO.phoneTel} dir="ltr">
-              {TEACHER_INFO.phone}
-            </a>
+            <Ext href={TEACHER_INFO.whatsappDirect}>راسل الأستاذ عبر واتساب</Ext>
           </div>
         </div>
       </footer>

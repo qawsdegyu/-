@@ -957,6 +957,10 @@ section[id] {
   box-shadow: var(--shadow-luxury);
 }
 
+.textbook-showcase + .textbook-showcase {
+  margin-top: 24px;
+}
+
 .textbook-3d-wrap {
   perspective: 900px;
 }
@@ -1097,14 +1101,6 @@ section[id] {
   gap: 24px;
   border: 1px solid rgba(201, 154, 59, 0.34);
   box-shadow: var(--shadow-luxury);
-}
-
-.concierge-phone {
-  font-family: 'Cairo', sans-serif;
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-  font-weight: 900;
-  direction: ltr;
-  display: inline-block;
 }
 
 /* Footer */

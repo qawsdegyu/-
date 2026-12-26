@@ -1,14 +1,10 @@
-import { useState } from 'react';
 import {
   AtSign,
-  Check,
-  Copy,
   ExternalLink,
   Facebook,
   GraduationCap,
   Instagram,
   MessageCircle,
-  Phone,
   Youtube,
 } from 'lucide-react';
 import { SOCIAL_CHANNELS, TEACHER_INFO } from '../data/siteData';
@@ -23,18 +19,6 @@ const ICON_MAP: Record<string, typeof Youtube> = {
 };
 
 export function SocialHub() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyPhone = async () => {
-    try {
-      await navigator.clipboard.writeText(TEACHER_INFO.phone);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
     <section
       id="contact"
@@ -45,7 +29,7 @@ export function SocialHub() {
         <div className="section-header-editorial">
           <div>
             <span className="eyebrow-gold">قنوات التواصل الرسمية والمجتمع الطلابي</span>
-            <h2 className="section-title">تواصل مباشر مع الأستاذ مختار ياسين</h2>
+            <h2 className="section-title">تواصل مع الأستاذ مختار ياسين</h2>
           </div>
           <p className="section-subtitle">
             انضم لمجتمع الواتساب الخاص بجيل 2009 وتابع أحدث الشروحات والملخصات عبر
@@ -122,21 +106,14 @@ export function SocialHub() {
                 marginBottom: '6px',
               }}
             >
-              الخط المباشر للطلبة والاستفسارات والتسجيل بالمراكز والدورات
+              للاستفسارات والتسجيل بالمراكز والدورات
             </span>
             <h3 className="font-display" style={{ fontSize: '1.48rem', fontWeight: 900 }}>
-              مكتب الأستاذ مختار ياسين
+              راسل الأستاذ عبر واتساب
             </h3>
-            <div className="concierge-phone gold-gradient-text" style={{ marginTop: '6px' }}>
-              {TEACHER_INFO.phone}
-            </div>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <a href={TEACHER_INFO.phoneTel} className="btn btn-gold">
-              <Phone size={18} />
-              <span>اتصال مباشر</span>
-            </a>
             <a
               href={TEACHER_INFO.whatsappDirect}
               target="_blank"
@@ -144,16 +121,8 @@ export function SocialHub() {
               className="btn btn-emerald"
             >
               <MessageCircle size={18} />
-              <span>واتساب مباشر</span>
+              <span>افتح واتساب</span>
             </a>
-            <button
-              type="button"
-              className="btn btn-glass-dark"
-              onClick={handleCopyPhone}
-            >
-              {copied ? <Check size={18} /> : <Copy size={18} />}
-              <span>{copied ? 'تم نسخ الرقم' : 'نسخ الرقم'}</span>
-            </button>
           </div>
         </div>
       </div>

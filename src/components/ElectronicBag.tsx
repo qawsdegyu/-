@@ -11,8 +11,9 @@ import {
   Search,
 } from 'lucide-react';
 import {
+  EXAM_UNITS,
   ONLINE_EXAMS,
-  TEXTBOOK,
+  TEXTBOOKS,
   VIDEO_SUMMARIES,
   WORKSHEETS,
   type VideoSummaryItem,
@@ -81,6 +82,7 @@ export function ElectronicBag({
         (item) =>
           !normalizedQuery ||
           item.title.toLowerCase().includes(normalizedQuery) ||
+          EXAM_UNITS[item.unit].includes(normalizedQuery) ||
           item.topic.toLowerCase().includes(normalizedQuery)
       ),
     [normalizedQuery]
@@ -102,7 +104,7 @@ export function ElectronicBag({
     { id: 'worksheets', label: 'أوراق العمل', count: filteredWorksheets.length, icon: FileText },
     { id: 'exams', label: 'الامتحانات الإلكترونية', count: filteredExams.length, icon: ClipboardCheck },
     { id: 'videos', label: 'ملخصات الفيديو', count: filteredVideos.length, icon: PlayCircle },
-    { id: 'textbook', label: 'الكتاب المدرسي', count: 1, icon: BookOpen },
+    { id: 'textbook', label: 'الكتاب المدرسي', count: TEXTBOOKS.length, icon: BookOpen },
   ];
 
   return (
@@ -110,7 +112,7 @@ export function ElectronicBag({
       <div className="container">
         <div className="section-header-editorial">
           <div>
-            <span className="eyebrow-gold">منصة المذاكرة الذكية • الفصل الأول (الوحدة الأولى)</span>
+            <span className="eyebrow-gold">منصة المذاكرة الذكية • الثقافة المالية</span>
             <h2 className="section-title">الحقيبة الإلكترونية التفاعلية</h2>
           </div>
           <p className="section-subtitle">
@@ -122,7 +124,7 @@ export function ElectronicBag({
         <div className="cockpit-header-bar">
           <div>
             <div className="font-display" style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--ink-900)' }}>
-              مؤشر إتقان الوحدة الأولى <span style={{ whiteSpace: 'nowrap' }}>(توجيهي 2009)</span>
+              مؤشر إنجازك <span style={{ whiteSpace: 'nowrap' }}>(توجيهي 2009)</span>
             </div>
             <div style={{ fontSize: '0.86rem', color: 'var(--ink-500)' }}>
               اضغط على «تحديد كمكتمل» عند إنهاء أي ورقة عمل أو امتحان أو فيديو لتتبع تقدمك
@@ -320,7 +322,7 @@ export function ElectronicBag({
                           lineHeight: 1,
                         }}
                       >
-                        {exam.lessonNumber}
+                        {exam.number}
                       </span>
 
                       <button
@@ -334,7 +336,7 @@ export function ElectronicBag({
                     </div>
 
                     <span className="eyebrow-gold" style={{ fontSize: '0.75rem', marginBottom: '8px' }}>
-                      {exam.platform}
+                      {EXAM_UNITS[exam.unit]} • جو أكاديمي
                     </span>
 
                     <h3
@@ -472,61 +474,63 @@ export function ElectronicBag({
           <a href="./videos/">كل فيديوهات الدروس مرتبة بحسب الوحدة</a>
         </p>
 
-        <article className="textbook-showcase" hidden={activeTab !== 'textbook'}>
-          <div className="textbook-3d-wrap">
-            <div className="textbook-3d-cover">
-              <img
-                src={TEXTBOOK.cover}
-                alt={TEXTBOOK.title}
-                loading="lazy"
-                decoding="async"
-              />
+        {TEXTBOOKS.map((book) => (
+          <article key={book.grade} className="textbook-showcase" hidden={activeTab !== 'textbook'}>
+            <div className="textbook-3d-wrap">
+              <div className="textbook-3d-cover">
+                <img
+                  src={book.cover}
+                  alt={`${book.title}، ${book.grade}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
-          </div>
 
-          <div>
-            <span
-              className="eyebrow-gold"
-              style={{
-                background: 'rgba(230, 195, 114, 0.14)',
-                color: '#E6C372',
-                borderColor: 'rgba(230, 195, 114, 0.35)',
-              }}
-            >
-              {TEXTBOOK.grade}
-            </span>
-            <h3
-              className="font-display"
-              style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 900, marginBottom: '10px' }}
-            >
-              {TEXTBOOK.title}
-            </h3>
-            <p style={{ color: '#E6C372', fontWeight: 700, fontSize: '0.95rem', marginBottom: '12px' }}>
-              {TEXTBOOK.publisher}
-            </p>
-            <p
-              style={{
-                color: 'rgba(241, 245, 249, 0.85)',
-                fontSize: '1rem',
-                marginBottom: '26px',
-                maxWidth: '580px',
-              }}
-            >
-              {TEXTBOOK.description}
-            </p>
+            <div>
+              <span
+                className="eyebrow-gold"
+                style={{
+                  background: 'rgba(230, 195, 114, 0.14)',
+                  color: '#E6C372',
+                  borderColor: 'rgba(230, 195, 114, 0.35)',
+                }}
+              >
+                {book.grade}
+              </span>
+              <h3
+                className="font-display"
+                style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 900, marginBottom: '10px' }}
+              >
+                {book.title}
+              </h3>
+              <p style={{ color: '#E6C372', fontWeight: 700, fontSize: '0.95rem', marginBottom: '12px' }}>
+                {book.publisher}
+              </p>
+              <p
+                style={{
+                  color: 'rgba(241, 245, 249, 0.85)',
+                  fontSize: '1rem',
+                  marginBottom: '26px',
+                  maxWidth: '580px',
+                }}
+              >
+                {book.description}
+              </p>
 
-            <a
-              href={TEXTBOOK.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-gold"
-            >
-              <BookOpen size={18} />
-              <span>فتح وقراءة كتاب الطالب (PDF)</span>
-              <ExternalLink size={16} />
-            </a>
-          </div>
-        </article>
+              <a
+                href={book.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold"
+              >
+                <BookOpen size={18} />
+                <span>فتح وقراءة كتاب الطالب (PDF)</span>
+                <ExternalLink size={16} />
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -548,7 +552,7 @@ function EmptySearchState({ onReset }: { onReset: () => void }) {
         لا توجد عناصر مطابقة لعبارة البحث في هذا القسم.
       </p>
       <button type="button" className="btn btn-ivory" onClick={onReset}>
-        عرض جميع دروس الوحدة الأولى
+        عرض كل العناصر
       </button>
     </div>
   );

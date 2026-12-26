@@ -41,7 +41,7 @@ export function FaqAeoSection() {
           <p className="aeo-speakable-summary">
             الأستاذ <strong>مختار ياسين</strong> معلم أردني خبير في تدريس مادتي{' '}
             <strong>الثقافة المالية</strong> (لطلبة حقل الأعمال وطلبة حقل اللغات والقانون) و
-            <strong>المحاسبة</strong> للتوجيهي، و<strong>مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج</strong>، بخبرة <strong>17 سنة</strong>، يدرّس حالياً في{' '}
+            <strong>المحاسبة</strong> للتوجيهي، بخبرة <strong>17 سنة</strong>، يدرّس حالياً في{' '}
             <strong>مدارس سكاي الوطنية</strong> و<strong>مدارس ألفا الدولية</strong> و
             <strong>مدارس الشوف الدولية</strong> وعبر منصة <strong>جو أكاديمي</strong>، وقد
             خرّج أكثر من <strong>100 طالب من أوائل المملكة</strong> وأكثر من{' '}
@@ -86,11 +86,11 @@ export function FaqAeoSection() {
                 لم تجد سؤالك؟
               </span>
               <h3 className="font-display" style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
-                تواصل مباشرة مع مكتب الأستاذ مختار ياسين
+                اسأل الأستاذ مختار ياسين
               </h3>
               <p style={{ fontSize: '0.9rem', color: 'rgba(241, 245, 249, 0.84)', marginBottom: '18px' }}>
                 اسأل عن مواعيد المراكز، بطاقات جو أكاديمي، أو الانضمام لقروبات جيل 2009 عبر
-                الرقم المخصص للطلبة.
+                واتساب.
               </p>
             </div>
 
@@ -103,9 +103,6 @@ export function FaqAeoSection() {
                 style={{ flex: 1 }}
               >
                 اسأل عبر واتساب
-              </a>
-              <a href={TEACHER_INFO.phoneTel} className="btn btn-glass-dark" dir="ltr">
-                {TEACHER_INFO.phone}
               </a>
             </div>
           </article>

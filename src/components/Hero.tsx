@@ -27,7 +27,7 @@ export function Hero({ onOpenBagTab }: HeroProps) {
               marginBottom: '16px',
             }}
           >
-            {TEACHER_INFO.nccdRole}
+            {TEACHER_INFO.role}
           </p>
 
           <div className="hero-quote-rule">
@@ -89,7 +89,7 @@ export function Hero({ onOpenBagTab }: HeroProps) {
                     {TEACHER_INFO.name}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#E6C372', fontWeight: 600 }}>
-                    مدقق منهاج الثقافة المالية • جو أكاديمي
+                    معلم الثقافة المالية • جو أكاديمي
                   </div>
                 </div>
                 <span

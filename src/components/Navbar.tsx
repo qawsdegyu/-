@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { TEACHER_INFO } from '../data/siteData';
 
 const NAV_ITEMS = [
@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: 'شرح الدروس', href: '#lessons' },
   { label: 'الدورات الرسمية', href: '#courses' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
-  { label: 'التواصل المباشر', href: '#contact' },
+  { label: 'التواصل', href: '#contact' },
 ];
 
 export function Navbar() {
@@ -51,13 +51,14 @@ export function Navbar() {
 
           <div className="nav-actions">
             <a
-              href={TEACHER_INFO.phoneTel}
+              href={TEACHER_INFO.whatsappDirect}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-gold"
               style={{ padding: '9px 16px', fontSize: '0.86rem' }}
-              aria-label="اتصال هاتفي مع الأستاذ"
             >
-              <Phone size={15} />
-              <span dir="ltr">{TEACHER_INFO.phone}</span>
+              <MessageCircle size={15} />
+              <span>واتساب</span>
             </a>
           </div>
 
@@ -84,12 +85,14 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href={TEACHER_INFO.phoneTel}
+            href={TEACHER_INFO.whatsappDirect}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn btn-gold"
             onClick={() => setOpen(false)}
           >
-            <Phone size={16} />
-            <span>اتصال مباشر: {TEACHER_INFO.phone}</span>
+            <MessageCircle size={16} />
+            <span>راسل الأستاذ عبر واتساب</span>
           </a>
         </div>
       </header>

@@ -7,7 +7,7 @@ import {
   Compass,
   ExternalLink,
   GraduationCap,
-  Phone,
+  MessageCircle,
 } from 'lucide-react';
 import {
   CAREER_MILESTONES,
@@ -80,7 +80,7 @@ export function CareerCVShowcase() {
                 marginBottom: '20px',
               }}
             >
-              {TEACHER_INFO.nccdRole}
+              {TEACHER_INFO.role}
             </div>
 
             <div className="cv-scorecard">
@@ -108,9 +108,15 @@ export function CareerCVShowcase() {
                 <span>ملف الأستاذ على جو أكاديمي</span>
                 <ExternalLink size={15} />
               </a>
-              <a href={TEACHER_INFO.phoneTel} className="btn btn-glass-dark" style={{ width: '100%' }}>
-                <Phone size={15} />
-                <span dir="ltr">{TEACHER_INFO.phone}</span>
+              <a
+                href={TEACHER_INFO.whatsappDirect}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-glass-dark"
+                style={{ width: '100%' }}
+              >
+                <MessageCircle size={15} />
+                <span>راسل الأستاذ عبر واتساب</span>
               </a>
             </div>
           </aside>

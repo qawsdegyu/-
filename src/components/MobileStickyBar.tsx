@@ -1,4 +1,4 @@
-import { FolderKanban, MessageCircle, Phone } from 'lucide-react';
+import { BookOpen, FolderKanban, MessageCircle } from 'lucide-react';
 import { TEACHER_INFO } from '../data/siteData';
 
 export function MobileStickyBar() {
@@ -17,9 +17,9 @@ export function MobileStickyBar() {
         <MessageCircle size={17} />
         <span>واتساب</span>
       </a>
-      <a href={TEACHER_INFO.phoneTel} className="mobile-sxo-btn mobile-sxo-call">
-        <Phone size={17} />
-        <span dir="ltr">{TEACHER_INFO.phone}</span>
+      <a href="#lessons" className="mobile-sxo-btn mobile-sxo-call">
+        <BookOpen size={17} />
+        <span>الدروس</span>
       </a>
     </div>
   );

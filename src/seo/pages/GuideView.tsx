@@ -149,7 +149,7 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
             'تدريب بعد كل درس',
             'المادة تُتقن بحل العمليات لا بالحفظ',
             <>
-              <a href={`${root}questions/`}>أسئلة على كل درس</a>، و{ONLINE_EXAMS.length} امتحانات إلكترونية، و
+              <a href={`${root}questions/`}>أسئلة على كل درس</a>، و{ONLINE_EXAMS.length} امتحاناً إلكترونياً، و
               {WORKSHEETS.length} أوراق عمل
             </>,
           ],

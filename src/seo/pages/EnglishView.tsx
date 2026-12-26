@@ -136,7 +136,7 @@ export function EnglishView({ ctx }: { ctx: PageCtx }) {
             <h2>Contact</h2>
             <ul>
               <li>
-                Phone and WhatsApp: <Ext href={TEACHER_INFO.whatsappDirect}>+962 79 616 9709</Ext>
+                WhatsApp: <Ext href={TEACHER_INFO.whatsappDirect}>message the teacher</Ext>
               </li>
               <li>
                 YouTube: <Ext href={CHANNEL_URL}>@mukhtaryassen87</Ext>
