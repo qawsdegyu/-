@@ -15,7 +15,7 @@ export function changedPaths(sent, current) {
 }
 
 /** ينتظر حتى تصبح النسخة الجديدة هي المنشورة، حتى لا نرسل المحرك إلى نسخة قديمة */
-export async function waitUntilLive(site, build, { tries = 10, wait = 15_000 } = {}) {
+export async function waitUntilLive(site, build, { tries = 24, wait = 15_000 } = {}) {
   for (let i = 0; i < tries; i++) {
     if (i) await sleep(wait);
     try {
