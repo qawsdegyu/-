@@ -5,11 +5,11 @@
     "pages": 54,
     "links": 47,
     "videos": 16,
-    "ms": 146,
+    "ms": 136,
     "problems": [],
     "unknown": [
-      "https://www.nccd.gov.jo/ar/pages/TextBooksGrade/83 (لم يرد)",
       "https://nccd.gov.jo/EBV4.0/Root_Storage/AR/2026-2027 book/Financial culture/G12/2/الثقافة المالية 12 ف2.pdf (لم يرد)",
+      "https://www.nccd.gov.jo/ar/pages/TextBooksGrade/83 (لم يرد)",
       "https://nccd.gov.jo/EBV4.0/Root_Storage/AR/2026-2027 book/Financial culture/G12/1/الثقافة المالية 12 ف1  .pdf (لم يرد)",
       "https://www.imf.org/ar/about/factsheets/imf-at-a-glance (403)",
       "https://www.cbj.gov.jo/Default/Ar (لم يرد)",
@@ -28,7 +28,7 @@
     {
       "date": "2026-12-26",
       "pages": 54,
-      "ms": 146,
+      "ms": 136,
       "problems": 0
     }
   ]
