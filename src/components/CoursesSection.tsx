@@ -4,6 +4,9 @@ import { JO_ACADEMY_COURSES, JO_COURSES_COUNT, TEACHER_INFO } from '../data/site
 
 type CourseFilter = 'all' | '2009' | 'takhassus' | 'takmeeli';
 
+/** ما يظهر قبل الضغط على «عرض كل الدورات» */
+const SHOWN = 3;
+
 const FILTERS: { id: CourseFilter; label: string }[] = [
   { id: 'all', label: `جميع الدورات (${JO_ACADEMY_COURSES.length})` },
   { id: '2009', label: 'توجيهي جيل 2009 والتأسيس' },
@@ -13,6 +16,7 @@ const FILTERS: { id: CourseFilter; label: string }[] = [
 
 export function CoursesSection() {
   const [filter, setFilter] = useState<CourseFilter>('all');
+  const [showAll, setShowAll] = useState(false);
 
   const featuredCourse = JO_ACADEMY_COURSES.find((c) => c.isFeatured);
 
@@ -29,8 +33,7 @@ export function CoursesSection() {
       <div className="container">
         <div className="section-header-editorial">
           <div>
-            <span className="eyebrow-gold">منصة جو أكاديمي التعليمية</span>
-            <h2 className="section-title">الدورات والبرامج التدريبية المعتمدة</h2>
+            <h2 className="section-title">دورات الأستاذ على جو أكاديمي</h2>
           </div>
           <p className="section-subtitle">
             ابدأ بالدورة التأسيسية المجانية، ثم انتقل إلى الدورات التفاعلية المباشرة أو
@@ -114,8 +117,8 @@ export function CoursesSection() {
         </div>
 
         <div className="cards-grid-3">
-          {regularCourses.map((course) => (
-            <article key={course.id} className="course-card">
+          {regularCourses.map((course, i) => (
+            <article key={course.id} className="course-card" hidden={!showAll && i >= SHOWN}>
               <div className="course-cover-wrap">
                 <img
                   src={course.cover}
@@ -185,14 +188,19 @@ export function CoursesSection() {
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '34px' }}>
+        <div className="section-more">
+          {!showAll && regularCourses.length > SHOWN && (
+            <button type="button" className="btn btn-obsidian" onClick={() => setShowAll(true)}>
+              عرض كل الدورات هنا ({regularCourses.length})
+            </button>
+          )}
           <a
             href={TEACHER_INFO.joAcademyProfile}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ivory"
           >
-            <span>استعرض كافة الدورات ({JO_COURSES_COUNT} دورة) على جو أكاديمي</span>
+            <span>صفحة الأستاذ على جو أكاديمي ({JO_COURSES_COUNT} دورة)</span>
             <ExternalLink size={16} />
           </a>
         </div>

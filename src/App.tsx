@@ -6,11 +6,11 @@ import { FaqAeoSection } from './components/FaqAeoSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LessonGuides } from './components/LessonGuides';
-import { MobileStickyBar } from './components/MobileStickyBar';
 import { Navbar } from './components/Navbar';
 import { SocialHub } from './components/SocialHub';
 import { VideoModal } from './components/VideoModal';
 import type { VideoSummaryItem } from './data/siteData';
+import { TabBar } from './seo/siteNav';
 
 type BagTab = 'worksheets' | 'exams' | 'videos' | 'textbook';
 
@@ -22,20 +22,20 @@ export default function App() {
     <>
       <Navbar />
       <main>
-        <Hero onOpenBagTab={setBagTab} />
-        <CareerCVShowcase />
+        <Hero />
+        <LessonGuides />
         <ElectronicBag
           activeTab={bagTab}
           onChangeTab={setBagTab}
           onSelectVideo={setActiveVideo}
         />
-        <LessonGuides />
         <CoursesSection />
+        <CareerCVShowcase />
         <FaqAeoSection />
         <SocialHub />
       </main>
       <Footer />
-      <MobileStickyBar />
+      <TabBar />
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </>
   );

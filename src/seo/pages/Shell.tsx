@@ -1,19 +1,12 @@
 import type { ReactNode } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Menu, MessageCircle } from 'lucide-react';
 import { TEACHER_INFO } from '../../data/siteData';
 import { Ext } from '../kit';
 import type { QA } from '../lessons';
+import { NAV, TabBar, navHref } from '../siteNav';
 import type { Crumb, PageCtx } from './types';
 
 export const GUIDE_CRUMB: Crumb = ['دليل الثقافة المالية', 'financial-literacy/'];
-
-const NAV: Crumb[] = [
-  ['الدروس', 'financial-literacy/#lessons'],
-  ['الأسئلة', 'questions/'],
-  ['الفيديوهات', 'videos/'],
-  ['الأدوات', 'financial-literacy/#tools'],
-  ['جو أكاديمي', 'joacademy/'],
-];
 
 const FOOTER: { title: string; links: Crumb[] }[] = [
   {
@@ -116,6 +109,16 @@ export function Shell({
   lesson?: boolean;
 }) {
   const { root } = ctx;
+  const links = NAV.map(([name, path]) => (
+    <a
+      key={path}
+      href={navHref(root, path)}
+      className="nav-link"
+      aria-current={!path.startsWith('#') && ctx.path.startsWith(path) ? 'page' : undefined}
+    >
+      {name}
+    </a>
+  ));
   return (
     <>
       <a href="#content" className="skip-link">
@@ -129,17 +132,19 @@ export function Shell({
               <span className="brand-tag">الثقافة المالية والمحاسبة</span>
             </span>
           </a>
-          <nav className="doc-nav" aria-label="التنقل الرئيسي">
-            {NAV.map(([name, path]) => (
-              <a key={path} href={root + path} className="nav-link">
-                {name}
-              </a>
-            ))}
+          <nav className="doc-nav doc-nav-wide" aria-label="التنقل الرئيسي">
+            {links}
           </nav>
           <Ext href={TEACHER_INFO.whatsappDirect} className="btn btn-gold doc-nav-call">
             <MessageCircle size={16} aria-hidden="true" />
             <span>واتساب</span>
           </Ext>
+          <details className="site-menu">
+            <summary aria-label="القائمة">
+              <Menu size={22} aria-hidden="true" />
+            </summary>
+            <nav aria-label="القائمة">{links}</nav>
+          </details>
         </div>
         <div className="doc-progress" aria-hidden="true" />
       </header>
@@ -230,6 +235,7 @@ export function Shell({
           </div>
         </div>
       </footer>
+      <TabBar root={root} path={ctx.path || '404'} />
     </>
   );
 }

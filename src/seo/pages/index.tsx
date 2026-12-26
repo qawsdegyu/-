@@ -65,6 +65,7 @@ const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
   type: 'article',
   share: `شرح ${lesson.name}`,
   parents: [GUIDE_CRUMB],
+  script: 'lesson',
   faq: lesson.faq,
   view: (ctx) => <LessonView ctx={ctx} lesson={lesson} />,
   nodes(s, meta) {

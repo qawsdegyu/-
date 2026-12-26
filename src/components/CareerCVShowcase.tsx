@@ -68,6 +68,10 @@ export function CareerCVShowcase() {
               {TEACHER_INFO.bioMain}
             </p>
 
+            <div className="hero-quote-rule">
+              <p className="hero-quote-text">{TEACHER_INFO.quote}</p>
+            </div>
+
             <div
               style={{
                 padding: '10px 14px',

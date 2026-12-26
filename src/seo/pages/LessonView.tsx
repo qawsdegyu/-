@@ -1,5 +1,5 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Download, FileText, MessageCircle, Play, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Download, FileText, Play, Sparkles, X } from 'lucide-react';
 import { ONLINE_EXAMS, TEACHER_INFO, WORKSHEETS } from '../../data/siteData';
 import { KIND_LABEL, clock, videosFor, watchUrl } from '../../data/videos';
 import { OFFICIAL } from '../../data/official';
@@ -42,6 +42,15 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
   const tools = toolsFor(lesson.key);
   const questions = questionsOf(lesson.key).length;
   const questionsUrl = `${root}questions/unit-${lesson.unit}/#${lesson.slug}`;
+  const exam = exams[0];
+  const steps: { name: string; note: string; href: string; out?: boolean }[] = [
+    { name: 'اقرأ الشرح', note: main ? 'أو احضر الفيديو' : 'بأمثلة محلولة', href: '#explain' },
+    { name: 'راجع الملخص', note: 'النقاط المهمة في صورة', href: '#summary' },
+    { name: 'حل الأسئلة', note: `${questions} أسئلة بتصحيح فوري`, href: questionsUrl },
+    exam
+      ? { name: 'قدّم الامتحان', note: `${exam.lessonKeys.length ? 'امتحان الدرس' : 'امتحان الوحدة'} على جو أكاديمي`, href: exam.url, out: true }
+      : { name: 'جرّب امتحاناً', note: 'أسئلة عشوائية من الوحدة', href: `${root}questions/#exam` },
+  ];
   const image = `${root}images/lessons/${lesson.slug}.webp`;
 
   return (
@@ -65,42 +74,24 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
         </>
       }
       extra={
-        <>
-          <dl className="hero-metrics-inline doc-metrics">
-            <div className="hero-metric-item">
-              <dt className="hero-metric-lbl">ترتيب الدرس في الوحدة</dt>
-              <dd className="hero-metric-num">
-                {unitLessons.findIndex((l) => l.slug === lesson.slug) + 1} من {unitLessons.length}
-              </dd>
-            </div>
-            <div className="hero-metric-item">
-              <dt className="hero-metric-lbl">أسئلة مع الإجابات</dt>
-              <dd className="hero-metric-num">{questions}</dd>
-            </div>
-            {main?.duration ? (
-              <div className="hero-metric-item">
-                <dt className="hero-metric-lbl">مدة الفيديو</dt>
-                <dd className="hero-metric-num">{clock(main.duration)}</dd>
-              </div>
-            ) : (
-              <div className="hero-metric-item">
-                <dt className="hero-metric-lbl">أفكار رئيسية</dt>
-                <dd className="hero-metric-num">{KEY_POINTS[lesson.key].length}</dd>
-              </div>
-            )}
-          </dl>
-          <div className="hero-ctas">
-            <a href={questionsUrl} className="btn btn-gold">
-              <ClipboardCheck size={18} aria-hidden="true" /> حل أسئلة الدرس
-            </a>
-            <a href="#summary" className="btn btn-glass-dark">
-              <FileText size={18} aria-hidden="true" /> الملخص المصور
-            </a>
-            <Ext href={TEACHER_INFO.whatsappDirect} className="btn btn-emerald">
-              <MessageCircle size={18} aria-hidden="true" /> اسأل الأستاذ
-            </Ext>
-          </div>
-        </>
+        <ol className="lesson-steps">
+          {steps.map((s, n) => (
+            <li key={s.name}>
+              <a
+                href={s.href}
+                target={s.out ? '_blank' : undefined}
+                rel={s.out ? 'noopener noreferrer' : undefined}
+                className={n ? undefined : 'first'}
+              >
+                <b>{n + 1}</b>
+                <span>
+                  <strong>{s.name}</strong>
+                  <small>{s.note}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
       }
       media={
         main ? (
@@ -109,7 +100,9 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
             <figcaption>
               <span>
                 <strong>{main.title}</strong>
-                <small>{KIND_LABEL[main.kind]} مع الأستاذ مختار ياسين</small>
+                <small>
+                  {KIND_LABEL[main.kind]} مع الأستاذ مختار ياسين{main.duration && ` • ${clock(main.duration)}`}
+                </small>
               </span>
               <Ext href={watchUrl(main.id)}>على يوتيوب</Ext>
             </figcaption>
@@ -139,7 +132,11 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
             <ol>
               {unitLessons.map((l) => (
                 <li key={l.slug}>
-                  <a href={`${root}lessons/${l.slug}/`} aria-current={l.slug === lesson.slug ? 'page' : undefined}>
+                  <a
+                    href={`${root}lessons/${l.slug}/`}
+                    data-slug={l.slug}
+                    aria-current={l.slug === lesson.slug ? 'page' : undefined}
+                  >
                     {l.name}
                   </a>
                 </li>
@@ -153,7 +150,7 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
           <div data-toc="side" />
         </aside>
 
-        <div className="lesson-main">
+        <div className="lesson-main" id="explain">
           {toCards(lesson.body).map((card, n) => (
             <section key={n} className="lesson-card">
               {card}
@@ -288,22 +285,9 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
             </div>
           </section>
 
-          <section className="lesson-refs">
-            <h2>المراجع</h2>
-            <ul>
-              <li>
-                <Ext href={unit.semester === 1 ? OFFICIAL.semester1 : OFFICIAL.semester2}>
-                  كتاب الطالب: الثقافة المالية، الصف الثاني عشر، {semester} (PDF)
-                </Ext>
-                ، المركز الوطني لتطوير المناهج، الطبعة الثانية 2026.
-              </li>
-              {lesson.sources?.map((s) => (
-                <li key={s.url}>
-                  <Ext href={s.url}>{s.label}</Ext>، الموقع الرسمي.
-                </li>
-              ))}
-            </ul>
-            <p>الأمثلة والأسئلة في هذه الصفحة من إعداد الموقع، وليست منقولة من الكتاب.</p>
+          <section className="lesson-done no-print" data-lesson={lesson.slug} hidden>
+            <p>هل أنهيت هذا الدرس؟ علّمه لتعرف أين وصلت.</p>
+            <button type="button">نعم، أنهيته</button>
           </section>
 
           <nav className="lesson-pager" aria-label="التنقل بين الدروس">
@@ -324,20 +308,27 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
               <ArrowLeft size={20} aria-hidden="true" />
             </a>
           </nav>
+
+          <section className="lesson-refs">
+            <h2>المراجع</h2>
+            <ul>
+              <li>
+                <Ext href={unit.semester === 1 ? OFFICIAL.semester1 : OFFICIAL.semester2}>
+                  كتاب الطالب: الثقافة المالية، الصف الثاني عشر، {semester} (PDF)
+                </Ext>
+                ، المركز الوطني لتطوير المناهج، الطبعة الثانية 2026.
+              </li>
+              {lesson.sources?.map((s) => (
+                <li key={s.url}>
+                  <Ext href={s.url}>{s.label}</Ext>، الموقع الرسمي.
+                </li>
+              ))}
+            </ul>
+            <p>الأمثلة والأسئلة في هذه الصفحة من إعداد الموقع، وليست منقولة من الكتاب.</p>
+          </section>
         </div>
       </div>
 
-      <nav className="mobile-sxo-bar no-print" aria-label="روابط سريعة">
-        <a href={questionsUrl} className="mobile-sxo-btn">
-          <ClipboardCheck size={16} aria-hidden="true" /> الأسئلة
-        </a>
-        <Ext href={TEACHER_INFO.whatsappDirect} className="mobile-sxo-btn mobile-sxo-whatsapp">
-          <MessageCircle size={16} aria-hidden="true" /> واتساب
-        </Ext>
-        <a href="#summary" className="mobile-sxo-btn mobile-sxo-call">
-          <FileText size={16} aria-hidden="true" /> الملخص
-        </a>
-      </nav>
     </Shell>
   );
 }

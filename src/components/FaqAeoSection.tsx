@@ -1,4 +1,4 @@
-import { BookOpenCheck, CheckCircle2, HelpCircle, ShieldCheck } from 'lucide-react';
+import { BookOpenCheck, ChevronDown, ShieldCheck } from 'lucide-react';
 import { FAQ_ITEMS, TEACHER_INFO, VERIFIED_FACTS_EEAT } from '../data/siteData';
 
 export function FaqAeoSection() {
@@ -7,12 +7,10 @@ export function FaqAeoSection() {
       <div className="container">
         <div className="section-header-editorial">
           <div>
-            <span className="eyebrow-gold">إجابات مباشرة</span>
             <h2 className="section-title">أسئلة شائعة عن الأستاذ مختار ياسين والمادة</h2>
           </div>
           <p className="section-subtitle">
-            إجابات دقيقة ومباشرة حول مسيرة الأستاذ مختار ياسين، المادة، المدارس، والحقيبة
-            الإلكترونية لطلبة التوجيهي في الأردن
+            اضغط على السؤال لترى الإجابة
           </p>
         </div>
 
@@ -48,6 +46,10 @@ export function FaqAeoSection() {
             <strong>2,000 طالب حاصل على العلامة الكاملة</strong>.
           </p>
 
+          <details className="fact-fold">
+            <summary>
+              كل المعلومات <ChevronDown size={18} aria-hidden="true" />
+            </summary>
           <dl className="eeat-dl-grid">
             {VERIFIED_FACTS_EEAT.map((row) => (
               <div key={row.term} className="eeat-dl-item">
@@ -56,28 +58,20 @@ export function FaqAeoSection() {
               </div>
             ))}
           </dl>
+          </details>
         </article>
 
         {/* AEO Direct-Answer Q&A Cards */}
         <div className="faq-grid" aria-label="الأسئلة الشائعة والإجابات المباشرة">
           {FAQ_ITEMS.map((item) => (
-            <article key={item.id} className="faq-card">
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '10px' }}>
-                <HelpCircle
-                  size={20}
-                  color="#C99A3B"
-                  style={{ flexShrink: 0, marginTop: '4px' }}
-                />
+            <details key={item.id} className="faq-card faq-fold">
+              <summary>
                 <h3 className="font-display faq-question">{item.question}</h3>
-              </div>
-
+                <ChevronDown size={20} aria-hidden="true" />
+              </summary>
               <p className="faq-direct-answer">{item.directAnswer}</p>
-
-              <div className="faq-supporting">
-                <CheckCircle2 size={15} color="#0E8D5E" style={{ flexShrink: 0 }} />
-                <span>{item.supportingFact}</span>
-              </div>
-            </article>
+              <p className="faq-supporting">{item.supportingFact}</p>
+            </details>
           ))}
 
           <article className="faq-card faq-cta-card">

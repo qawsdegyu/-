@@ -112,25 +112,14 @@ export function ElectronicBag({
       <div className="container">
         <div className="section-header-editorial">
           <div>
-            <span className="eyebrow-gold">منصة المذاكرة الذكية • الثقافة المالية</span>
-            <h2 className="section-title">الحقيبة الإلكترونية التفاعلية</h2>
+            <h2 className="section-title">أوراق العمل والامتحانات والكتاب</h2>
           </div>
           <p className="section-subtitle">
-            ابحث بسرعة في أوراق العمل، الامتحانات المحوسبة، ملخصات الفيديو، والكتاب
-            المدرسي وتابع نسبة إنجازك
+            الحقيبة الإلكترونية: اختر النوع، ثم افتح الملف. وإذا أنهيته فاضغط «تحديد كمكتمل»
           </p>
         </div>
 
         <div className="cockpit-header-bar">
-          <div>
-            <div className="font-display" style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--ink-900)' }}>
-              مؤشر إنجازك <span style={{ whiteSpace: 'nowrap' }}>(توجيهي 2009)</span>
-            </div>
-            <div style={{ fontSize: '0.86rem', color: 'var(--ink-500)' }}>
-              اضغط على «تحديد كمكتمل» عند إنهاء أي ورقة عمل أو امتحان أو فيديو لتتبع تقدمك
-            </div>
-          </div>
-
           <div className="mastery-meter">
             <div
               style={{

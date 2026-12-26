@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { TEACHER_INFO } from '../data/siteData';
+import { NAV, navHref } from '../seo/siteNav';
 
-const NAV_ITEMS = [
-  { label: 'الرئيسية', href: '#top' },
-  { label: 'السيرة الذاتية', href: '#cv' },
-  { label: 'الحقيبة الإلكترونية', href: '#bag' },
-  { label: 'شرح الدروس', href: '#lessons' },
-  { label: 'الدورات الرسمية', href: '#courses' },
-  { label: 'الأسئلة الشائعة', href: '#faq' },
-  { label: 'التواصل', href: '#contact' },
-];
+const NAV_ITEMS = NAV.map(([label, path]) => ({ label, href: navHref('', path) }));
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -37,7 +30,7 @@ export function Navbar() {
           <a href="#top" className="brand">
             <div>
               <span className="brand-name">{TEACHER_INFO.name}</span>
-              <span className="brand-tag">الثقافة المالية والمحاسبة • 17 عاماً خبرة</span>
+              <span className="brand-tag">الثقافة المالية والمحاسبة</span>
             </div>
           </a>
 

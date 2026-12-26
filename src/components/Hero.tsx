@@ -1,157 +1,99 @@
-import { Award, ClipboardCheck, FileText, FolderKanban, HelpCircle, MessageCircle, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, FileText, GraduationCap, MessageCircle, Play } from 'lucide-react';
 import { TEACHER_INFO } from '../data/siteData';
+import { LESSON_INDEX } from '../seo/lessonIndex';
 
-interface HeroProps {
-  onOpenBagTab: (tab: 'worksheets' | 'exams' | 'videos' | 'textbook') => void;
-}
+const GOALS = [
+  { href: '#lessons', icon: BookOpen, name: 'أفهم درساً', text: `${LESSON_INDEX.length} درساً مشروحاً بالترتيب` },
+  { href: './questions/', icon: ClipboardCheck, name: 'أحل أسئلة', text: 'تصحيح فوري وامتحان تجريبي' },
+  { href: './videos/', icon: Play, name: 'أحضر فيديو', text: 'مرتبة بحسب الدرس' },
+  { href: '#bag', icon: FileText, name: 'أوراق عمل والكتاب', text: 'ملفات جاهزة للفتح والطباعة' },
+];
 
-export function Hero({ onOpenBagTab }: HeroProps) {
+export function Hero() {
   return (
     <>
-      <section id="top" className="hero-stage">
-      <div className="hero-architectural-grid" aria-hidden="true" />
-      <div className="container hero-inner">
-        <div>
-          <div className="hero-kicker">
-            <Sparkles size={15} />
-            <span>{TEACHER_INFO.badge}</span>
-          </div>
+      <section id="top" className="hero-stage home-hero">
+        <div className="hero-architectural-grid" aria-hidden="true" />
+        <div className="container hero-inner">
+          <div>
+            <div className="hero-kicker">{TEACHER_INFO.badge}</div>
+            <h1 className="hero-title">{TEACHER_INFO.name}</h1>
+            <p className="hero-role gold-gradient-text">{TEACHER_INFO.role}</p>
+            <p className="home-lead">
+              كل دروس المادة مشروحة بالترتيب، ومع كل درس ملخص وأسئلة. الشرح على هذا الموقع مجاني وبدون تسجيل.
+            </p>
 
-          <h1 className="hero-title">{TEACHER_INFO.name}</h1>
-          <p className="hero-role gold-gradient-text">{TEACHER_INFO.luxuryTagline}</p>
-          <p
-            style={{
-              fontSize: '0.96rem',
-              fontWeight: 700,
-              color: 'rgba(241, 245, 249, 0.92)',
-              marginBottom: '16px',
-            }}
-          >
-            {TEACHER_INFO.role}
-          </p>
-
-          <div className="hero-quote-rule">
-            <p className="hero-quote-text">{TEACHER_INFO.quote}</p>
-          </div>
-
-          <div className="hero-metrics-inline" aria-label="أرقام ومؤشرات التميز">
-            <div className="hero-metric-item">
-              <div className="hero-metric-num">١٧ سنة</div>
-              <div className="hero-metric-lbl">خبرة في تدريس التوجيهي</div>
+            <div className="hero-ctas">
+              <a href="#lessons" className="btn btn-gold">
+                <BookOpen size={18} aria-hidden="true" />
+                <span>اختر درسك وابدأ</span>
+              </a>
+              <a href="#courses" className="btn btn-glass-dark">
+                <GraduationCap size={18} aria-hidden="true" />
+                <span>دورات الأستاذ</span>
+              </a>
+              <a
+                href={TEACHER_INFO.whatsappCommunity}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-glass-dark"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>قروب الواتساب</span>
+              </a>
             </div>
-            <div className="hero-metric-item">
-              <div className="hero-metric-num">+100</div>
-              <div className="hero-metric-lbl">طالب من أوائل المملكة</div>
-            </div>
-            <div className="hero-metric-item">
-              <div className="hero-metric-num">+2,000</div>
-              <div className="hero-metric-lbl">علامة كاملة بالثقافة المالية</div>
-            </div>
+
+            <dl className="hero-metrics-inline home-metrics">
+              <div className="hero-metric-item">
+                <dt className="hero-metric-lbl">سنة خبرة</dt>
+                <dd className="hero-metric-num">{TEACHER_INFO.experienceYears}</dd>
+              </div>
+              <div className="hero-metric-item">
+                <dt className="hero-metric-lbl">من أوائل المملكة</dt>
+                <dd className="hero-metric-num">{TEACHER_INFO.topRankStudents}</dd>
+              </div>
+              <div className="hero-metric-item">
+                <dt className="hero-metric-lbl">علامة كاملة</dt>
+                <dd className="hero-metric-num">{TEACHER_INFO.fullMarkStudents}</dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="hero-ctas">
-            <a href="#cv" className="btn btn-gold">
-              <Award size={18} />
-              <span>استعراض السيرة الذاتية</span>
-            </a>
-            <a href="#bag" className="btn btn-glass-dark">
-              <FolderKanban size={18} />
-              <span>الحقيبة الإلكترونية</span>
-            </a>
-            <a
-              href={TEACHER_INFO.whatsappCommunity}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-emerald"
-            >
-              <MessageCircle size={18} />
-              <span>قروب الواتساب</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="portrait-gallery-stage">
-          <div className="portrait-arch-outer">
-            <div className="portrait-arch-inner">
-              <img
-                src={TEACHER_INFO.portraitHero}
-                srcSet="./images/teacher-portrait-560.webp 560w, ./images/teacher-portrait.webp 780w"
-                sizes="(max-width: 480px) 88vw, 400px"
-                alt={`${TEACHER_INFO.name} — أستاذ الثقافة المالية والمحاسبة للتوجيهي في الأردن`}
-                fetchPriority="high"
-                width={780}
-                height={1171}
-                className="portrait-arch-img"
-              />
-              <div className="portrait-nameplate">
-                <div>
-                  <div className="font-display" style={{ fontWeight: 800, fontSize: '1rem', color: '#FFFFFF' }}>
-                    {TEACHER_INFO.name}
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: '#E6C372', fontWeight: 600 }}>
-                    معلم الثقافة المالية • جو أكاديمي
-                  </div>
-                </div>
-                <span
-                  style={{
-                    padding: '5px 10px',
-                    borderRadius: '8px',
-                    background: 'rgba(230, 195, 114, 0.16)',
-                    border: '1px solid rgba(230, 195, 114, 0.4)',
-                    color: '#E6C372',
-                    fontSize: '0.78rem',
-                    fontWeight: 800,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  جيل 2009
-                </span>
+          <div className="portrait-gallery-stage">
+            <div className="portrait-arch-outer">
+              <div className="portrait-arch-inner">
+                <img
+                  src={TEACHER_INFO.portraitHero}
+                  srcSet="./images/teacher-portrait-560.webp 560w, ./images/teacher-portrait.webp 780w"
+                  sizes="(max-width: 768px) 150px, 400px"
+                  alt={`${TEACHER_INFO.name} — أستاذ الثقافة المالية والمحاسبة للتوجيهي في الأردن`}
+                  fetchPriority="high"
+                  width={780}
+                  height={1171}
+                  className="portrait-arch-img"
+                />
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div className="sxo-intent-bar" aria-label="اختصارات البحث السريع">
-      <div className="container sxo-intent-inner">
-        <span className="sxo-intent-label">ماذا تبحث عنه الآن؟</span>
-        <div className="sxo-intent-pills">
-          <a href="#courses" className="sxo-intent-pill">
-            <Sparkles size={14} color="#E6C372" />
-            <span>دورة التأسيس المجانية (2009)</span>
-          </a>
-          <a
-            href="#bag"
-            className="sxo-intent-pill"
-            onClick={() => onOpenBagTab('worksheets')}
-          >
-            <FileText size={14} color="#60A5FA" />
-            <span>أوراق العمل</span>
-          </a>
-          <a
-            href="#bag"
-            className="sxo-intent-pill"
-            onClick={() => onOpenBagTab('exams')}
-          >
-            <ClipboardCheck size={14} color="#34D399" />
-            <span>امتحانات جو أكاديمي</span>
-          </a>
-          <a
-            href="#bag"
-            className="sxo-intent-pill"
-            onClick={() => onOpenBagTab('textbook')}
-          >
-            <FolderKanban size={14} color="#E6C372" />
-            <span>الكتاب المدرسي</span>
-          </a>
-          <a href="#faq" className="sxo-intent-pill">
-            <HelpCircle size={14} color="#E6C372" />
-            <span>أسئلة شائعة عن المادة والأستاذ</span>
-          </a>
+      <nav className="goals" aria-labelledby="goals-title">
+        <div className="container">
+          <h2 id="goals-title">ماذا تريد أن تفعل اليوم؟</h2>
+          <ul>
+            {GOALS.map(({ href, icon: Icon, name, text }) => (
+              <li key={href}>
+                <a href={href}>
+                  <Icon size={24} aria-hidden="true" />
+                  <strong>{name}</strong>
+                  <small>{text}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </div>
+      </nav>
     </>
   );
 }

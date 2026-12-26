@@ -24,16 +24,19 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="footer-title">أقسام البوابة</div>
+            <div className="footer-title">أقسام الصفحة</div>
             <ul className="footer-links">
               <li>
                 <a href="#top">الرئيسية</a>
               </li>
               <li>
-                <a href="#cv">السيرة الذاتية التنفيذية</a>
+                <a href="#lessons">الدروس</a>
               </li>
               <li>
-                <a href="#bag">الحقيبة الإلكترونية</a>
+                <a href="#bag">أوراق العمل والامتحانات والكتاب</a>
+              </li>
+              <li>
+                <a href="#cv">عن الأستاذ</a>
               </li>
               <li>
                 <a href="#courses">دورات جو أكاديمي</a>
