@@ -60,6 +60,10 @@ for (const page of pages) {
   let types = [];
   if (ld) {
     const graph = JSON.parse(ld)['@graph'];
+    // Search Console يرفض التاريخ إذا كان بلا وقت ومنطقة زمنية
+    for (const [, key, value] of ld.matchAll(/"(dateModified|datePublished|dateCreated|uploadDate)":"([^"]*)"/g)) {
+      if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(value) || Date.parse(value) > Date.now()) bad(`تاريخ غير صالح ${key}: ${value}`);
+    }
     types = graph.map((n) => [n['@type']].flat().join('+'));
     // يجب أن يكون كل سؤال وجواب في البيانات المنظمة ظاهراً في الصفحة نفسها
     for (const f of graph.filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity)) {

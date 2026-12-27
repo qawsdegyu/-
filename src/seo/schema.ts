@@ -15,6 +15,9 @@ const workload = (duration: string) => {
   return `PT${Number(h)}H${Number(m)}M`;
 };
 
+/** جوجل يرفض التاريخ بلا وقت ومنطقة زمنية في ProfilePage، فيُكتب بداية اليوم بتوقيت عمّان */
+const stamp = (day: string) => `${day}T00:00:00+03:00`;
+
 export function createSchema(site: string) {
   const abs = (path: string) => `${site}/${path.replace(/^\.?\//, '')}`;
   const personId = abs('#person');
@@ -87,8 +90,8 @@ export function createSchema(site: string) {
     isPartOf: { '@id': siteId },
     about: byPerson,
     primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) },
-    datePublished: meta.published,
-    dateModified: meta.modified,
+    datePublished: stamp(meta.published),
+    dateModified: stamp(meta.modified),
     ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
     ...(page.schemaType === 'ProfilePage' ? { mainEntity: byPerson } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
@@ -126,8 +129,8 @@ export function createSchema(site: string) {
     image: abs(o.image),
     mainEntityOfPage: { '@id': pageId(page.path) },
     publisher: byPerson,
-    datePublished: meta.published,
-    dateModified: meta.modified,
+    datePublished: stamp(meta.published),
+    dateModified: stamp(meta.modified),
   });
 
   const app = (page: PageDef): Node => ({
