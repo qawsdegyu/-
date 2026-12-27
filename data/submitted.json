@@ -1,7 +1,7 @@
 {
   "site": "https://www.mukhtaryassin.com",
   "pages": {
-    "": "2d6dd5293401b430",
+    "": "1c8922607ad7482d",
     "financial-literacy/": "0c327d496eb186ed",
     "joacademy/": "0e8095650327f9c1",
     "worksheets/": "2aaab3b27c822b9a",
@@ -91,6 +91,11 @@
     {
       "date": "2026-12-26",
       "count": 54,
+      "status": 200
+    },
+    {
+      "date": "2026-12-27",
+      "count": 1,
       "status": 200
     }
   ]
