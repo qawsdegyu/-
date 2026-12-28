@@ -35,11 +35,11 @@ export function CareerCVShowcase() {
         <div className="section-header-editorial">
           <div>
             <span className="eyebrow-gold">الملف المهني والسيرة الذاتية التنفيذية</span>
-            <h2 className="section-title">سيرة أكاديمية تصنع التفوق</h2>
+            <h2 className="section-title">من هو الأستاذ مختار ياسين؟</h2>
           </div>
           <p className="section-subtitle">
-            عرض تفاعلي لمحطات المسيرة التعليمية، المدارس المعتمدة، ومنهجية التدريس التي
-            أنتجت مئات الأوائل وآلاف العلامات الكاملة
+            أستاذ ثقافة مالية ومحاسبة لطلبة التوجيهي في الأردن بخبرة {TEACHER_INFO.experienceYears} سنة. يدرّس على منصة
+            جو أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.
           </p>
         </div>
 

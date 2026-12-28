@@ -17,10 +17,13 @@ export function Hero() {
         <div className="container hero-inner">
           <div>
             <div className="hero-kicker">{TEACHER_INFO.badge}</div>
-            <h1 className="hero-title">{TEACHER_INFO.name}</h1>
-            <p className="hero-role gold-gradient-text">{TEACHER_INFO.role}</p>
+            <h1 className="hero-title">
+              {TEACHER_INFO.name}
+              <span className="sr-only">، </span>
+              <span className="hero-role gold-gradient-text">أستاذ ثقافة مالية توجيهي</span>
+            </h1>
             <p className="home-lead">
-              كل دروس المادة مشروحة بالترتيب، ومع كل درس ملخص وأسئلة. الشرح على هذا الموقع مجاني وبدون تسجيل.
+              {TEACHER_INFO.role} على جو أكاديمي وفي ثلاث مدارس خاصة. كل دروس المادة مشروحة بالترتيب، ومع كل درس ملخص وأسئلة. الشرح على هذا الموقع مجاني وبدون تسجيل.
             </p>
 
             <div className="hero-ctas">

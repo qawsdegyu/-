@@ -3194,7 +3194,10 @@ html[dir='ltr'] .en-about {
 }
 
 .home-hero .hero-role {
+  display: block;
   width: fit-content;
+  margin-top: 8px;
+  letter-spacing: 0;
   margin-bottom: 10px;
 }
 

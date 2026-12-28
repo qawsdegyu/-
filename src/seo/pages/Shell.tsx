@@ -195,7 +195,9 @@ export function Shell({
               className="cv-avatar-img"
             />
             <div>
-              <p className="doc-teacher-name">{TEACHER_INFO.name}</p>
+              <p className="doc-teacher-name">
+                <a href={root}>{TEACHER_INFO.name}، أستاذ ثقافة مالية توجيهي</a>
+              </p>
               <p>
                 يدرّس الثقافة المالية والمحاسبة للتوجيهي منذ {TEACHER_INFO.experienceYears} عاماً، عبر جو
                 أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.
