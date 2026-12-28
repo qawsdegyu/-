@@ -5,18 +5,18 @@
     "financial-literacy/": "82d8f2ba7014ddb1",
     "joacademy/": "f3f499b941b4e0c1",
     "worksheets/": "aa02d102a9acb848",
-    "lessons/accounting-cycle/": "3847ddfaf110b257",
-    "lessons/double-entry/": "26a017dd2f5bf5e9",
-    "lessons/journal-entries/": "cff1fec0eb50a297",
-    "lessons/general-journal/": "2a84a9b80089ccdd",
-    "lessons/ledger/": "2689d26c99414121",
-    "lessons/trial-balance/": "20b0dfa511fe5cab",
-    "lessons/financial-statements/": "a6c35cc0f53d04d7",
+    "lessons/accounting-cycle/": "2bdc77d1eb9961e1",
+    "lessons/double-entry/": "fd2e365d55a1638d",
+    "lessons/journal-entries/": "d51bf05ef782e2e7",
+    "lessons/general-journal/": "2806f727e51054d8",
+    "lessons/ledger/": "2974d64214c385f9",
+    "lessons/trial-balance/": "e16317e62efd7e0f",
+    "lessons/financial-statements/": "5c05ed963fe0c624",
     "lessons/closing-accounts/": "23a56dad11557ce4",
     "lessons/financial-analysis/": "329d59b895142578",
     "lessons/financial-ratios/": "da9d7c907df3ccc5",
     "lessons/financial-markets/": "cbf315eb969495e8",
-    "lessons/financial-assets/": "75b5bf477999b2d4",
+    "lessons/financial-assets/": "80d432a0155cc2f1",
     "lessons/central-bank-monetary-policy/": "997c930ef0d60dd1",
     "lessons/banking-financial-stability/": "0c4ea4cead3a68ff",
     "lessons/international-financial-institutions/": "472ee33618d51289",
@@ -101,6 +101,11 @@
     {
       "date": "2026-12-28",
       "count": 54,
+      "status": 200
+    },
+    {
+      "date": "2026-12-28",
+      "count": 8,
       "status": 200
     }
   ]
