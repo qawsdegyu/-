@@ -9,6 +9,7 @@ import {
   VERIFIED_FACTS_EEAT,
   WORKSHEETS,
 } from './data/siteData';
+import { videosFor } from './data/videos';
 import { unitOf } from './seo/lessonIndex';
 import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
@@ -207,15 +208,42 @@ function head(
   ].join('\n    ');
 }
 
+function isoToSeconds(iso?: string): number | null {
+  if (!iso) return null;
+  const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso);
+  if (!m) return null;
+  return Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
+}
+
 function sitemap(site: string, list: { path: string; modified: string }[], has: Set<string>) {
   const images = (path: string) => {
     const slug = /^lessons\/([^/]+)\/$/.exec(path)?.[1];
     return slug && has.has(lessonImage(slug)) ? `<image:image><image:loc>${site}/${lessonImage(slug)}</image:loc></image:image>` : '';
   };
+  const lessonBySlug = new Map(LESSON_PAGES.map((l) => [l.slug, l]));
+  const videoTag = (path: string) => {
+    const slug = /^lessons\/([^/]+)\/$/.exec(path)?.[1];
+    const lesson = slug ? lessonBySlug.get(slug) : undefined;
+    const v = lesson ? videosFor(lesson.key)[0] : undefined;
+    if (!v) return '';
+    const dur = isoToSeconds(v.duration);
+    return (
+      `<video:video>` +
+      `<video:thumbnail_loc>https://i.ytimg.com/vi/${v.id}/hqdefault.jpg</video:thumbnail_loc>` +
+      `<video:title>${esc(`${v.title} مع الأستاذ مختار ياسين`)}</video:title>` +
+      `<video:description>${esc(v.description)}</video:description>` +
+      `<video:player_loc allow_embed="yes">https://www.youtube.com/embed/${v.id}</video:player_loc>` +
+      (dur ? `<video:duration>${dur}</video:duration>` : '') +
+      `<video:publication_date>${esc(v.published)}</video:publication_date>` +
+      `<video:family_friendly>yes</video:family_friendly>` +
+      `<video:requires_subscription>no</video:requires_subscription>` +
+      `</video:video>`
+    );
+  };
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
-    list.map((p) => `  <url><loc>${site}/${p.path}</loc><lastmod>${p.modified}</lastmod>${images(p.path)}</url>`).join('\n') +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n` +
+    list.map((p) => `  <url><loc>${site}/${p.path}</loc><lastmod>${p.modified}</lastmod>${images(p.path)}${videoTag(p.path)}</url>`).join('\n') +
     `\n</urlset>\n`
   );
 }

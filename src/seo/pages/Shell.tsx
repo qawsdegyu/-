@@ -243,23 +243,17 @@ export function Shell({
   );
 }
 
-/** مشغل يوتيوب خفيف: صورة وزر، ولا يُحمّل المشغل إلا عند الضغط */
+/** مشغل يوتيوب مضمّن مباشرة ليتمكن الطلاب ومحركات البحث من فهرسة الفيديو وتشغيله */
 export function VideoEmbed({ id, title }: { id: string; title: string }) {
-  const src = `https://www.youtube.com/embed/${id}`;
-  const label = title.replace(/[&<>"]/g, '');
-  const srcDoc =
-    `<style>*{margin:0}a{display:grid;place-items:center;height:100vh;background:#091122 url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover}` +
-    `b{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#e6c372;color:#050912;font-size:26px}</style>` +
-    `<a href="${src}?autoplay=1" aria-label="تشغيل: ${label}"><b>&#9654;</b></a>`;
+  const src = `https://www.youtube.com/embed/${id}?rel=0`;
   return (
     <div className="doc-video">
       <iframe
         src={src}
-        srcDoc={srcDoc}
         title={title}
-        loading="lazy"
+        loading="eager"
         referrerPolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         allowFullScreen
       />
     </div>
