@@ -463,7 +463,7 @@ export function ElectronicBag({
           <a href="./videos/">كل فيديوهات الدروس مرتبة بحسب الوحدة</a>
         </p>
         <p className="bag-more" hidden={activeTab === 'videos'}>
-          <a href="./worksheets/">الكتاب وأوراق العمل ودوسية الملخصات في صفحة واحدة</a>
+          <a href="./resources/">الكتاب وأوراق العمل ودوسية الملخصات في صفحة واحدة</a>
         </p>
 
         {TEXTBOOKS.map((book) => (

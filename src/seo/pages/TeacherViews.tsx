@@ -176,7 +176,7 @@ export function ContactView({ ctx }: { ctx: PageCtx }) {
       </ol>
       <p>
         وقد تجد الجواب الآن قبل أن ترسل: <a href={`${root}financial-literacy/#lessons`}>شرح كل درس</a>،{' '}
-        <a href={`${root}questions/`}>أسئلة مع الحل</a>، <a href={`${root}worksheets/`}>الكتاب وأوراق العمل</a>.
+        <a href={`${root}questions/`}>أسئلة مع الحل</a>، <a href={`${root}resources/`}>الكتاب وأوراق العمل</a>.
       </p>
 
       <h2>ما الحسابات الرسمية للأستاذ؟</h2>

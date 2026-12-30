@@ -182,7 +182,7 @@ export function GuideView({ ctx }: { ctx: PageCtx }) {
         </li>
       </ul>
       <p>
-        ومع الكتاب <a href={`${root}worksheets/`}>أوراق العمل ودوسية الملخصات والامتحانات</a> في صفحة واحدة.
+        ومع الكتاب <a href={`${root}resources/`}>أوراق العمل ودوسية الملخصات والامتحانات</a> في صفحة واحدة.
       </p>
 
       <Faq items={GUIDE.faq} />

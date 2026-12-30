@@ -213,7 +213,7 @@ export const PAGES: PageDef[] = [
     nodes: (s) => [s.joAcademy, ...s.courses()],
   },
   {
-    path: 'worksheets/',
+    path: 'resources/',
     label: 'الكتاب وأوراق العمل والدوسية',
     title: WORK.title,
     description: WORK.description,

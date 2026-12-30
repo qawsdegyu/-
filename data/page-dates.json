@@ -1,11 +1,11 @@
 {
   "": {
-    "hash": "cc204db9002a4ae9",
+    "hash": "f0621dbedb031aa2",
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
   "financial-literacy/": {
-    "hash": "377ce49102469083",
+    "hash": "dc3bc231565c40f9",
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
@@ -14,8 +14,8 @@
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
-  "worksheets/": {
-    "hash": "d5b208d61ddde226",
+  "resources/": {
+    "hash": "ae632e7d09f89d27",
     "published": "2026-12-26",
     "modified": "2026-12-28"
   },
@@ -160,37 +160,37 @@
     "modified": "2026-12-28"
   },
   "summaries/unit-1/": {
-    "hash": "7049bd036f9a7655",
+    "hash": "652bc96448ba2b37",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-2/": {
-    "hash": "a2103131840d6ca7",
+    "hash": "13ee65280877ce38",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-3/": {
-    "hash": "3af59d20c6786a39",
+    "hash": "5fb628168b446ed4",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-4/": {
-    "hash": "4f6c5a9d613b6c36",
+    "hash": "cdb91e8320ad8c81",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-5/": {
-    "hash": "888c608f2bd1a673",
+    "hash": "d6e4efbeb7b4c91d",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-6/": {
-    "hash": "1d2215da61293de4",
+    "hash": "9ffcfa9540c5a581",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
   "summaries/unit-7/": {
-    "hash": "df056d637945b9d6",
+    "hash": "53471faad827e8e7",
     "published": "2026-12-25",
     "modified": "2026-12-28"
   },
@@ -280,7 +280,7 @@
     "modified": "2026-12-30"
   },
   "contact/": {
-    "hash": "2f54a75446b7ffc3",
+    "hash": "ae628af50746e34f",
     "published": "2026-12-30",
     "modified": "2026-12-30"
   },

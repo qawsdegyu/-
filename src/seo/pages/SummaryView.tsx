@@ -50,7 +50,7 @@ export function SummaryView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo }) {
         );
       })}
       <p className="no-print">
-        ملخصات كل الوحدات مع الكتاب وأوراق العمل: <a href={`${root}worksheets/`}>دوسية الثقافة المالية</a>
+        ملخصات كل الوحدات مع الكتاب وأوراق العمل: <a href={`${root}resources/`}>دوسية الثقافة المالية</a>
       </p>
     </Shell>
   );
