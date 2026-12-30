@@ -211,8 +211,12 @@ function head(
     tag('name', 'robots', noindex ? 'noindex' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'),
     // ملفات حقيقية لا data URI، لأن جوجل يعرض الأيقونة بجانب النتيجة من رابط يستطيع تحميله
     `<link rel="icon" href="${basePath}/favicon.ico" sizes="48x48" />`,
+    `<link rel="icon" type="image/png" href="${basePath}/icon-48.png" sizes="48x48" />`,
+    `<link rel="icon" type="image/png" href="${basePath}/icon-96.png" sizes="96x96" />`,
     `<link rel="icon" type="image/png" href="${basePath}/icon-192.png" sizes="192x192" />`,
-    `<link rel="apple-touch-icon" href="${basePath}/apple-touch-icon.png" />`,
+    `<link rel="shortcut icon" href="${basePath}/favicon.ico" />`,
+    `<link rel="apple-touch-icon" href="${basePath}/apple-touch-icon.png" sizes="180x180" />`,
+    `<link rel="manifest" href="${basePath}/site.webmanifest" />`,
     // صفحات التعريف باسم الأستاذ. الدروس لا تُنسب إليه كاتباً قبل أن يراجعها
     ...(page.schemaType && page.schemaType !== 'CollectionPage' ? [tag('name', 'author', TEACHER_INFO.name)] : []),
     tag('property', 'og:type', page.type),

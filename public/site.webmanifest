@@ -1,0 +1,26 @@
+{
+  "name": "الأستاذ مختار ياسين — الثقافة المالية والمحاسبة",
+  "short_name": "مختار ياسين",
+  "description": "موقع الأستاذ مختار ياسين لمعلم الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن.",
+  "start_url": "/",
+  "scope": "/",
+  "dir": "rtl",
+  "lang": "ar-JO",
+  "display": "standalone",
+  "background_color": "#050912",
+  "theme_color": "#050912",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
