@@ -246,9 +246,9 @@ function head(
           tag('property', 'og:image:width', '1200'),
           tag('property', 'og:image:height', '630'),
           tag('property', 'og:image:alt', page.share || page.label),
-          ...(page.type === 'article'
-            ? [tag('property', 'article:published_time', meta.published), tag('property', 'article:modified_time', meta.modified)]
-            : []),
+          // لكل الصفحات لا المقالات وحدها، فهو المكان الذي تقرأ منه الأدوات تاريخ آخر تعديل
+          tag('property', 'article:published_time', meta.published),
+          tag('property', 'article:modified_time', meta.modified),
         ]
       : []),
     // وسم مستقل لكل كيان: جوجل يقبل الشكلين، وأدوات فحص كثيرة لا تقرأ ما بداخل @graph

@@ -104,8 +104,7 @@ export function createSchema(site: string) {
   });
 
   const webPage = (page: PageDef, meta: PageMeta, image: string): Node => ({
-    // النوع العام مع الأدق، لأن أدوات كثيرة لا تعرف أن ProfilePage مثلاً صفحة WebPage
-    '@type': page.schemaType ? ['WebPage', page.schemaType] : 'WebPage',
+    '@type': page.schemaType ?? 'WebPage',
     '@id': pageId(page.path),
     url: abs(page.path),
     name: page.title,
@@ -117,7 +116,7 @@ export function createSchema(site: string) {
     datePublished: stamp(meta.published),
     dateModified: stamp(meta.modified),
     ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
-    ...(page.schemaType && page.schemaType !== 'CollectionPage' ? { mainEntity: person, author: byPerson } : {}),
+    ...(page.schemaType && page.schemaType !== 'CollectionPage' ? { mainEntity: person } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
   });
