@@ -51,7 +51,7 @@ export function Footer() {
             <ul className="footer-links">
               {STUDY_LINKS.map(([name, path]) => (
                 <li key={path}>
-                  <a href={`./${path}`}>{name}</a>
+                  <a href={`/${path}`}>{name}</a>
                 </li>
               ))}
             </ul>
@@ -64,7 +64,7 @@ export function Footer() {
                 <li key={school.id}>{school.name}</li>
               ))}
               <li>
-                <a href="./about/">عن الأستاذ مختار ياسين</a>
+                <a href="/about/">عن الأستاذ مختار ياسين</a>
               </li>
               <li>
                 <a href="/contact/">كل طرق التواصل (Contact)</a>
