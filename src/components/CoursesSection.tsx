@@ -89,6 +89,8 @@ export function CoursesSection() {
               <img
                 src={featuredCourse.cover}
                 alt={featuredCourse.title}
+                width={1100}
+                height={654}
                 loading="lazy"
                 decoding="async"
               />
