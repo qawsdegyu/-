@@ -1,9 +1,9 @@
 {
   "site": "https://www.mukhtaryassin.com",
   "pages": {
-    "": "f939d73272021b7c",
-    "financial-literacy/": "9b2f2c3530b95835",
-    "joacademy/": "b0fb9aa55eb3873f",
+    "": "5827a81e06f94b65",
+    "financial-literacy/": "377ce49102469083",
+    "courses/": "8f4be1aa806ecc83",
     "worksheets/": "d5b208d61ddde226",
     "lessons/accounting-cycle/": "eb29d064888a8c04",
     "lessons/double-entry/": "4747e11f48b429b7",
@@ -53,11 +53,11 @@
     "tools/financial-statements/": "68ce8cbfb7021bd0",
     "tools/ratios/": "1d41b158f30977b0",
     "glossary/": "17626344785b817a",
-    "videos/": "06a44038b8e38d8d",
+    "videos/": "f41ccdd3b97bf0c3",
     "semester-2/": "32288e2910ab553e",
     "book-2008-vs-2009/": "e4065e5edadd726f",
-    "about/": "200078e584f0ba96",
-    "contact/": "30611a93898f4bbf",
+    "about/": "de079d371c29fe5d",
+    "contact/": "2f54a75446b7ffc3",
     "en/": "89601ca8eca04616"
   },
   "log": [
@@ -144,6 +144,11 @@
     {
       "date": "2026-12-30",
       "count": 4,
+      "status": 200
+    },
+    {
+      "date": "2026-12-30",
+      "count": 7,
       "status": 200
     }
   ]
