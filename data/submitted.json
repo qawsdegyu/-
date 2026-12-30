@@ -1,9 +1,9 @@
 {
   "site": "https://www.mukhtaryassin.com",
   "pages": {
-    "": "5827a81e06f94b65",
+    "": "cc204db9002a4ae9",
     "financial-literacy/": "377ce49102469083",
-    "courses/": "8f4be1aa806ecc83",
+    "courses/": "a96409f44fab6e20",
     "worksheets/": "d5b208d61ddde226",
     "lessons/accounting-cycle/": "eb29d064888a8c04",
     "lessons/double-entry/": "4747e11f48b429b7",
@@ -149,6 +149,11 @@
     {
       "date": "2026-12-30",
       "count": 7,
+      "status": 200
+    },
+    {
+      "date": "2026-12-30",
+      "count": 2,
       "status": 200
     }
   ]
