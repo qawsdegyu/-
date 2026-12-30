@@ -494,8 +494,8 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     description: 'أوراق العمل أولاً بأول، تنبيهات البثوث المباشرة، ومتابعة يومية مع الأستاذ.',
     ctaLabel: 'انضم للمجتمع الآن',
     url: 'https://chat.whatsapp.com/EpyLgpXVFUH5RlrYobdRd4',
-    brandColor: '#16A34A',
-    accentBg: 'rgba(22, 163, 74, 0.1)',
+    brandColor: '#15803D',
+    accentBg: 'rgba(21, 128, 61, 0.1)',
   },
   {
     id: 'youtube',
@@ -514,8 +514,8 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     description: 'نصائح دراسية مركزة، مقتطفات من الحصص، وأخبار أوائل المملكة.',
     ctaLabel: 'تابع الحساب',
     url: 'https://www.instagram.com/mukhtar_yassen',
-    brandColor: '#E1306C',
-    accentBg: 'rgba(225, 48, 108, 0.1)',
+    brandColor: '#BE185D',
+    accentBg: 'rgba(190, 24, 93, 0.1)',
   },
   {
     id: 'facebook',

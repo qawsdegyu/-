@@ -133,7 +133,7 @@ export function ElectronicBag({
               <span style={{ color: 'var(--ink-700)' }}>
                 تم إنجاز {completedIds.length} من {totalTrackable} مهمة
               </span>
-              <span style={{ color: 'var(--gold-600)' }}>{completionPct}%</span>
+              <span style={{ color: 'var(--gold-700)' }}>{completionPct}%</span>
             </div>
             <div
               style={{

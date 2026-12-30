@@ -123,6 +123,8 @@ export function CoursesSection() {
                 <img
                   src={course.cover}
                   alt={course.title}
+                  width={course.cover.includes('foundation') ? 1100 : course.cover.includes('recorded') ? 800 : 774}
+                  height={course.cover.includes('foundation') ? 654 : course.cover.includes('recorded') ? 462 : 435}
                   loading="lazy"
                   decoding="async"
                   className="course-cover-img"

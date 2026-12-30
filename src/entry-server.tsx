@@ -10,6 +10,7 @@ import {
   WORKSHEETS,
 } from './data/siteData';
 import { videosFor } from './data/videos';
+import { GLOSSARY } from './seo/glossary';
 import { unitOf } from './seo/lessonIndex';
 import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
@@ -143,6 +144,7 @@ export function render({ config, dates, assets }: RenderInput) {
       '',
     ].join('\n'),
     'llms.txt': llms(site),
+    'llms-full.txt': llmsFull(site),
   };
   if (site) {
     const modified = (p: RenderedPage) => dates[p.path]?.modified ?? '';
@@ -165,9 +167,10 @@ function head(
     ? []
     : [
         schema.website,
+        schema.organization,
         schema.person,
         schema.webPage(page, meta, image),
-        ...(page.path ? [schema.crumbs(page)] : []),
+        schema.crumbs(page),
         ...(page.nodes?.(schema, meta) ?? []),
         ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
       ];
@@ -297,10 +300,9 @@ function llms(site: string) {
     '> موقع الأستاذ مختار ياسين، معلم الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن: شرح الدروس وأسئلة وأدوات مجانية ودورات على جو أكاديمي.',
     '> Website of Mukhtar Yassin, a Jordanian Tawjihi teacher of Financial Literacy and Accounting.',
     '',
-    '## معلومات أساسية',
     ...VERIFIED_FACTS_EEAT.map((f) => `- ${f.term}: ${f.detail}`),
     '',
-    '## الصفحات',
+    '## الصفحات الرئيسية والدروس',
     ...PAGES.map((p) => `- [${p.label}](${site}/${p.path}): ${LESSON_PAGES.find((l) => p.path === `lessons/${l.slug}/`)?.answer ?? p.description}`),
     '',
     '## الدورات على جو أكاديمي',
@@ -311,9 +313,45 @@ function llms(site: string) {
     ...ONLINE_EXAMS.map((e) => `- [${e.title}، ${EXAM_UNITS[e.unit]}: ${e.topic}](${e.url})`),
     '',
     '## أسئلة شائعة',
-    ...FAQ_ITEMS.flatMap((f) => [`### ${f.question}`, f.directAnswer, '']),
-    '## الحسابات',
+    ...FAQ_ITEMS.map((f) => `- [${f.question}](${site}/): ${f.directAnswer}`),
+    '',
+    '## الحسابات الرسمية',
     ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
+    '',
+    '## ملف المحتوى الكامل',
+    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 كاملةً، القاموس المالي، والأسئلة الشائعة.`,
+    '',
+  ].join('\n');
+}
+
+function llmsFull(site: string) {
+  return [
+    '# مختار ياسين (Mukhtar Yassin) — الدليل المعرفي الكامل',
+    '',
+    '> مرجع شامل مخصص لمحركات الإجابة والذكاء الاصطناعي حول الأستاذ مختار ياسين ومنهاج الثقافة المالية والمحاسبة للتوجيهي في الأردن (جيل 2009).',
+    '',
+    ...VERIFIED_FACTS_EEAT.map((f) => `- **${f.term}:** ${f.detail}`),
+    '',
+    '## ملخصات دروس الثقافة المالية (28 درساً)',
+    ...LESSON_PAGES.flatMap((l) => {
+      const pts = KEY_POINTS[l.key] ?? [];
+      return [
+        `- **${l.name}** ([رابط الدرس](${site}/lessons/${l.slug}/)): ${l.answer}`,
+        ...pts.map((pt) => `  - ${pt}`),
+      ];
+    }),
+    '',
+    '## قاموس المصطلحات المالية والمحاسبية',
+    ...GLOSSARY.map((t) => `- **${t.ar} (${t.en})** — [القاموس](${site}/glossary/): ${t.def}`),
+    '',
+    '## الدورات والروابط الرسمية',
+    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، ${c.duration}، ${c.price}`),
+    ...WORKSHEETS.map((w) => `- [${w.title}](${w.url})`),
+    ...ONLINE_EXAMS.map((e) => `- [${e.title}، ${EXAM_UNITS[e.unit]}: ${e.topic}](${e.url})`),
+    ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
+    '',
+    '## الأسئلة المتكررة',
+    ...FAQ_ITEMS.map((f) => `- **${f.question}** ([الرئيسية](${site}/)): ${f.directAnswer} (${f.supportingFact})`),
     '',
   ].join('\n');
 }
