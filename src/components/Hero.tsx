@@ -48,15 +48,15 @@ export function Hero() {
 
             <dl className="hero-metrics-inline home-metrics">
               <div className="hero-metric-item">
-                <dt className="hero-metric-lbl">سنة خبرة</dt>
+                <dt className="hero-metric-lbl">سنة خبرة</dt>{' '}
                 <dd className="hero-metric-num">{TEACHER_INFO.experienceYears}</dd>
               </div>
               <div className="hero-metric-item">
-                <dt className="hero-metric-lbl">من أوائل المملكة</dt>
+                <dt className="hero-metric-lbl">من أوائل المملكة</dt>{' '}
                 <dd className="hero-metric-num">{TEACHER_INFO.topRankStudents}</dd>
               </div>
               <div className="hero-metric-item">
-                <dt className="hero-metric-lbl">علامة كاملة</dt>
+                <dt className="hero-metric-lbl">علامة كاملة</dt>{' '}
                 <dd className="hero-metric-num">{TEACHER_INFO.fullMarkStudents}</dd>
               </div>
             </dl>

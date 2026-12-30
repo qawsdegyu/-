@@ -87,10 +87,10 @@ export function LessonGuides() {
                       setOpenUnit(openUnit === u.no ? 0 : u.no);
                     }}
                   >
-                    <span className="study-unit-no">{u.no}</span>
+                    <span className="study-unit-no">{u.no}</span>{' '}
                     <h3>
                       <small>{u.ordinal}</small> {u.short}
-                    </h3>
+                    </h3>{' '}
                     <span className="study-count">
                       {finished ? `${finished} من ${lessons.length}` : `${lessons.length} دروس`}
                     </span>
