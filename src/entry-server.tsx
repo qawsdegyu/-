@@ -185,7 +185,28 @@ export function render({ config, dates, assets }: RenderInput) {
 
 const jsonLd = (node: Node) => JSON.stringify({ '@context': 'https://schema.org', ...node }).replace(/</g, '\\u003c');
 
-const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => [
+// تجربة قصيرة: أي وسم تكافئه أدوات الفحص؟
+const trial = (path: string, nodes: Node[], schema: Schema): Node[] => {
+  const pages = nodes.filter((n) => n['@type'] === 'WebPage');
+  const page = pages[pages.length - 1];
+  if (path === '') page.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.home-lead'] };
+  if (path === 'about/') page.author = { '@type': 'Person', name: schema.person.name, url: schema.person.url };
+  if (path === 'lessons/world-bank/') page.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.doc-answer'] };
+  if (path === 'lessons/ledger/')
+    nodes.push({
+      '@type': 'HowTo',
+      name: 'خطوات الترحيل إلى دفتر الأستاذ',
+      step: [
+        'حدد القيد الذي سترحّله من دفتر اليومية.',
+        'خصص صفحة لكل حساب ورد في القيد.',
+        'رحّل الطرف المدين إلى الجانب المدين في صفحة حسابه، والطرف الدائن إلى الجانب الدائن في صفحة حسابه.',
+        'اكتب في البيان اسم الحساب المقابل، ثم رقم قيد اليومية والتاريخ.',
+      ].map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
+    });
+  return nodes;
+};
+
+const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => trial(page.path, [
   schema.website,
   // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
   schema.person,
@@ -194,7 +215,7 @@ const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): 
   ...(page.path ? [schema.crumbs(page)] : []),
   ...(page.nodes?.(schema, meta) ?? []),
   ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
-];
+], schema);
 
 function head(
   page: PageDef,
