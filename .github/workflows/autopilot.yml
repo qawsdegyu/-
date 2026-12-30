@@ -2,7 +2,8 @@ name: التشغيل اليومي
 
 on:
   schedule:
-    - cron: '17 3,9,15,21 * * *' # كل 6 ساعات: 6:17 و12:17 صباحاً ومساءً بتوقيت عمّان
+    - cron: '17 3,9,15,21 * * *' # التشغيل الكامل كل 6 ساعات: 6:17 و12:17 صباحاً ومساءً بتوقيت عمّان
+    - cron: '47 * * * *' # فحص خفيف كل ساعة، ولا يبدأ التشغيل الكامل إلا إذا وجد جديداً
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,12 +11,33 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: autopilot
-  cancel-in-progress: false
-
 jobs:
+  check:
+    if: github.event.schedule == '47 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true # تعطل عابر هنا لا يستحق بريداً، والتشغيل الكامل يعيد الفحص
+    outputs:
+      found: ${{ steps.check.outputs.found }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: هل يوجد جديد؟
+        id: check
+        run: node automation/check.mjs
+
   run:
+    needs: check
+    # بعد الفحص الخفيف نكمل إذا وجد جديداً فقط. وفي كل الحالات الأخرى يُتخطى الفحص ويعمل التشغيل كاملاً
+    if: ${{ !cancelled() && (needs.check.result == 'skipped' || needs.check.outputs.found != '') }}
+    # تشغيل كامل واحد في الوقت نفسه، والفحص الخفيف خارج الدور فلا يؤخره
+    concurrency:
+      group: autopilot
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -36,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data public/images/daily
           git diff --cached --quiet || { git commit -m "تحديث يومي للبيانات" && git pull --rebase && git push; }
 
       - name: الإرسال والمراقبة والتقرير

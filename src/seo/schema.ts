@@ -104,7 +104,6 @@ export function createSchema(site: string) {
     name: `${v.title} مع الأستاذ مختار ياسين`,
     description: v.description,
     thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
-    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
     embedUrl: `https://www.youtube.com/embed/${v.id}`,
     uploadDate: v.published,
     duration: v.duration,

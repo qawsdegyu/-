@@ -87,6 +87,15 @@ function withToc(html: string): string {
   return out.replace('<div data-toc=""></div>', () => toc).replace('<div data-toc="side"></div>', () => side);
 }
 
+/**
+ * محتوى الصفحة وحده، وبه نعرف هل تغيّرت. القائمة والتذييل مشتركان بين كل الصفحات،
+ * وتغييرهما لا يعني أن الصفحة تغيّرت، فجوجل يتجاهل تواريخ التعديل غير الدقيقة.
+ */
+const contentOf = (body: string) =>
+  (/<main[\s\S]*<\/main>/.exec(body)?.[0] ?? body)
+    .replace(/<(\w+) data-live="">[^<]*<\/\1>/g, '')
+    .replace(/<time[^>]*>[^<]*<\/time>/g, '');
+
 export function render({ config, dates, assets }: RenderInput) {
   const site = config.siteUrl.replace(/\/+$/, '');
   const schema = createSchema(site);
@@ -106,6 +115,7 @@ export function render({ config, dates, assets }: RenderInput) {
       updated: date.modified,
       updatedLabel: label(date.modified),
       reviewedLabel: label(config.lessonsReviewedByTeacherOn),
+      has: (file) => has.has(file),
     };
     const image = has.has(shareImage(page.path)) ? shareImage(page.path) : DEFAULT_IMAGE;
     const view = page.view(ctx);
@@ -119,7 +129,7 @@ export function render({ config, dates, assets }: RenderInput) {
       hydrate: page.hydrate ?? false,
       script: page.script,
       noindex,
-      fingerprint: [page.title, page.description, body.replace(/<(\w+) data-live="">[^<]*<\/\1>/g, '').replace(/<time[^>]*>[^<]*<\/time>/g, '')].join('\n'),
+      fingerprint: [page.title, page.description, contentOf(body)].join('\n'),
     };
   });
 

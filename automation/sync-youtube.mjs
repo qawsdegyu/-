@@ -113,8 +113,8 @@ async function durationOf(id) {
   }
 }
 
-export async function syncYoutube() {
-  const data = await readJson('data/videos.json');
+/** يقرأ القناة ويقارنها بفيديوهات الموقع، ولا يكتب شيئاً */
+export async function readChannel(data) {
   // قائمة UULF هي فيديوهات القناة الطويلة دون المقاطع القصيرة
   const lists = [`playlist_id=UULF${data.channel.id.slice(2)}`, `channel_id=${data.channel.id}`];
   let feed = [];
@@ -125,7 +125,12 @@ export async function syncYoutube() {
   }
   if (!feed.length) throw new Error('لم يرجع يوتيوب أي فيديو');
 
-  const result = merge(data.videos, feed);
+  return merge(data.videos, feed);
+}
+
+export async function syncYoutube() {
+  const data = await readJson('data/videos.json');
+  const result = await readChannel(data);
   let changed = result.added.length > 0;
   for (const video of result.videos.filter((v) => !v.duration)) {
     const duration = await durationOf(video.id);

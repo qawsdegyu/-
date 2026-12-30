@@ -49,7 +49,10 @@ li{overflow-wrap:anywhere}
 <h2>ما يحتاج تدخلك (${tasks.length})</h2>
 ${list(tasks, 'لا شيء. كل الفحوصات سليمة.')}
 <h2>ما أُضيف تلقائياً</h2>
-${list([...(sync?.added ?? []).map((v) => `فيديو: ${v.title}`), ...(sync?.changes ?? [])], 'لا جديد على يوتيوب أو جو أكاديمي منذ آخر تشغيل.')}
+${list(
+  [...(sync?.daily ? [`سؤال اليوم: ${sync.daily}`] : []), ...(sync?.added ?? []).map((v) => `فيديو: ${v.title}`), ...(sync?.changes ?? [])],
+  'لا جديد منذ آخر تشغيل.'
+)}
 <h2>الإرسال لمحركات البحث</h2>
 <p>${esc(submit?.skipped ?? (submit?.sent ? `أُرسلت ${submit.sent} صفحة عبر IndexNow. ${submit.message}.` : (submit?.message ?? 'لم يُنفذ')))}</p>
 <h2>صحة الموقع</h2>

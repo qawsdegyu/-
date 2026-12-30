@@ -11,6 +11,8 @@ export interface PageCtx {
   updated: string;
   updatedLabel: string;
   reviewedLabel: string;
+  /** هل الملف موجود في public؟ */
+  has: (file: string) => boolean;
 }
 
 export interface PageMeta {

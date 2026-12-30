@@ -2,7 +2,8 @@ import { ONLINE_EXAMS } from '../../data/siteData';
 import { ExamList } from './ExamList';
 import { SEMESTER_NAME, UNITS, lessonsOf, unitOf, unitsOf, type Semester, type UnitNo } from '../lessonIndex';
 import type { QA } from '../lessons';
-import { LETTERS, QUESTIONS, questionsOf } from '../questions';
+import { QUESTIONS, questionsOf } from '../questions';
+import { Mcq } from './Mcq';
 import { Faq, GUIDE_CRUMB, Shell } from './Shell';
 import type { Crumb, PageCtx } from './types';
 
@@ -28,6 +29,10 @@ export const HUB = {
       q: 'كم مرة أستطيع إعادة الامتحان؟',
       a: 'بلا حد، والأسئلة تُختار عشوائياً في كل مرة.',
     },
+    {
+      q: 'كيف أتحدى صديقي بالأسئلة نفسها؟',
+      a: 'أنهِ الامتحان ثم اضغط «تحدَّ صديقك بالأسئلة نفسها». يصله رابط بأسئلتك ونتيجتك، وعندما ينهيها يرى النتيجتين معاً.',
+    },
   ] as QA[],
 };
 
@@ -39,6 +44,9 @@ export function QuestionsHubView({ ctx }: { ctx: PageCtx }) {
       <div id="exam-app" className="tool" data-root={root}>
         <p>الامتحان التفاعلي يحتاج إلى تفعيل JavaScript في المتصفح. يمكنك حل أسئلة كل وحدة من الروابط أدناه بدونه.</p>
       </div>
+      <p className="doc-gap">
+        ليس لديك وقت لامتحان كامل؟ حل <a href={`${root}daily/`}>سؤال اليوم</a> في دقيقة.
+      </p>
 
       {([1, 2] as Semester[]).map((s) => (
         <section key={s}>
@@ -152,23 +160,7 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
           <ol className="mcq-list">
             {questionsOf(l.key).map((item) => (
               <li key={item.id} className="mcq" data-answer={item.answer}>
-                <p className="mcq-q">{item.q}</p>
-                <ul className="mcq-options">
-                  {item.options.map((o, i) => (
-                    <li key={o}>
-                      <b>{LETTERS[i]})</b> <span>{o}</span>
-                    </li>
-                  ))}
-                </ul>
-                <details>
-                  <summary>الإجابة والتفسير</summary>
-                  <p>
-                    <strong>
-                      {LETTERS[item.answer]}) {item.options[item.answer]}.
-                    </strong>{' '}
-                    {item.why}
-                  </p>
-                </details>
+                <Mcq item={item} />
               </li>
             ))}
           </ol>

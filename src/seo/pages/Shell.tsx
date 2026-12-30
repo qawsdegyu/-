@@ -32,6 +32,7 @@ const FOOTER: { title: string; links: Crumb[] }[] = [
     title: 'تدرّب',
     links: [
       ['بنك الأسئلة والامتحان التجريبي', 'questions/'],
+      ['سؤال اليوم', 'daily/'],
       ['مدرّب القيود المحاسبية', 'tools/journal-entry/'],
       ['حاسبة النسب المالية', 'tools/ratios/'],
       ['حاسبة القوائم المالية', 'tools/financial-statements/'],

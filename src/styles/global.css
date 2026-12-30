@@ -2039,6 +2039,23 @@ html[dir='ltr'] .en-about {
   font-weight: 700;
 }
 
+/* رابط المشاركة يفتح على سؤال يومه، فلا يختفي تحت القائمة */
+.mcq[id] {
+  scroll-margin-top: 110px;
+}
+
+.mcq-today {
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--parchment);
+}
+
+.mcq-day {
+  font-size: 0.92rem;
+  color: var(--ink-500);
+}
+
 .mcq-options {
   list-style: none;
   padding: 0 !important;
@@ -2113,6 +2130,22 @@ html[dir='ltr'] .en-about {
   padding: 20px;
   border-radius: 18px;
   background: var(--parchment);
+}
+
+#exam-app > .doc-actions + *,
+#exam-app > h3:not(:first-child) {
+  margin-top: 22px;
+}
+
+/* مكان الامتحان محجوز قبل أن يعمل، فلا يقفز ما تحته عند فتح الصفحة */
+#exam-app:not(.ready) {
+  min-height: 660px;
+}
+
+@media (max-width: 480px) {
+  #exam-app:not(.ready) {
+    min-height: 780px;
+  }
 }
 
 .tool-form,

@@ -2,11 +2,13 @@ import { StrictMode } from 'react';
 import App from '../../App';
 import { FAQ_ITEMS } from '../../data/siteData';
 import { videosFor } from '../../data/videos';
+import { DAILY } from '../daily';
 import { GLOSSARY } from '../glossary';
 import { UNITS, lessonsOf } from '../lessonIndex';
 import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
 import { BOOKS, BookChangesView } from './BookChangesView';
+import { DAY, DailyView } from './DailyView';
 import { EN, EnglishView } from './EnglishView';
 import { GLOSSARY_META, GlossaryView } from './GlossaryView';
 import { GUIDE, GuideView } from './GuideView';
@@ -137,6 +139,28 @@ const questions: PageDef[] = [
   ),
 ];
 
+const daily: PageDef = {
+  path: 'daily/',
+  label: 'سؤال اليوم',
+  title: DAY.title,
+  description: DAY.description,
+  type: 'article',
+  share: 'سؤال اليوم في الثقافة المالية',
+  parents: [GUIDE_CRUMB, QUESTIONS_CRUMB],
+  script: 'mcq',
+  faq: DAY.faq,
+  view: (ctx) => <DailyView ctx={ctx} />,
+  nodes(s, meta) {
+    return [
+      s.learning(this, meta, {
+        type: 'سؤال اختيار من متعدد',
+        teaches: [...new Set(DAILY.map((d) => d.lesson.name))],
+        image: shareImage(this.path),
+      }),
+    ];
+  },
+};
+
 const tool = (path: string, script: string, label: string, meta: ToolText, view: PageDef['view']): PageDef => ({
   path,
   label,
@@ -201,6 +225,7 @@ export const PAGES: PageDef[] = [
   ...lessons,
   ...summaries,
   ...questions,
+  daily,
   ...tools,
   {
     path: 'glossary/',

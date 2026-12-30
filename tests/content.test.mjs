@@ -5,6 +5,7 @@ import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
 import { KEY_POINTS } from '../src/seo/summaries.ts';
+import { challengeQuery, readChallenge } from '../src/tools/challenge.ts';
 import { DRILLS, DRILL_ACCOUNTS } from '../src/tools/journalData.ts';
 import { parseNumber } from '../src/tools/number.ts';
 import { computeRatios, conflicts } from '../src/tools/ratiosCore.ts';
@@ -18,6 +19,28 @@ test('بنك الأسئلة: 8 أسئلة لكل درس، وأربعة خيار�
     assert.equal(new Set(x.options).size, LETTERS.length, x.q);
     assert.ok(x.options[x.answer] && x.why, x.q);
   }
+});
+
+test('سؤال اليوم: أيام مرتبة بلا تكرار، وكل سؤال موجود في البنك', async () => {
+  const { days } = await readJson('data/daily.json');
+  const ids = new Set(QUESTIONS.map((x) => x.id));
+  assert.ok(days.length);
+  days.forEach((d, i) => {
+    assert.match(d.date, /^\d{4}-\d\d-\d\d$/);
+    assert.ok(ids.has(d.id), d.id);
+    assert.ok(i === 0 || d.date > days[i - 1].date, d.date);
+  });
+});
+
+test('رابط التحدي: يعيد الأسئلة نفسها بترتيبها، ويهمل الرابط الخاطئ', () => {
+  for (let i = 0; i < QUESTIONS.length; i += 30) {
+    const questions = QUESTIONS.slice(i, i + 30).reverse();
+    assert.deepEqual(readChallenge(challengeQuery({ questions, score: 7 })), { questions, score: 7 });
+  }
+  const good = challengeQuery({ questions: QUESTIONS.slice(0, 2), score: 1 });
+  assert.ok(readChallenge(good));
+  for (const bad of ['', '?c=&s=0', '?c=zz&s=0', good.replace('s=1', 's=3'), good.replace('s=1', 's=-1'), good.replace('c=', 'c=0'), '?c=0101&s=1'])
+    assert.equal(readChallenge(bad), null, bad);
 });
 
 test('الملخصات: نقاط لكل درس', () => {

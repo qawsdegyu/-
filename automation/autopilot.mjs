@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { aiVisibility } from './ai-visibility.mjs';
-import { ROOT, readJson, today, writeJson } from './lib.mjs';
+import { addDaily, drawDaily } from './daily.mjs';
+import { ROOT, readJson, siteConfig, today, writeJson } from './lib.mjs';
 import { monitorAndSave } from './monitor.mjs';
 import { rankings } from './rankings.mjs';
 import { report } from './report.mjs';
@@ -14,7 +15,7 @@ import { submit } from './submit.mjs';
 import { syncJoAcademy } from './sync-joacademy.mjs';
 import { syncYoutube } from './sync-youtube.mjs';
 
-const DATA = ['data/videos.json', 'data/joacademy.json'];
+const DATA = ['data/videos.json', 'data/joacademy.json', 'data/daily.json'];
 const npm = (script) => {
   console.log(`\n> npm run ${script}`);
   return spawnSync('npm', ['run', script, '--silent'], { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' }).status === 0;
@@ -31,13 +32,20 @@ const attempt = async (name, fn) => {
 
 async function prepare() {
   const before = await Promise.all(DATA.map((f) => readFile(join(ROOT, f), 'utf8')));
-  const [youtube, jo] = await Promise.all([attempt('يوتيوب', syncYoutube), attempt('جو أكاديمي', syncJoAcademy)]);
+  const [youtube, jo, daily] = await Promise.all([
+    attempt('يوتيوب', syncYoutube),
+    attempt('جو أكاديمي', syncJoAcademy),
+    attempt('سؤال اليوم', () => addDaily()),
+  ]);
+  // الصورة قبل البناء، لأن الصفحة لا تعرض زر تنزيلها إلا إذا كانت موجودة
+  const card = await attempt('صورة سؤال اليوم', async () => drawDaily((await siteConfig()).siteUrl));
   const sync = {
     date: today(),
     added: youtube.added ?? [],
     unmatched: youtube.unmatched ?? [],
     changes: jo.changes ?? [],
-    errors: [youtube.error, jo.error, ...(jo.failed ?? []).map((id) => `لم تُقرأ صفحة الدورة ${id} على جو أكاديمي`)].filter(Boolean),
+    daily: daily?.q,
+    errors: [youtube.error, jo.error, daily?.error, card?.error, ...(jo.failed ?? []).map((id) => `لم تُقرأ صفحة الدورة ${id} على جو أكاديمي`)].filter(Boolean),
   };
 
   if (!buildAndCheck()) {
@@ -45,7 +53,7 @@ async function prepare() {
     if (after.every((text, i) => text === before[i])) return false;
     console.error('\nالتحديث التلقائي لم يجتز الفحص، نعود إلى البيانات السابقة');
     await Promise.all(DATA.map((f, i) => writeFile(join(ROOT, f), before[i])));
-    Object.assign(sync, { added: [], changes: [] });
+    Object.assign(sync, { added: [], changes: [], daily: undefined });
     sync.errors.push('التحديث التلقائي لم يجتز الفحص فأُلغي، وبقيت البيانات السابقة');
     if (!buildAndCheck()) return false;
   }

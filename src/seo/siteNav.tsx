@@ -27,7 +27,7 @@ export function TabBar({ root = '', path = '' }: { root?: string; path?: string 
     <nav className="tabbar no-print" aria-label="التنقل السريع">
       {tab('الرئيسية', root || '#top', <House size={20} aria-hidden="true" />, path === '')}
       {tab('الدروس', `${root}#lessons`, <BookOpen size={20} aria-hidden="true" />, /^(lessons|summaries)\//.test(path))}
-      {tab('الأسئلة', navHref(root, 'questions/'), <ClipboardCheck size={20} aria-hidden="true" />, path.startsWith('questions/'))}
+      {tab('الأسئلة', navHref(root, 'questions/'), <ClipboardCheck size={20} aria-hidden="true" />, /^(questions|daily)\//.test(path))}
       {tab('الفيديو', navHref(root, 'videos/'), <Play size={20} aria-hidden="true" />, path.startsWith('videos/'))}
       <a href={TEACHER_INFO.whatsappDirect} className="tabbar-item" target="_blank" rel="noopener noreferrer">
         <MessageCircle size={20} aria-hidden="true" />

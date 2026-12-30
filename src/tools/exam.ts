@@ -1,5 +1,6 @@
 import { LESSON_INDEX, SEMESTER_NAME, UNITS, unitsOf, type Semester } from '../seo/lessonIndex';
 import { LETTERS, QUESTIONS, type Question } from '../seo/questions';
+import { challengeQuery, readChallenge, type Challenge } from './challenge';
 import { button, el, mount, shuffle } from './dom';
 
 const lessonOf = (key: string) => LESSON_INDEX.find((l) => l.key === key)!;
@@ -67,7 +68,21 @@ mount('exam-app', (root) => {
     );
   };
 
-  const run = (questions: Question[]) => {
+  /** فتح الطالب رابط تحدٍّ من صديقه */
+  const invite = ({ questions, score }: Challenge) =>
+    root.replaceChildren(
+      el('p', { class: 'tool-question' }, `صديقك يتحداك: أجاب إجابة صحيحة عن ${score} من ${questions.length}.`),
+      el('p', {}, 'حل الأسئلة نفسها، وتظهر لك النتيجتان في النهاية.'),
+      el(
+        'div',
+        { class: 'doc-actions' },
+        button('ابدأ التحدي', () => run(questions, score)),
+        button('امتحان آخر', setup, 'btn-ivory')
+      )
+    );
+
+  /** friend نتيجة الصديق إذا بدأ الامتحان من رابط تحدٍّ */
+  const run = (questions: Question[], friend?: number) => {
     const chosen: (number | undefined)[] = questions.map(() => undefined);
     const start = Date.now();
     const elapsed = () => Math.round((Date.now() - start) / 1000);
@@ -76,7 +91,7 @@ mount('exam-app', (root) => {
 
     const finish = () => {
       clearInterval(timer);
-      result(questions, chosen, elapsed());
+      result(questions, chosen, elapsed(), friend);
     };
 
     const show = (i: number) => {
@@ -114,7 +129,7 @@ mount('exam-app', (root) => {
     show(0);
   };
 
-  const result = (questions: Question[], chosen: (number | undefined)[], seconds: number) => {
+  const result = (questions: Question[], chosen: (number | undefined)[], seconds: number, friend?: number) => {
     const right = questions.filter((q, i) => chosen[i] === q.answer).length;
     const percent = Math.round((right / questions.length) * 100);
     const keys = [...new Set(questions.map((q) => q.lesson))];
@@ -124,10 +139,28 @@ mount('exam-app', (root) => {
     });
     const weak = rows.filter((r) => r.ok < r.total);
     const title = el('h3', { tabindex: -1 }, `نتيجتك ${right} من ${questions.length} (${percent}%)`);
+    const versus = (score: number) =>
+      right > score
+        ? `نتيجة صديقك ${score}. تفوّقت عليه.`
+        : right === score
+          ? `نتيجة صديقك ${score} أيضاً. تعادلتما.`
+          : `نتيجة صديقك ${score}، وهي أعلى من نتيجتك. راجع دروسك وأعد المحاولة.`;
+    const link = `${location.origin}${location.pathname}${challengeQuery({ questions, score: right })}#exam`;
+    const message = `نتيجتي ${right} من ${questions.length} في امتحان الثقافة المالية. هل تغلبني في الأسئلة نفسها؟\n${link}`;
 
     root.replaceChildren(
       title,
+      ...(friend === undefined ? [] : [el('p', { class: 'tool-score' }, versus(friend))]),
       el('p', {}, `الوقت: ${clock(seconds)}.`),
+      el(
+        'div',
+        { class: 'doc-actions' },
+        el(
+          'a',
+          { class: 'btn btn-emerald', href: `https://wa.me/?text=${encodeURIComponent(message)}`, target: '_blank', rel: 'noopener noreferrer' },
+          'تحدَّ صديقك بالأسئلة نفسها'
+        )
+      ),
       weak.length
         ? el(
             'div',
@@ -165,5 +198,7 @@ mount('exam-app', (root) => {
     title.focus();
   };
 
-  setup();
+  const challenge = readChallenge(location.search);
+  if (challenge) invite(challenge);
+  else setup();
 });

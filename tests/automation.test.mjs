@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { judge } from '../automation/ai-visibility.mjs';
+import { whatsNew } from '../automation/check.mjs';
+import { card, isPublished, pick, semesterOn } from '../automation/daily.mjs';
 import { blocksAll, monitor } from '../automation/monitor.mjs';
 import { opportunities } from '../automation/rankings.mjs';
 import { html as reportHtml, todo } from '../automation/report.mjs';
 import { changedPaths, indexNow, waitUntilLive } from '../automation/submit.mjs';
 import * as jo from '../automation/sync-joacademy.mjs';
 import * as yt from '../automation/sync-youtube.mjs';
+import { LETTERS, QUESTIONS } from '../src/seo/questions.ts';
 
 const serve = async (handler) => {
   const server = createServer(handler);
@@ -54,6 +57,47 @@ test('يوتيوب: يضيف الجديد ولا يمس القديم', () => {
   assert.deepEqual(r.added.map((v) => v.id), ['aaaaaaaaaaa']);
   assert.deepEqual(r.unmatched.map((v) => v.id), ['ddddddddddd']);
   assert.equal(r.videos[0], old);
+});
+
+test('سؤال اليوم: من الفصل الحالي، ويدور على الدروس، ولا يتكرر قبل أن تنتهي الأسئلة', () => {
+  const days = [];
+  const start = Date.parse('2026-12-30');
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const date = new Date(start + i * 86_400_000).toISOString().slice(0, 10);
+    days.push({ date, id: pick(days, date) });
+  }
+  assert.equal(new Set(days.map((d) => d.id)).size, QUESTIONS.length);
+  const semester = (d) => (d.id.startsWith('s2') ? 2 : 1);
+  for (const d of days.slice(0, 100)) assert.equal(semester(d), semesterOn(d.date), d.date);
+  const lesson = (d) => d.id.slice(0, d.id.lastIndexOf('-'));
+  for (let i = 1; i < 100; i++) assert.notEqual(lesson(days[i]), lesson(days[i - 1]), days[i].date);
+  // بعد انتهاء الأسئلة يعود إلى أقدمها ظهوراً
+  assert.equal(semester({ id: pick(days, '2027-10-01') }), 1);
+  assert.equal(pick(days, '2027-10-01'), days.find((d) => semester(d) === 1).id);
+});
+
+test('سؤال اليوم: لا يضيف سؤالين ليوم واحد', () => {
+  const days = [{ date: '2026-12-30', id: 'l1-1' }];
+  assert.equal(isPublished([], '2026-12-30'), false);
+  assert.equal(isPublished(days, '2026-12-30'), true);
+  assert.equal(isPublished(days, '2026-12-31'), false);
+});
+
+test('صورة سؤال اليوم: السؤال وخياراته فقط، بلا إجابة ولا تفسير', () => {
+  for (const q of QUESTIONS) {
+    const { html, file } = card({ date: '2026-12-30', id: q.id }, { style: '', portrait: '', site: 'example.com' });
+    assert.equal(file, 'images/daily/2026-12-30.jpg');
+    assert.equal(html.split('<li>').length - 1, LETTERS.length, q.id);
+    assert.ok(!html.includes(q.why) && html.includes('example.com/daily'), q.id);
+  }
+});
+
+test('الفحص كل ساعة: يبدأ التشغيل الكامل عند سؤال يوم جديد أو فيديو شرح جديد فقط', async () => {
+  const days = [{ date: '2026-12-30', id: 'l1-1' }];
+  const channel = (added) => async () => ({ added: added.map((title) => ({ title })) });
+  assert.equal(await whatsNew({ days, date: '2026-12-30', channel: channel([]) }), '');
+  assert.match(await whatsNew({ days, date: '2026-12-31', channel: channel([]) }), /سؤال/);
+  assert.match(await whatsNew({ days, date: '2026-12-30', channel: channel(['ملخص الترصيد']) }), /ملخص الترصيد/);
 });
 
 test('جو أكاديمي: يقرأ الأرقام ويرفض غير المنطقي', () => {
