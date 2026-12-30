@@ -170,7 +170,7 @@ export function Shell({
                   <span aria-hidden="true">‹</span>
                   <span aria-current="page">{crumb}</span>
                 </nav>
-                {kicker && <p className="hero-kicker">{kicker}</p>}
+                {kicker && <div className="hero-kicker">{kicker}</div>}
                 <h1>{h1}</h1>
                 <p className="doc-answer">{answer}</p>
                 {extra}

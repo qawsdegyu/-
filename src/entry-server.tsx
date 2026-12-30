@@ -190,6 +190,7 @@ const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): 
   // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
   schema.person,
   schema.webPage(page, meta, image),
+  ...(page.schemaType ? [schema.plainPage(page, meta)] : []),
   ...(page.path ? [schema.crumbs(page)] : []),
   ...(page.nodes?.(schema, meta) ?? []),
   ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),

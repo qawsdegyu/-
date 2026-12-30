@@ -151,6 +151,10 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
   const u = unitOf(unit);
   return (
     <Shell ctx={ctx} parents={[GUIDE_CRUMB, QUESTIONS_CRUMB]} crumb={`أسئلة ${u.ordinal}`} h1={meta.h1} answer={meta.answer}>
+      {/* مكتوب في الصفحة من البداية، فلا تنزل الأسئلة عندما تصبح تفاعلية */}
+      <p className="mcq-bar" role="status">
+        اختر إجابتك ليظهر لك التصحيح والتفسير.
+      </p>
       {lessonsOf(unit).map((l) => (
         <section key={l.slug} className="mcq-group" aria-labelledby={l.slug}>
           <h2 id={l.slug}>أسئلة {l.name}</h2>

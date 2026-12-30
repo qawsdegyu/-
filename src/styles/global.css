@@ -2146,9 +2146,21 @@ html[dir='ltr'] .en-about {
   min-height: 660px;
 }
 
+#ratios-app:not(.ready) {
+  min-height: 816px;
+}
+
+#journal-app:not(.ready) {
+  min-height: 303px;
+}
+
 @media (max-width: 480px) {
   #exam-app:not(.ready) {
     min-height: 780px;
+  }
+
+  #journal-app:not(.ready) {
+    min-height: 422px;
   }
 }
 

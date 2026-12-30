@@ -66,10 +66,10 @@ export function EnglishView({ ctx }: { ctx: PageCtx }) {
         <div className="container doc-container">
           <article>
             <h1>{EN.h1}</h1>
+            <p className="doc-answer">{EN.answer}</p>
             <p className="doc-byline">
               Last updated: <time dateTime={ctx.updated}>{ctx.updated}</time>
             </p>
-            <p className="doc-answer">{EN.answer}</p>
 
             <h2>About the teacher</h2>
             <div className="doc-teacher en-about">

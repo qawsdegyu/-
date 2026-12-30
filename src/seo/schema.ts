@@ -121,6 +121,16 @@ export function createSchema(site: string) {
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
   });
 
+  /** الصفحة نفسها، بالمعرّف نفسه، بنوعها العام: كثير من القارئات لا تعرف أن ProfilePage أو CollectionPage صفحة WebPage */
+  const plainPage = (page: PageDef, meta: PageMeta): Node => ({
+    '@type': 'WebPage',
+    '@id': pageId(page.path),
+    url: abs(page.path),
+    name: page.title,
+    datePublished: stamp(meta.published),
+    dateModified: stamp(meta.modified),
+  });
+
   const video = (v: Video): Node => ({
     '@type': 'VideoObject',
     name: `${v.title} مع الأستاذ مختار ياسين`,
@@ -203,7 +213,7 @@ export function createSchema(site: string) {
       };
     });
 
-  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, video, learning, app, terms, courses };
+  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, plainPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;

@@ -5,14 +5,10 @@ const items = [...document.querySelectorAll<HTMLElement>('.mcq')];
 if (items.length) {
   let done = 0;
   let correct = 0;
-  const bar = el('p', { class: 'mcq-bar', role: 'status' });
+  const bar = document.querySelector('.mcq-bar');
   const show = () => {
-    bar.textContent = done
-      ? `أجبت ${done} من ${items.length}، والصحيح ${correct} (${Math.round((correct / done) * 100)}%).`
-      : 'اضغط على الإجابة التي تختارها ليظهر لك التصحيح.';
+    if (bar) bar.textContent = `أجبت ${done} من ${items.length}، والصحيح ${correct} (${Math.round((correct / done) * 100)}%).`;
   };
-  document.querySelector('.mcq-group')?.before(bar);
-  show();
 
   for (const item of items) {
     const answer = Number(item.dataset.answer);
