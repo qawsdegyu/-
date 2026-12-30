@@ -663,7 +663,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       `لجيل 2009: الدورة التأسيسية مجانية، والدورة المسجلة ${jod(coursePrice('c-recorded-1-2009'))} للفصل، والدورة التفاعلية ${jod(coursePrice('c-interactive-1-2009'))} للفصل. ولجيل 2008 دورات التكميلي ${jod(coursePrice('c-takmeeli-2008-1'))}. قد تتغير الأسعار، والمعتمد هو السعر الظاهر على جو أكاديمي.`,
     supportingFact: 'التسجيل والدفع يتمان على منصة جو أكاديمي مباشرة.',
     sources: [
-      ['أسعار كل الدورات والفرق بينها', './courses/'],
+      ['أسعار كل الدورات والفرق بينها', './courses/#pricing'],
       ['ملف الأستاذ على جو أكاديمي', TEACHER_INFO.joAcademyProfile],
     ],
   },

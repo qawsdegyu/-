@@ -43,7 +43,7 @@ export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
   const { root } = ctx;
   return (
     <Shell ctx={ctx} crumb="دورات جو أكاديمي" h1={JO.h1} answer={JO.answer}>
-      <h2>كم سعر كل دورة وكم مدتها؟</h2>
+      <h2 id="pricing">كم سعر كل دورة وكم مدتها؟</h2>
       <Table
         caption="دورات مختار ياسين المختارة على جو أكاديمي، والأسعار بالدينار الأردني (JOD)"
         head={['الدورة', 'النوع', 'المدة', 'السعر']}
