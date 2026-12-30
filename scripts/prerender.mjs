@@ -71,10 +71,15 @@ const cssFile = manifest['index.html'].css[0];
 const css = (await readFile(join(dist, cssFile), 'utf8')).trim();
 if (css.includes('</style')) throw new Error('ملف التنسيق يحتوي على وسم إغلاق');
 
-// الخطان المستخدمان أعلى كل صفحة
+// خطا النص والعناوين العربيان داخل التنسيق، والصفحة الإنجليزية لا تحتاجهما
+const INLINE_FONT = /@font-face\{[^}]*url\("?data:font\/woff2[^}]*\}/g;
+if (css.match(INLINE_FONT)?.length !== 4) throw new Error('خطوط أعلى الصفحة ليست داخل ملف التنسيق');
+const cssFor = (lang) => (lang === 'en' ? css.replace(INLINE_FONT, '') : css);
+
+// بقية الخطوط المستخدمة أعلى كل صفحة
 const built = await readdir(join(dist, 'assets'));
 const fontTags = (lang, prefix) =>
-  (lang === 'en' ? [/^cairo-latin-wght/, /^ibm-plex-sans-arabic-latin-400/] : [/^cairo-arabic-wght/, /^ibm-plex-sans-arabic-arabic-400/])
+  (lang === 'en' ? [/^cairo-latin-wght/, /^ibm-plex-sans-arabic-latin-400/] : [/^body-700-letters/, /^body-700-marks/])
     .map((name) => built.find((f) => name.test(f)))
     .map((f) => `<link rel="preload" as="font" type="font/woff2" href="${prefix}assets/${f}" crossorigin>`)
     .join('\n    ');
@@ -86,7 +91,7 @@ for (const page of pages) {
   const prefix = page.noindex ? `${basePath}/` : depth ? '../'.repeat(depth) : './';
   html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+\.css)"[^>]*>/, (_, file) => {
     if (file !== cssFile) throw new Error(`ملف تنسيق غير متوقع: ${file}`);
-    return `${fontTags(page.lang, prefix)}\n    <style>${css.replaceAll('url(./', `url(${prefix}assets/`)}</style>`;
+    return `${fontTags(page.lang, prefix)}\n    <style>${cssFor(page.lang).replaceAll('url(./', `url(${prefix}assets/`)}</style>`;
   });
   if (!page.hydrate) {
     html = html

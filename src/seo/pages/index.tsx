@@ -59,7 +59,7 @@ const home: PageDef = {
       <App />
     </StrictMode>
   ),
-  nodes: (s) => [s.joAcademy, s.howTo()],
+  nodes: (s) => [s.joAcademy],
 };
 
 const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({

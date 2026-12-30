@@ -1,7 +1,6 @@
 import { JO_ACADEMY_COURSES, SCHOOLS, TEACHER_INFO, coursePrice } from '../data/siteData';
 import type { Video } from '../data/videos';
 import type { Term } from './glossary';
-import { STUDY_HOW } from './lessonIndex';
 import type { QA } from './lessons';
 import type { PageDef, PageMeta } from './pages/types';
 
@@ -204,16 +203,7 @@ export function createSchema(site: string) {
       };
     });
 
-  /** الخطوات الثلاث الظاهرة فوق الدروس في الصفحة الرئيسية */
-  const howTo = (): Node => ({
-    '@type': 'HowTo',
-    '@id': abs('#how-to-study'),
-    name: STUDY_HOW.name,
-    inLanguage: 'ar-JO',
-    step: STUDY_HOW.steps.map((step, i) => ({ '@type': 'HowToStep', position: i + 1, name: step, text: step, url: abs('#lessons') })),
-  });
-
-  return { abs, person, website, joAcademy: JO_FULL, howTo, faq, crumbs, webPage, video, learning, app, terms, courses };
+  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;
