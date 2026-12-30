@@ -67,7 +67,7 @@ export function createSchema(site: string) {
   };
 
   const organization: Node = {
-    '@type': ['Organization', 'EducationalOrganization'],
+    '@type': 'Organization',
     '@id': abs('#organization'),
     name: TEACHER_INFO.name,
     alternateName: ['الأستاذ مختار ياسين', 'Mukhtar Yassin'],
