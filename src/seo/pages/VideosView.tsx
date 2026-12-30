@@ -132,7 +132,7 @@ export function VideosView({ ctx }: { ctx: PageCtx }) {
       <p>
         على <Ext href={CHANNEL_URL}>قناة الأستاذ مختار ياسين على يوتيوب</Ext>، وفي{' '}
         <Ext href={whatsapp.url}>مجموعة واتساب جيل 2009</Ext>. أما الدورات الكاملة فتجدها في صفحة{' '}
-        <a href={`${root}joacademy/`}>دورات جو أكاديمي</a>.
+        <a href={`${root}courses/`}>دورات جو أكاديمي</a>.
       </p>
     </Shell>
   );

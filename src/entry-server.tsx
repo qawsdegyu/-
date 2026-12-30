@@ -8,6 +8,7 @@ import {
   TEACHER_INFO,
   VERIFIED_FACTS_EEAT,
   WORKSHEETS,
+  faqAnswer,
 } from './data/siteData';
 import { videosFor } from './data/videos';
 import { GLOSSARY } from './seo/glossary';
@@ -336,7 +337,7 @@ function llms(site: string) {
     '',
     ...VERIFIED_FACTS_EEAT.map((f) => `- ${f.term}: ${f.detail}`),
     '',
-    ...FAQ_ITEMS.map((f) => `- **${f.question}:** ${f.directAnswer}`),
+    ...FAQ_ITEMS.map((f) => `- **${f.question}:** ${faqAnswer(f)}`),
     '',
     '## الصفحات الرئيسية والدروس',
     ...PAGES.map((p) => `- [${p.label}](${site}/${p.path}): ${LESSON_PAGES.find((l) => p.path === `lessons/${l.slug}/`)?.answer ?? p.description}`),
@@ -384,7 +385,7 @@ function llmsFull(site: string) {
     ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
     '',
     '## الأسئلة المتكررة',
-    ...FAQ_ITEMS.map((f) => `- **${f.question}** ([الرئيسية](${site}/)): ${f.directAnswer} (${f.supportingFact})`),
+    ...FAQ_ITEMS.map((f) => `- **${f.question}** ([الرئيسية](${site}/)): ${faqAnswer(f)}`),
     '',
   ].join('\n');
 }

@@ -8,7 +8,7 @@ const STUDY_LINKS = [
   ['فيديوهات الدروس', 'videos/'],
   ['قاموس المصطلحات', 'glossary/'],
   ['وحدات الفصل الثاني', 'semester-2/'],
-  ['أسعار دورات جو أكاديمي', 'joacademy/'],
+  ['أسعار دورات جو أكاديمي', 'courses/'],
   ['English', 'en/'],
 ];
 
@@ -67,7 +67,7 @@ export function Footer() {
                 <a href="./about/">عن الأستاذ مختار ياسين</a>
               </li>
               <li>
-                <a href="./contact/">كل طرق التواصل</a>
+                <a href="/contact/">كل طرق التواصل (Contact)</a>
               </li>
               <li style={{ marginTop: '8px' }}>
                 <a

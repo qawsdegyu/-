@@ -22,11 +22,8 @@ export function Hero() {
               <span className="sr-only">، </span>
               <span className="hero-role gold-gradient-text">أستاذ ثقافة مالية توجيهي</span>
             </h1>
-            <p className="home-en" lang="en" dir="ltr">
-              <a href="./en/">Mukhtar Yassin is a Financial Literacy teacher who helps Tawjihi students in Jordan.</a>
-            </p>
             <p className="home-lead">
-              {TEACHER_INFO.role} على جو أكاديمي وفي ثلاث مدارس خاصة. كل دروس المادة مشروحة بالترتيب، ومع كل درس ملخص وأسئلة. الشرح على هذا الموقع مجاني وبدون تسجيل.
+              {TEACHER_INFO.name} معلم أردني يدرّس الثقافة المالية والمحاسبة لطلبة التوجيهي منذ {TEACHER_INFO.experienceYears} عاماً، على منصة جو أكاديمي وفي ثلاث مدارس خاصة. هنا تجد دروس كتاب الثقافة المالية للفصلين، وعددها {LESSON_INDEX.length} درساً، مشروحة بالترتيب، ومع كل درس ملخص وأسئلة مع الحل. الشرح مجاني وبدون تسجيل، ويناسب طلبة حقل الأعمال وحقل اللغات والقانون.
             </p>
 
             <div className="hero-ctas">
@@ -63,6 +60,9 @@ export function Hero() {
                 <dd className="hero-metric-num">{TEACHER_INFO.fullMarkStudents}</dd>
               </div>
             </dl>
+            <p className="home-en" lang="en" dir="ltr">
+              <a href="./en/">Mukhtar Yassin is a Financial Literacy teacher who helps Tawjihi students in Jordan.</a>
+            </p>
           </div>
 
           <div className="portrait-gallery-stage">

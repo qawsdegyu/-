@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import App from '../../App';
-import { FAQ_ITEMS } from '../../data/siteData';
+import { FAQ_ITEMS, faqAnswer } from '../../data/siteData';
 import { videosFor } from '../../data/videos';
 import { DAILY } from '../daily';
 import { GLOSSARY } from '../glossary';
@@ -52,14 +52,14 @@ const home: PageDef = {
   type: 'profile',
   schemaType: 'ProfilePage',
   share: 'الأستاذ مختار ياسين',
-  faq: FAQ_ITEMS.map((f) => ({ q: f.question, a: f.directAnswer })),
+  faq: FAQ_ITEMS.map((f) => ({ q: f.question, a: faqAnswer(f) })),
   hydrate: true,
   view: () => (
     <StrictMode>
       <App />
     </StrictMode>
   ),
-  nodes: (s) => [s.joAcademy],
+  nodes: (s) => [s.joAcademy, s.howTo()],
 };
 
 const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
@@ -201,7 +201,7 @@ export const PAGES: PageDef[] = [
     view: (ctx) => <GuideView ctx={ctx} />,
   },
   {
-    path: 'joacademy/',
+    path: 'courses/',
     label: 'دورات جو أكاديمي',
     title: JO.title,
     description: JO.description,

@@ -9,6 +9,7 @@
     { "source": "/summaries/", "destination": "/worksheets/", "permanent": true },
     { "source": "/exams/", "destination": "/questions/", "permanent": true },
     { "source": "/tools/", "destination": "/financial-literacy/", "permanent": true },
+    { "source": "/joacademy/", "destination": "/courses/", "permanent": true },
     {
       "source": "/",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
@@ -18,6 +19,18 @@
     {
       "source": "/:path*/",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
+      "destination": "/:path*/index.md",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*DeepSeekBot.*" }],
+      "destination": "/index.md",
+      "permanent": false
+    },
+    {
+      "source": "/:path*/",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*DeepSeekBot.*" }],
       "destination": "/:path*/index.md",
       "permanent": false
     }
@@ -47,7 +60,8 @@
       "source": "/(.*)\\.md",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        { "key": "Vary", "value": "Accept" },
+        { "key": "Link", "value": "<./>; rel=\"canonical\"" }
       ]
     },
     {

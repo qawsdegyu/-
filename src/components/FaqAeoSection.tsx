@@ -124,8 +124,8 @@ export function FaqAeoSection() {
                 <ChevronDown size={20} aria-hidden="true" />
               </summary>
               <p className="faq-direct-answer">{item.directAnswer}</p>
-              {item.id === 'faq-8' && <PriceTable />}
               <p className="faq-supporting">{item.supportingFact}</p>
+              {item.id === 'faq-8' && <PriceTable />}
               <p className="faq-sources">
                 المصدر:{' '}
                 {item.sources.map(([label, href], i) => (

@@ -77,7 +77,7 @@ export function AboutView({ ctx }: { ctx: PageCtx }) {
           <span>{LESSON_INDEX.length} درساً مشروحاً مع ملخص وأسئلة، مجاناً وبدون تسجيل.</span>
         </li>
         <li>
-          <a href={`${root}joacademy/`}>دورات جو أكاديمي</a>
+          <a href={`${root}courses/`}>دورات جو أكاديمي</a>
           <span>دورة تأسيسية مجانية، ودورات مسجلة وتفاعلية وتكميلي، مع أسعارها.</span>
         </li>
         <li>
@@ -161,7 +161,7 @@ export function ContactView({ ctx }: { ctx: PageCtx }) {
           ['سؤال في درس أو مسألة', whatsapp],
           ['أوراق العمل وتنبيهات البث المباشر', <Ext href={TEACHER_INFO.whatsappCommunity}>قروب جيل 2009</Ext>],
           ['التسجيل في دورة إلكترونية أو الدفع', <Ext href={TEACHER_INFO.joAcademyProfile}>صفحة الأستاذ على جو أكاديمي</Ext>],
-          ['معرفة أسعار الدورات والفرق بينها', <a href={`${root}joacademy/`}>دورات جو أكاديمي</a>],
+          ['معرفة أسعار الدورات والفرق بينها', <a href={`${root}courses/`}>دورات جو أكاديمي</a>],
           ['التسجيل في مركز', whatsapp],
           ['الإبلاغ عن خطأ في هذا الموقع', <>{whatsapp}، مع رابط الصفحة</>],
         ]}

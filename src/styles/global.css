@@ -3245,7 +3245,7 @@ html[dir='ltr'] .en-about {
 /* الاسم والتعريف بالإنجليزية، ويوصل إلى النسخة الإنجليزية */
 .home-en {
   max-width: 560px;
-  margin: 0 0 12px;
+  margin: 16px 0 0;
   font-size: 0.9rem;
   line-height: 1.7;
   text-align: right;

@@ -1,16 +1,16 @@
 {
   "": {
-    "hash": "f939d73272021b7c",
+    "hash": "5827a81e06f94b65",
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
   "financial-literacy/": {
-    "hash": "9b2f2c3530b95835",
+    "hash": "377ce49102469083",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-30"
   },
-  "joacademy/": {
-    "hash": "b0fb9aa55eb3873f",
+  "courses/": {
+    "hash": "8f4be1aa806ecc83",
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
@@ -260,9 +260,9 @@
     "modified": "2026-12-28"
   },
   "videos/": {
-    "hash": "06a44038b8e38d8d",
+    "hash": "f41ccdd3b97bf0c3",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-30"
   },
   "semester-2/": {
     "hash": "32288e2910ab553e",
@@ -275,12 +275,12 @@
     "modified": "2026-12-28"
   },
   "about/": {
-    "hash": "200078e584f0ba96",
+    "hash": "de079d371c29fe5d",
     "published": "2026-12-30",
     "modified": "2026-12-30"
   },
   "contact/": {
-    "hash": "30611a93898f4bbf",
+    "hash": "2f54a75446b7ffc3",
     "published": "2026-12-30",
     "modified": "2026-12-30"
   },

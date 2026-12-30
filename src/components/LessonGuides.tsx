@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, ChevronDown, ClipboardCheck, FileText, MonitorCheck } from 'lucide-react';
 import { ONLINE_EXAMS } from '../data/siteData';
 import { readProgress } from '../progress';
-import { LESSON_INDEX, SEMESTER_NAME, lessonsOf, unitOf, unitsOf, type Semester, type UnitNo } from '../seo/lessonIndex';
+import { LESSON_INDEX, SEMESTER_NAME, STUDY_HOW, lessonsOf, unitOf, unitsOf, type Semester, type UnitNo } from '../seo/lessonIndex';
 import { TOOLS } from '../seo/toolIndex';
 
 const SEMESTERS: Semester[] = [1, 2];
@@ -40,10 +40,10 @@ export function LessonGuides() {
           <h2 id="lessons-title" className="section-title">
             شرح دروس الثقافة المالية مجاناً
           </h2>
-          <ol className="study-how">
-            <li>اختر الفصل</li>
-            <li>افتح الوحدة</li>
-            <li>ادخل الدرس وامشِ على خطواته</li>
+          <ol className="study-how" aria-label={STUDY_HOW.name}>
+            {STUDY_HOW.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
         </div>
 

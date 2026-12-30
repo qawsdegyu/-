@@ -1,12 +1,13 @@
 import { JO_ACADEMY_COURSES, SCHOOLS, TEACHER_INFO, coursePrice } from '../data/siteData';
 import type { Video } from '../data/videos';
 import type { Term } from './glossary';
+import { STUDY_HOW } from './lessonIndex';
 import type { QA } from './lessons';
 import type { PageDef, PageMeta } from './pages/types';
 
 export type Node = Record<string, unknown>;
 
-/** المنصة نفسها: المعرّف هو الذي تنشره جو أكاديمي في موقعها، والحسابات من تذييل صفحتها الرئيسية */
+/** المنصة نفسها: المعرّف والشعار وسنة التأسيس كما تنشرها جو أكاديمي في موقعها، والحسابات من تذييل صفحتها الرئيسية */
 const JO: Node = {
   '@type': 'Organization',
   '@id': 'https://www.joacademy.com/#organization',
@@ -17,6 +18,9 @@ const JO: Node = {
 const JO_FULL: Node = {
   ...JO,
   description: 'منصة تعليم إلكتروني أردنية يقدّم عليها الأستاذ مختار ياسين دوراته في الثقافة المالية.',
+  logo: 'https://www.joacademy.com/android-chrome-512x512.png',
+  foundingDate: '2014',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: 'https://www.joacademy.com/help', availableLanguage: 'ar' },
   sameAs: [
     'https://www.linkedin.com/company/jo-academy/',
     'https://www.facebook.com/JoAcademy',
@@ -200,7 +204,16 @@ export function createSchema(site: string) {
       };
     });
 
-  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, video, learning, app, terms, courses };
+  /** الخطوات الثلاث الظاهرة فوق الدروس في الصفحة الرئيسية */
+  const howTo = (): Node => ({
+    '@type': 'HowTo',
+    '@id': abs('#how-to-study'),
+    name: STUDY_HOW.name,
+    inLanguage: 'ar-JO',
+    step: STUDY_HOW.steps.map((step, i) => ({ '@type': 'HowToStep', position: i + 1, name: step, text: step, url: abs('#lessons') })),
+  });
+
+  return { abs, person, website, joAcademy: JO_FULL, howTo, faq, crumbs, webPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;
