@@ -246,17 +246,32 @@ export function Shell({
   );
 }
 
-/** مشغل يوتيوب مضمّن مباشرة ليتمكن الطلاب ومحركات البحث من فهرسة الفيديو وتشغيله */
+/** النطاق مكتوب لأن الغلاف ليس من يوتيوب، وبدونه لا يعمل التشغيل التلقائي ولا ملء الشاشة بعد الضغط عليه */
+const PLAYER_ALLOW = ['accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media', 'fullscreen', 'gyroscope', 'picture-in-picture', 'web-share']
+  .map((feature) => `${feature} https://www.youtube.com`)
+  .join('; ');
+
+/**
+ * مشغل يوتيوب ثقيل، فيظهر أولاً غلاف خفيف: صورة الفيديو وزر تشغيل.
+ * بعد اكتمال الصفحة يحل المشغل نفسه مكان الغلاف دون ضغطة (src/tools/lesson.ts)،
+ * فتفتح الصفحة سريعة ويبقى الفيديو ظاهراً لمحركات البحث.
+ */
 export function VideoEmbed({ id, title }: { id: string; title: string }) {
   const src = `https://www.youtube.com/embed/${id}?rel=0`;
+  const label = title.replace(/[&<>"]/g, '');
+  const cover =
+    `<style>*{margin:0}a{display:grid;place-items:center;height:100vh;background:#091122 url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover}` +
+    `b{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#e6c372;box-shadow:0 6px 24px rgba(0,0,0,.45)}</style>` +
+    `<a href="${src}&amp;autoplay=1" onclick="location.replace(this.href);return false" aria-label="تشغيل: ${label}"><b><svg viewBox="0 0 24 24" width="34" height="34" fill="#050912"><path d="M8 5v14l11-7z"/></svg></b></a>`;
   return (
     <div className="doc-video">
       <iframe
         src={src}
+        srcDoc={cover}
         title={title}
-        loading="eager"
+        loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+        allow={PLAYER_ALLOW}
         allowFullScreen
       />
     </div>

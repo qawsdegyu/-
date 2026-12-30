@@ -27,3 +27,22 @@ if (box && slug) {
   box.hidden = false;
   paint();
 }
+
+/**
+ * يُحمّل مشغل يوتيوب تحت الغلاف بعد اكتمال الصفحة، ثم يُزال الغلاف.
+ * إذا سبق الطالب وضغط على الغلاف فالفيديو يعمل داخله، فيُترك كما هو.
+ */
+const cover = document.querySelector<HTMLIFrameElement>('.doc-video iframe[srcdoc]');
+if (cover) {
+  const untouched = () => !!cover.contentDocument && document.activeElement !== cover;
+  const load = () =>
+    setTimeout(() => {
+      if (!untouched()) return;
+      const player = cover.cloneNode() as HTMLIFrameElement;
+      player.removeAttribute('srcdoc');
+      player.addEventListener('load', () => (untouched() ? cover : player).remove());
+      cover.before(player);
+    }, 4000);
+  if (document.readyState === 'complete') load();
+  else addEventListener('load', load);
+}
