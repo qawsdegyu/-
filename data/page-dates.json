@@ -1,6 +1,6 @@
 {
   "": {
-    "hash": "4d2ea66d9643c801",
+    "hash": "f939d73272021b7c",
     "published": "2026-12-25",
     "modified": "2026-12-30"
   },
@@ -10,9 +10,9 @@
     "modified": "2026-12-28"
   },
   "joacademy/": {
-    "hash": "8dd40ee4d0398085",
+    "hash": "b0fb9aa55eb3873f",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-30"
   },
   "worksheets/": {
     "hash": "d5b208d61ddde226",
@@ -273,6 +273,16 @@
     "hash": "e4065e5edadd726f",
     "published": "2026-12-25",
     "modified": "2026-12-28"
+  },
+  "about/": {
+    "hash": "200078e584f0ba96",
+    "published": "2026-12-30",
+    "modified": "2026-12-30"
+  },
+  "contact/": {
+    "hash": "30611a93898f4bbf",
+    "published": "2026-12-30",
+    "modified": "2026-12-30"
   },
   "en/": {
     "hash": "89601ca8eca04616",

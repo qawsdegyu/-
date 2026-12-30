@@ -22,6 +22,9 @@ export function Hero() {
               <span className="sr-only">، </span>
               <span className="hero-role gold-gradient-text">أستاذ ثقافة مالية توجيهي</span>
             </h1>
+            <p className="home-en" lang="en" dir="ltr">
+              <a href="./en/">Mukhtar Yassin is a Financial Literacy teacher who helps Tawjihi students in Jordan.</a>
+            </p>
             <p className="home-lead">
               {TEACHER_INFO.role} على جو أكاديمي وفي ثلاث مدارس خاصة. كل دروس المادة مشروحة بالترتيب، ومع كل درس ملخص وأسئلة. الشرح على هذا الموقع مجاني وبدون تسجيل.
             </p>
@@ -89,8 +92,7 @@ export function Hero() {
               <li key={href}>
                 <a href={href}>
                   <Icon size={24} aria-hidden="true" />
-                  <strong>{name}</strong>
-                  <small>{text}</small>
+                  <strong>{name}</strong> <small>{text}</small>
                 </a>
               </li>
             ))}

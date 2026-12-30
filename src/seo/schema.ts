@@ -6,11 +6,23 @@ import type { PageDef, PageMeta } from './pages/types';
 
 export type Node = Record<string, unknown>;
 
+/** المنصة نفسها: المعرّف هو الذي تنشره جو أكاديمي في موقعها، والحسابات من تذييل صفحتها الرئيسية */
 const JO: Node = {
-  '@type': ['EducationalOrganization', 'Organization'],
+  '@type': 'Organization',
+  '@id': 'https://www.joacademy.com/#organization',
   name: 'جو أكاديمي',
   alternateName: 'Jo Academy',
   url: 'https://www.joacademy.com',
+};
+const JO_FULL: Node = {
+  ...JO,
+  description: 'منصة تعليم إلكتروني أردنية يقدّم عليها الأستاذ مختار ياسين دوراته في الثقافة المالية.',
+  sameAs: [
+    'https://www.linkedin.com/company/jo-academy/',
+    'https://www.facebook.com/JoAcademy',
+    'https://www.youtube.com/@JoAcademy',
+    'https://www.instagram.com/joacademyjo',
+  ],
 };
 const LEVEL = 'الصف الثاني عشر (التوجيهي الأردني)';
 
@@ -28,7 +40,8 @@ export function createSchema(site: string) {
   const personId = abs('#person');
   const siteId = abs('#website');
   const pageId = (path: string) => `${abs(path)}#webpage`;
-  const byPerson = { '@id': personId };
+  /** بعض الأدوات تقرأ كل وسم وحده، فنكتب الاسم مع المعرّف */
+  const byPerson = { '@type': 'Person', '@id': personId, name: TEACHER_INFO.shortName, url: abs('') };
 
   const person: Node = {
     '@type': 'Person',
@@ -41,6 +54,7 @@ export function createSchema(site: string) {
     url: abs(''),
     mainEntityOfPage: { '@id': pageId('') },
     image: abs('images/teacher-portrait.jpg'),
+    contactPoint: { '@type': 'ContactPoint', contactType: 'أسئلة الطلبة والتسجيل', url: abs('contact/'), availableLanguage: 'ar' },
     knowsLanguage: 'ar',
     knowsAbout: ['الثقافة المالية', 'المحاسبة', 'الدورة المحاسبية', 'القيد المزدوج', 'القوائم المالية', 'النسب المالية', 'التوجيهي الأردني'],
     worksFor: [
@@ -99,7 +113,7 @@ export function createSchema(site: string) {
     datePublished: stamp(meta.published),
     dateModified: stamp(meta.modified),
     ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
-    ...(page.schemaType === 'ProfilePage' ? { mainEntity: byPerson } : {}),
+    ...(page.schemaType && page.schemaType !== 'CollectionPage' ? { mainEntity: person } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
   });
@@ -186,7 +200,7 @@ export function createSchema(site: string) {
       };
     });
 
-  return { abs, person, website, faq, crumbs, webPage, video, learning, app, terms, courses };
+  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;

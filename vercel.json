@@ -8,9 +8,56 @@
     { "source": "/lessons/", "destination": "/financial-literacy/", "permanent": true },
     { "source": "/summaries/", "destination": "/worksheets/", "permanent": true },
     { "source": "/exams/", "destination": "/questions/", "permanent": true },
-    { "source": "/tools/", "destination": "/financial-literacy/", "permanent": true }
+    { "source": "/tools/", "destination": "/financial-literacy/", "permanent": true },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
+      "destination": "/index.md",
+      "permanent": false
+    },
+    {
+      "source": "/:path*/",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
+      "destination": "/:path*/index.md",
+      "permanent": false
+    }
   ],
   "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" },
+        {
+          "key": "Link",
+          "value": "<index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"llms-txt\", </llms-full.txt>; rel=\"llms-full-txt\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+        }
+      ]
+    },
+    {
+      "source": "/:path*/",
+      "headers": [
+        { "key": "Vary", "value": "Accept" },
+        {
+          "key": "Link",
+          "value": "<index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"llms-txt\", </llms-full.txt>; rel=\"llms-full-txt\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/schema-feed.jsonl",
+      "headers": [
+        { "key": "Content-Type", "value": "application/jsonl; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    { "source": "/schemamap.xml", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]

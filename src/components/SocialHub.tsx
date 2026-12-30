@@ -123,6 +123,9 @@ export function SocialHub() {
               <MessageCircle size={18} />
               <span>افتح واتساب</span>
             </a>
+            <a href="./contact/" className="btn btn-glass-dark">
+              كل طرق التواصل
+            </a>
           </div>
         </div>
       </div>

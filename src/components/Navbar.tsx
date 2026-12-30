@@ -29,7 +29,7 @@ export function Navbar() {
         <div className="container navbar-inner">
           <a href="#top" className="brand">
             <div>
-              <span className="brand-name">{TEACHER_INFO.name}</span>
+              <span className="brand-name">{TEACHER_INFO.name}</span>{' '}
               <span className="brand-tag">الثقافة المالية والمحاسبة</span>
             </div>
           </a>

@@ -19,6 +19,7 @@ import { HUB, QUESTIONS_CRUMB, QuestionsHubView, UNIT_QUESTIONS, UnitQuestionsVi
 import { S2, Semester2View } from './Semester2View';
 import { GUIDE_CRUMB } from './Shell';
 import { SummaryView } from './SummaryView';
+import { ABOUT, AboutView, CONTACT, ContactView } from './TeacherViews';
 import {
   JOURNAL_TOOL,
   JournalToolView,
@@ -58,6 +59,7 @@ const home: PageDef = {
       <App />
     </StrictMode>
   ),
+  nodes: (s) => [s.joAcademy],
 };
 
 const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
@@ -208,7 +210,7 @@ export const PAGES: PageDef[] = [
     share: 'دورات مختار ياسين على جو أكاديمي',
     faq: JO.faq,
     view: (ctx) => <JoAcademyView ctx={ctx} />,
-    nodes: (s) => s.courses(),
+    nodes: (s) => [s.joAcademy, ...s.courses()],
   },
   {
     path: 'worksheets/',
@@ -274,6 +276,29 @@ export const PAGES: PageDef[] = [
     view: (ctx) => <BookChangesView ctx={ctx} />,
   },
   {
+    path: 'about/',
+    label: 'عن الأستاذ',
+    title: ABOUT.title,
+    description: ABOUT.description,
+    type: 'profile',
+    schemaType: 'AboutPage',
+    share: 'من هو الأستاذ مختار ياسين؟',
+    faq: ABOUT.faq,
+    view: (ctx) => <AboutView ctx={ctx} />,
+    nodes: (s) => [s.joAcademy],
+  },
+  {
+    path: 'contact/',
+    label: 'التواصل مع الأستاذ',
+    title: CONTACT.title,
+    description: CONTACT.description,
+    type: 'website',
+    schemaType: 'ContactPage',
+    share: 'تواصل مع الأستاذ مختار ياسين',
+    faq: CONTACT.faq,
+    view: (ctx) => <ContactView ctx={ctx} />,
+  },
+  {
     path: 'en/',
     label: 'Mukhtar Yassin (English)',
     title: EN.title,
@@ -284,6 +309,7 @@ export const PAGES: PageDef[] = [
     lang: 'en',
     faq: EN.faq,
     view: (ctx) => <EnglishView ctx={ctx} />,
+    nodes: (s) => [s.joAcademy],
   },
 ];
 

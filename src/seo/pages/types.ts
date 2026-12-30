@@ -31,7 +31,7 @@ export interface PageDef {
   title: string;
   description: string;
   type: 'website' | 'article' | 'profile';
-  schemaType?: 'ProfilePage' | 'CollectionPage';
+  schemaType?: 'ProfilePage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   /** نص الصورة المصغرة عند المشاركة */
   share: string;
   /** الصفحات الأعلى منها، دون الرئيسية ودون الصفحة نفسها */

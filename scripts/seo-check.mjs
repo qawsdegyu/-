@@ -54,14 +54,16 @@ for (const page of pages) {
     if (html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] !== url) bad('canonical خطأ');
     const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
     if (!image?.startsWith(site) || !existsSync(join(dist, image.slice(site.length)))) bad(`صورة المشاركة غير موجودة: ${image}`);
+    const markdown = join(dist, dirname(page), 'index.md');
+    if (!existsSync(markdown) || !/^# .{5,}/m.test(await readFile(markdown, 'utf8'))) bad('النسخة النصية index.md مفقودة أو بلا عنوان');
   }
 
-  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   let types = [];
-  if (ld) {
-    const graph = JSON.parse(ld)['@graph'];
+  if (graph.length) {
+    if (graph.some((n) => n['@context'] !== 'https://schema.org' || !n['@type'])) bad('بيانات منظمة بلا نوع أو سياق');
     // Search Console يرفض التاريخ إذا كان بلا وقت ومنطقة زمنية
-    for (const [, key, value] of ld.matchAll(/"(dateModified|datePublished|dateCreated|uploadDate)":"([^"]*)"/g)) {
+    for (const [, key, value] of JSON.stringify(graph).matchAll(/"(dateModified|datePublished|dateCreated|uploadDate)":"([^"]*)"/g)) {
       if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(value) || Date.parse(value) > Date.now()) bad(`تاريخ غير صالح ${key}: ${value}`);
     }
     types = graph.map((n) => [n['@type']].flat().join('+'));
@@ -79,6 +81,8 @@ for (const page of pages) {
 if (existsSync(join(dist, 'sitemap.xml'))) {
   const locs = [...(await readFile(join(dist, 'sitemap.xml'), 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (locs.length !== pages.length - 1) problems.push(`sitemap.xml فيه ${locs.length} رابطاً والصفحات ${pages.length - 1}`);
+  const feed = (await readFile(join(dist, 'schema-feed.jsonl'), 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
+  if (feed.filter((n) => n['@type'] === 'FAQPage').length < 10 || !feed.every((n) => n['@type'])) problems.push('schema-feed.jsonl ناقص');
 } else console.log('sitemap.xml غير موجود لأن الدومين لم يُحدد في site.config.json');
 
 if (problems.length) {

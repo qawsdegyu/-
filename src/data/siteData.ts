@@ -77,6 +77,8 @@ export interface FaqItem {
   question: string;
   directAnswer: string;
   supportingFact: string;
+  /** أين يتأكد القارئ من الإجابة */
+  sources: [label: string, href: string][];
 }
 
 export interface VerifiedFactRow {
@@ -90,12 +92,18 @@ export const JO_COURSES_COUNT = joData.coursesCount;
 const joCourse = (id: string) =>
   (joData.courses as Record<string, { url: string; price?: number; duration: string; growing?: boolean }>)[id];
 
+const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+/** آخر يوم تغيّرت فيه الأسعار أو الأرقام على جو أكاديمي. الأشهر مكتوبة هنا حتى يتطابق نص الخادم مع المتصفح */
+const [year, month, day] = joData.checkedOn.split('-').map(Number);
+export const JO_UPDATED = { iso: joData.checkedOn, label: `${day} ${MONTHS[month - 1]} ${year}` };
+
 /** 60 ← «60 ديناراً» بحسب قاعدة العدد */
 export function jod(n: number) {
   if (n >= 3 && n <= 10) return `${n} دنانير`;
   if (n >= 11 && n <= 99) return `${n} ديناراً`;
   return `${n} دينار`;
 }
+export const courseUrl = (id: string) => joCourse(id).url;
 export const coursePrice = (id: string) => joCourse(id).price ?? 0;
 export const courseHours = (id: string) => joCourse(id).duration;
 
@@ -559,6 +567,10 @@ export const VERIFIED_FACTS_EEAT: VerifiedFactRow[] = [
   { term: 'المدارس الحالية', detail: 'مدارس سكاي الوطنية • مدارس ألفا الدولية • مدارس الشوف الدولية' },
   { term: 'الحضور على جو أكاديمي', detail: `${JO_FOLLOWERS}+ متابع • ${JO_COURSES_COUNT} دورة متخصصة (تأسيس مجاني، تفاعلي، مسجل، مدارس، تكميلي)` },
   { term: 'التواصل مع الأستاذ', detail: 'عبر واتساب فقط' },
+  {
+    term: 'مصدر المعلومات',
+    detail: `المتابعون والدورات والأسعار من صفحة الأستاذ على جو أكاديمي (${JO_UPDATED.label})، وسنوات الخبرة ونتائج الطلبة والمدارس من سيرته الذاتية`,
+  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
@@ -569,6 +581,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       'الأستاذ مختار ياسين هو معلم خبير لمادتي الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن، بخبرة تمتد لـ 17 عاماً عبر المراكز الثقافية والمدارس الخاصة ومنصة جو أكاديمي، وقد خرّج أكثر من 100 طالب من أوائل المملكة وأكثر من 2,000 طالب حاصل على العلامة الكاملة.',
     supportingFact: 'دوراته وعدد متابعيه ظاهرة على ملفه في جو أكاديمي، وأرقام النتائج بحسب سيرته الذاتية.',
+    sources: [
+      ['ملف الأستاذ على جو أكاديمي', TEACHER_INFO.joAcademyProfile],
+      ['مصدر كل معلومة عن الأستاذ', './about/'],
+    ],
   },
   {
     id: 'faq-2',
@@ -577,6 +593,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       `قارن بين المعلمين في خمسة أمور: حصة مجانية تجربها، خبرة في المادة نفسها، تدريب بعد كل درس، أكثر من طريقة للدراسة، ونتائج الطلبة السابقين. الأستاذ مختار ياسين يقدّم دورة تأسيسية مجانية على جو أكاديمي، وله 17 عاماً في تدريس الثقافة المالية والمحاسبة، مع أوراق عمل و${ONLINE_EXAMS.length} امتحاناً إلكترونياً تغطي الفصل الأول كاملاً.`,
     supportingFact: 'لا يوجد تصنيف رسمي لمعلمي المادة، فجرّب الحصة المجانية قبل أن تقرر.',
+    sources: [
+      ['الدورة التأسيسية المجانية', courseUrl('c-foundation-2009')],
+      ['الامتحانات الإلكترونية', './worksheets/#exams'],
+    ],
   },
   {
     id: 'faq-3',
@@ -585,6 +605,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       'تُدرَّس مادة الثقافة المالية للصف الثاني عشر لطلبة حقل الأعمال وطلبة حقل اللغات والقانون في التوجيهي الأردني (جيل 2009)، بالإضافة إلى تدريس مادة المحاسبة ودورات التكميلي لجيل 2008 و2007.',
     supportingFact: 'تشمل الوحدة الأولى: الدورة المحاسبية، القيد المزدوج، القيود المحاسبية، دفتر اليومية، دفتر الأستاذ، وميزان المراجعة.',
+    sources: [
+      ['كتب الصف الثاني عشر، المركز الوطني لتطوير المناهج', OFFICIAL.bookList],
+      ['دليل المادة وكل الدروس', './financial-literacy/'],
+    ],
   },
   {
     id: 'faq-4',
@@ -593,6 +617,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       'يدرّس الأستاذ مختار ياسين حالياً في ثلاث مدارس خاصة رائدة في الأردن هي: مدارس سكاي الوطنية، مدارس ألفا الدولية، ومدارس الشوف الدولية، إلى جانب تدريسه الإلكتروني عبر منصة جو أكاديمي والمراكز الثقافية.',
     supportingFact: `كما تتوفر دورة خاصة لطلبة المدارس على منصة جو أكاديمي مدتها ${courseHours('c-schools-2009')} ساعة.`,
+    sources: [
+      ['دورة المدارس على جو أكاديمي', courseUrl('c-schools-2009')],
+      ['مصدر كل معلومة عن الأستاذ', './about/'],
+    ],
   },
   {
     id: 'faq-5',
@@ -601,6 +629,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       `تضم الحقيبة الإلكترونية للأستاذ مختار ياسين ${WORKSHEETS.length} أوراق عمل شاملة بصيغة PDF، و${ONLINE_EXAMS.length} امتحاناً إلكترونياً على جو أكاديمي لدروس الفصل الأول ووحداته، و${VIDEO_SUMMARIES.length} فيديوهات ملخصات ومراجعة على يوتيوب، بالإضافة إلى كتاب الطالب للفصلين الأول والثاني.`,
     supportingFact: 'جميع المصادر منظمة حسب الدرس مع مؤشر تفاعلي لتتبع إنجاز الطالب.',
+    sources: [
+      ['كل الملفات والامتحانات', './worksheets/'],
+      ['كتاب الفصل الأول، الطبعة الثانية 2026 (PDF)', OFFICIAL.semester1],
+    ],
   },
   {
     id: 'faq-6',
@@ -609,6 +641,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       'نعم، يوفر الأستاذ مختار ياسين الدورة التأسيسية المسجلة لمادة الثقافة المالية (الفصل الأول - جيل 2009) مجاناً بالكامل بقيمة 0 دينار عبر منصة جو أكاديمي وبمدة تقارب 3 ساعات تأسيسية.',
     supportingFact: 'يمكن التسجيل والبدء مباشرة من قسم الدورات الرسمية أو ملف الأستاذ على جو أكاديمي.',
+    sources: [['صفحة الدورة على جو أكاديمي', courseUrl('c-foundation-2009')]],
   },
   {
     id: 'faq-7',
@@ -617,6 +650,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       'يمكن للطلبة مراسلة الأستاذ عبر واتساب، أو الانضمام لقروب الواتساب الرسمي لجيل 2009 ومتابعة حسابات الأستاذ على جو أكاديمي واليوتيوب وإنستغرام وفيسبوك وثريدز.',
     supportingFact: 'المراسلة عبر واتساب مخصصة لاستفسارات الطلبة والتسجيل بالمراكز والدورات الإلكترونية.',
+    sources: [['كل طرق التواصل والحسابات الرسمية', './contact/']],
   },
   {
     id: 'faq-8',
@@ -625,5 +659,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     directAnswer:
       `لجيل 2009: الدورة التأسيسية مجانية، والدورة المسجلة ${jod(coursePrice('c-recorded-1-2009'))} للفصل، والدورة التفاعلية ${jod(coursePrice('c-interactive-1-2009'))} للفصل. ولجيل 2008 دورات التكميلي ${jod(coursePrice('c-takmeeli-2008-1'))}. قد تتغير الأسعار، والمعتمد هو السعر الظاهر على جو أكاديمي.`,
     supportingFact: 'التسجيل والدفع يتمان على منصة جو أكاديمي مباشرة.',
+    sources: [
+      ['أسعار كل الدورات والفرق بينها', './joacademy/'],
+      ['ملف الأستاذ على جو أكاديمي', TEACHER_INFO.joAcademyProfile],
+    ],
   },
 ];

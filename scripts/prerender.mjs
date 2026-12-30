@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { toMarkdown } from './markdown.mjs';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(rootDir, 'dist');
@@ -98,6 +99,13 @@ for (const page of pages) {
   const out = join(dist, page.path.endsWith('.html') ? page.path : join(page.path, 'index.html'));
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
+  // نسخة نصية بجانب كل صفحة. يحوّل إليها vercel.json من يطلب Accept: text/markdown
+  if (config.siteUrl && !page.noindex) {
+    const url = `${config.siteUrl}/${page.path}`;
+    const meta = { title: page.title, description: page.description, url, language: page.lang, updated: dates[page.path].modified };
+    const front = Object.entries(meta).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
+    await writeFile(join(dirname(out), 'index.md'), ['---', ...front, '---', '', toMarkdown(page.body, url)].join('\n'));
+  }
 }
 for (const [name, content] of Object.entries(files)) await writeFile(join(dist, name), content);
 

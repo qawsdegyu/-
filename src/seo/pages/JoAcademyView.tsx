@@ -1,6 +1,7 @@
 import {
   JO_ACADEMY_COURSES,
   JO_COURSES_COUNT,
+  JO_UPDATED,
   TEACHER_INFO,
   courseHours,
   coursePrice,
@@ -44,7 +45,7 @@ export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
     <Shell ctx={ctx} crumb="دورات جو أكاديمي" h1={JO.h1} answer={JO.answer}>
       <h2>كم سعر كل دورة وكم مدتها؟</h2>
       <Table
-        caption={`دورات مختار ياسين المختارة على جو أكاديمي (${ctx.updatedLabel})`}
+        caption="دورات مختار ياسين المختارة على جو أكاديمي، والأسعار بالدينار الأردني (JOD)"
         head={['الدورة', 'النوع', 'المدة', 'السعر']}
         rows={JO_ACADEMY_COURSES.map((c) => [
           <Ext href={c.url}>{c.title}</Ext>,
@@ -56,7 +57,7 @@ export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
       <p>
         دورات الفصل الثاني ما زالت تُضاف إليها الحصص، فمدتها ستزيد. الأسعار قد تتغير، والسعر المعتمد هو الظاهر
         على <Ext href={TEACHER_INFO.joAcademyProfile}>صفحة الأستاذ في جو أكاديمي</Ext>، وفيها كل دوراته، وعددها{' '}
-        {JO_COURSES_COUNT}.
+        {JO_COURSES_COUNT}. آخر تحديث للأرقام: <time dateTime={JO_UPDATED.iso}>{JO_UPDATED.label}</time>.
       </p>
 
       <h2>أي دورة تناسبك؟</h2>

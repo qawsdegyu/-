@@ -89,8 +89,7 @@ export function LessonGuides() {
                   >
                     <span className="study-unit-no">{u.no}</span>
                     <h3>
-                      <small>{u.ordinal}</small>
-                      {u.short}
+                      <small>{u.ordinal}</small> {u.short}
                     </h3>
                     <span className="study-count">
                       {finished ? `${finished} من ${lessons.length}` : `${lessons.length} دروس`}
@@ -103,10 +102,9 @@ export function LessonGuides() {
                       return (
                         <li key={l.slug}>
                           <a href={`./lessons/${l.slug}/`} className={isDone ? 'is-done' : undefined}>
-                            <b>{isDone ? <Check size={16} aria-label="أنهيته" /> : i + 1}</b>
+                            <b>{isDone ? <Check size={16} aria-label="أنهيته" /> : i + 1}</b>{' '}
                             <span>
-                              <strong>{l.name}</strong>
-                              <small>{l.teaser}</small>
+                              <strong>{l.name}</strong> <small>{l.teaser}</small>
                             </span>
                             <ArrowLeft size={18} aria-hidden="true" />
                           </a>

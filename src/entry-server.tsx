@@ -36,6 +36,8 @@ export interface RenderInput {
 
 export interface RenderedPage {
   path: string;
+  title: string;
+  description: string;
   head: string;
   body: string;
   lang: string;
@@ -88,6 +90,10 @@ function withToc(html: string): string {
   return out.replace('<div data-toc=""></div>', () => toc).replace('<div data-toc="side"></div>', () => side);
 }
 
+/** مسافة بين عنصرين يفصل بينهما التنسيق فقط، حتى لا تلتصق الكلمات عند من يقرأ النص وحده كمحركات البحث */
+const spaced = (html: string) =>
+  html.replace(/<\/small>(?=[\p{L}\p{N}])|<\/(?:b|strong)>(?=<(?:span|small)\b)|<\/span>(?=<span class="brand-tag")/gu, '$& ');
+
 /**
  * محتوى الصفحة وحده، وبه نعرف هل تغيّرت. القائمة والتذييل مشتركان بين كل الصفحات،
  * وتغييرهما لا يعني أن الصفحة تغيّرت، فجوجل يتجاهل تواريخ التعديل غير الدقيقة.
@@ -102,6 +108,8 @@ export function render({ config, dates, assets }: RenderInput) {
   const schema = createSchema(site);
   const basePath = site ? new URL(site).pathname.replace(/\/$/, '') : '';
   const has = new Set(assets);
+  /** البيانات المنظمة لكل الصفحات بلا تكرار، وتُنشر أيضاً في ملف واحد */
+  const structured = new Set<string>();
 
   const pages = [...PAGES, NOT_FOUND].map((page): RenderedPage => {
     const noindex = page === NOT_FOUND;
@@ -119,18 +127,22 @@ export function render({ config, dates, assets }: RenderInput) {
       has: (file) => has.has(file),
     };
     const image = has.has(shareImage(page.path)) ? shareImage(page.path) : DEFAULT_IMAGE;
+    const graph = noindex ? [] : graphOf(page, meta, image, schema).map(jsonLd);
+    graph.forEach((node) => structured.add(node));
     const view = page.view(ctx);
-    const body = page.hydrate ? renderToString(view) : withToc(renderToStaticMarkup(view));
+    const html = page.hydrate ? renderToString(view) : withToc(renderToStaticMarkup(view));
     return {
       path: page.path,
-      head: head(page, meta, image, { site, schema, config, noindex, basePath }),
-      body,
+      title: page.title,
+      description: page.description,
+      head: head(page, meta, image, { site, graph, config, noindex, basePath }),
+      body: page.hydrate ? html : spaced(html),
       lang: page.lang ?? 'ar-JO',
       dir: page.lang === 'en' ? 'ltr' : 'rtl',
       hydrate: page.hydrate ?? false,
       script: page.script,
       noindex,
-      fingerprint: [page.title, page.description, contentOf(body)].join('\n'),
+      fingerprint: [page.title, page.description, contentOf(html)].join('\n'),
     };
   });
 
@@ -139,8 +151,10 @@ export function render({ config, dates, assets }: RenderInput) {
     'robots.txt': [
       '# محركات البحث وزواحف الذكاء الاصطناعي مسموح لها بقراءة الموقع كاملاً',
       'User-agent: *',
+      // إذن صريح باستخدام المحتوى في البحث وإجابات الذكاء الاصطناعي وتدريبه (contentsignals.org)
+      'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
       'Allow: /',
-      ...(site ? ['', `Sitemap: ${site}/sitemap.xml`, `Sitemap: ${site}/feed.xml`] : []),
+      ...(site ? ['', `Sitemap: ${site}/sitemap.xml`, `Sitemap: ${site}/feed.xml`, `schemamap: ${site}/schemamap.xml`] : []),
       '',
     ].join('\n'),
     'llms.txt': llms(site),
@@ -150,30 +164,44 @@ export function render({ config, dates, assets }: RenderInput) {
     const modified = (p: RenderedPage) => dates[p.path]?.modified ?? '';
     files['sitemap.xml'] = sitemap(site, listed.map((p) => ({ path: p.path, modified: modified(p) })), has);
     files['feed.xml'] = feed(site, dates);
+    // خريطة البيانات المنظمة لوكلاء الذكاء الاصطناعي (مواصفة NLWeb): كيان واحد في كل سطر
+    files['schema-feed.jsonl'] = [...structured, ''].join('\n');
+    files['schemamap.xml'] = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:sf="http://schema.org/schemas/schemafeed/0.1">',
+      '  <url>',
+      `    <loc>${site}/schema-feed.jsonl</loc>`,
+      `    <lastmod>${listed.map(modified).sort().at(-1)}</lastmod>`,
+      '    <sf:contentType>structuredData/schema.org</sf:contentType>',
+      '  </url>',
+      '</urlset>',
+      '',
+    ].join('\n');
     if (config.indexNowKey) files[`${config.indexNowKey}.txt`] = config.indexNowKey;
   }
   return { pages, files };
 }
 
+const jsonLd = (node: Node) => JSON.stringify({ '@context': 'https://schema.org', ...node }).replace(/</g, '\\u003c');
+
+const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => [
+  schema.website,
+  // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
+  schema.person,
+  schema.webPage(page, meta, image),
+  ...(page.path ? [schema.crumbs(page)] : []),
+  ...(page.nodes?.(schema, meta) ?? []),
+  ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
+];
+
 function head(
   page: PageDef,
   meta: PageMeta,
   image: string,
-  o: { site: string; schema: Schema; config: SiteConfig; noindex: boolean; basePath: string }
+  o: { site: string; graph: string[]; config: SiteConfig; noindex: boolean; basePath: string }
 ) {
-  const { site, schema, config, noindex, basePath } = o;
+  const { site, graph, config, noindex, basePath } = o;
   const url = `${site}/${page.path}`;
-  const graph: Node[] = noindex
-    ? []
-    : [
-        schema.website,
-        // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
-        schema.person,
-        schema.webPage(page, meta, image),
-        ...(page.path ? [schema.crumbs(page)] : []),
-        ...(page.nodes?.(schema, meta) ?? []),
-        ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
-      ];
   // الصفحة الرئيسية وصفحتها الإنجليزية تشير كل منهما إلى الأخرى
   const pair = page.path === '' || page.lang === 'en';
   const tag = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}" />`;
@@ -185,6 +213,8 @@ function head(
     `<link rel="icon" href="${basePath}/favicon.ico" sizes="48x48" />`,
     `<link rel="icon" type="image/png" href="${basePath}/icon-192.png" sizes="192x192" />`,
     `<link rel="apple-touch-icon" href="${basePath}/apple-touch-icon.png" />`,
+    // صفحات التعريف باسم الأستاذ. الدروس لا تُنسب إليه كاتباً قبل أن يراجعها
+    ...(page.schemaType && page.schemaType !== 'CollectionPage' ? [tag('name', 'author', TEACHER_INFO.name)] : []),
     tag('property', 'og:type', page.type),
     tag('property', 'og:locale', page.lang === 'en' ? 'en_US' : 'ar_JO'),
     tag('property', 'og:site_name', TEACHER_INFO.name),
@@ -205,6 +235,7 @@ function head(
               ]
             : []),
           `<link rel="alternate" type="application/atom+xml" title="${esc(TEACHER_INFO.name)}" href="${site}/feed.xml" />`,
+          `<link rel="alternate" type="text/markdown" href="${url}index.md" />`,
           tag('property', 'og:url', url),
           tag('property', 'og:image', `${site}/${image}`),
           tag('property', 'og:image:width', '1200'),
@@ -215,9 +246,8 @@ function head(
             : []),
         ]
       : []),
-    ...(graph.length
-      ? [`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`]
-      : []),
+    // وسم مستقل لكل كيان: جوجل يقبل الشكلين، وأدوات فحص كثيرة لا تقرأ ما بداخل @graph
+    ...graph.map((node) => `<script type="application/ld+json">${node}</script>`),
   ].join('\n    ');
 }
 

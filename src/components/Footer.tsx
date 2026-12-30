@@ -38,16 +38,10 @@ export function Footer() {
                 <a href="#bag">أوراق العمل والامتحانات والكتاب</a>
               </li>
               <li>
-                <a href="#cv">عن الأستاذ</a>
-              </li>
-              <li>
                 <a href="#courses">دورات جو أكاديمي</a>
               </li>
               <li>
                 <a href="#faq">الأسئلة الشائعة</a>
-              </li>
-              <li>
-                <a href="#contact">قنوات التواصل</a>
               </li>
             </ul>
           </div>
@@ -69,6 +63,12 @@ export function Footer() {
               {SCHOOLS.map((school) => (
                 <li key={school.id}>{school.name}</li>
               ))}
+              <li>
+                <a href="./about/">عن الأستاذ مختار ياسين</a>
+              </li>
+              <li>
+                <a href="./contact/">كل طرق التواصل</a>
+              </li>
               <li style={{ marginTop: '8px' }}>
                 <a
                   href={TEACHER_INFO.whatsappDirect}

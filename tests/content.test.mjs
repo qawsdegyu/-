@@ -1,6 +1,7 @@
 // محتوى الموقع والحاسبات: أي خطأ هنا يصل إلى الطالب، لذلك يمنع النشر
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { toMarkdown } from '../scripts/markdown.mjs';
 import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
@@ -124,4 +125,40 @@ test('ملفات البيانات صالحة', async () => {
   }
   const jo = await readJson('data/joacademy.json');
   for (const [id, c] of Object.entries(jo.courses)) assert.match(c.duration, /^\d+:\d\d$/, id);
+});
+
+test('النسخة النصية من الصفحة', () => {
+  const md = toMarkdown(
+    `<header>القائمة</header><main><nav class="doc-crumbs">المسار</nav><h1>العنوان<span>، تكملة</span></h1>
+    <p>نص <strong>مهم</strong>، و<a href="../about/">رابط</a> &amp; <a href="https://wa.me/962700000000">واتساب</a></p>
+    <svg aria-hidden="true"><path d="M0 0"></path></svg><script type="module">x</script>
+    <div><span>1</span><h2>الوحدة<span>اسمها</span></h2></div>
+    <ul><li><a href="#x"><b>بطاقة</b><small>وصف</small></a></li><li>ثانٍ<ul><li>فرعي</li></ul></li></ul>
+    <table><caption>جدول</caption><thead><tr><th scope="col">أ</th><th>ب</th></tr></thead><tbody><tr><td>1|2</td><td><br/>3</td></tr></tbody></table>
+    <details><summary>سؤال</summary><p>جواب</p></details></main><footer>التذييل</footer>`,
+    'https://example.com/lessons/'
+  );
+  assert.equal(
+    md,
+    `# العنوان، تكملة
+
+نص **مهم**، و[رابط](https://example.com/about/) & [واتساب](https://example.com/contact/)
+
+## الوحدة اسمها
+
+- [**بطاقة** وصف](https://example.com/lessons/#x)
+- ثانٍ
+  - فرعي
+
+**جدول**
+
+| أ | ب |
+| --- | --- |
+| 1\\|2 | 3 |
+
+**سؤال**
+
+جواب
+`
+  );
 });

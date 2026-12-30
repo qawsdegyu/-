@@ -148,7 +148,7 @@ test('المراقبة: موقع سليم ثم موقع فيه أعطال', asyn
   const site = await serve((req, res) => {
     const base = `http://${req.headers.host}`;
     const page = (path, extra = '') =>
-      `<title>عنوان طويل للصفحة</title><link rel="canonical" href="${base}/${path}">${extra}<script type="application/ld+json">{"@graph":[{}]}</script>`;
+      `<title>عنوان طويل للصفحة</title><link rel="canonical" href="${base}/${path}">${extra}<script type="application/ld+json">{"@type":"WebPage"}</script>`;
     const files = {
       '/robots.txt': broken ? 'User-agent: *\nDisallow: /' : 'User-agent: *\nAllow: /',
       '/sitemap.xml': `<loc>${base}/</loc><loc>${base}/a/</loc>`,

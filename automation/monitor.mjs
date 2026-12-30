@@ -14,9 +14,9 @@ export function inspectPage(url, status, headers, html) {
     problems.push('الصفحة ممنوعة من الأرشفة (noindex)');
   }
   if (!/<title>[^<]{10,}<\/title>/.test(html)) problems.push('العنوان مفقود');
-  const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   try {
-    if (!JSON.parse(ld)['@graph'].length) throw new Error();
+    if (!blocks.length || !blocks.every((b) => JSON.parse(b)['@type'])) throw new Error();
   } catch {
     problems.push('البيانات المنظمة مفقودة أو تالفة');
   }
