@@ -48,7 +48,7 @@
     "questions/unit-5/": "9e9bdd5a55093dc1",
     "questions/unit-6/": "6e574bc7c27feb94",
     "questions/unit-7/": "afb54ffff9f6b89a",
-    "daily/": "9c83ad5c2b01ae3d",
+    "daily/": "9ab1b7b22fb9e109",
     "tools/journal-entry/": "2f65b67a21a83944",
     "tools/financial-statements/": "68ce8cbfb7021bd0",
     "tools/ratios/": "1d41b158f30977b0",
@@ -174,6 +174,11 @@
     {
       "date": "2026-12-30",
       "count": 37,
+      "status": 200
+    },
+    {
+      "date": "2026-12-31",
+      "count": 1,
       "status": 200
     }
   ]
