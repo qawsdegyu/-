@@ -66,19 +66,6 @@ export function createSchema(site: string) {
     publisher: byPerson,
   };
 
-  const organization: Node = {
-    '@type': 'Organization',
-    '@id': abs('#organization'),
-    name: TEACHER_INFO.name,
-    alternateName: ['الأستاذ مختار ياسين', 'Mukhtar Yassin'],
-    url: abs(''),
-    logo: abs('icon-192.png'),
-    image: abs('images/teacher-portrait.jpg'),
-    founder: byPerson,
-    areaServed: 'JO',
-    sameAs: person.sameAs,
-  };
-
   const faq = (items: QA[], path: string, lang: string): Node => ({
     '@type': 'FAQPage',
     '@id': `${abs(path)}#faq`,
@@ -94,11 +81,9 @@ export function createSchema(site: string) {
   const crumbs = (page: PageDef): Node => ({
     '@type': 'BreadcrumbList',
     '@id': `${abs(page.path)}#breadcrumb`,
-    itemListElement: (
-      page.path
-        ? [[page.lang === 'en' ? 'Home' : 'الرئيسية', ''], ...(page.parents ?? []), [page.label, page.path]]
-        : [[page.lang === 'en' ? 'Home' : 'الرئيسية', '']]
-    ).map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
+    itemListElement: [[page.lang === 'en' ? 'Home' : 'الرئيسية', ''], ...(page.parents ?? []), [page.label, page.path]].map(
+      ([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })
+    ),
   });
 
   const webPage = (page: PageDef, meta: PageMeta, image: string): Node => ({
@@ -113,7 +98,7 @@ export function createSchema(site: string) {
     primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) },
     datePublished: stamp(meta.published),
     dateModified: stamp(meta.modified),
-    breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` },
+    ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
     ...(page.schemaType === 'ProfilePage' ? { mainEntity: byPerson } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
@@ -201,7 +186,7 @@ export function createSchema(site: string) {
       };
     });
 
-  return { abs, person, website, organization, faq, crumbs, webPage, video, learning, app, terms, courses };
+  return { abs, person, website, faq, crumbs, webPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;

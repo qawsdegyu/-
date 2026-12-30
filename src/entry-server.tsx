@@ -167,10 +167,10 @@ function head(
     ? []
     : [
         schema.website,
-        schema.organization,
+        // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
         schema.person,
         schema.webPage(page, meta, image),
-        schema.crumbs(page),
+        ...(page.path ? [schema.crumbs(page)] : []),
         ...(page.nodes?.(schema, meta) ?? []),
         ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
       ];

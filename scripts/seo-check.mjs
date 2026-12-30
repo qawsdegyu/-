@@ -65,6 +65,8 @@ for (const page of pages) {
       if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(value) || Date.parse(value) > Date.now()) bad(`تاريخ غير صالح ${key}: ${value}`);
     }
     types = graph.map((n) => [n['@type']].flat().join('+'));
+    // جوجل يشترط عنصرين على الأقل في مسار الصفحة
+    if (graph.some((n) => n['@type'] === 'BreadcrumbList' && n.itemListElement.length < 2)) bad('مسار الصفحة فيه عنصر واحد');
     // يجب أن يكون كل سؤال وجواب في البيانات المنظمة ظاهراً في الصفحة نفسها
     for (const f of graph.filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity)) {
       if (!flat(text).includes(flat(f.name)) || !flat(text).includes(flat(f.acceptedAnswer.text))) bad(`سؤال غير ظاهر: ${f.name}`);
