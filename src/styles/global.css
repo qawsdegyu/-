@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* مكان شريط التمرير محجوز، فلا تتحرك الصفحة عندما يظهر */
   direction: rtl;
 }
 

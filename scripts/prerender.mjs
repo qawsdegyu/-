@@ -75,6 +75,9 @@ if (css.includes('</style')) throw new Error('ملف التنسيق يحتوي �
 const INLINE_FONT = /@font-face\{[^}]*url\("?data:font\/woff2[^}]*\}/g;
 if (css.match(INLINE_FONT)?.length !== 4) throw new Error('خطوط أعلى الصفحة ليست داخل ملف التنسيق');
 const cssFor = (lang) => (lang === 'en' ? css.replace(INLINE_FONT, '') : css);
+// المتصفح يفك هذين الخطين عند أول رسم فقط، فيظهر خط بديل للحظة. طلبهما هنا يجهزهما قبل الرسم.
+const fontsReady = (lang) =>
+  lang === 'en' ? '' : `<script>document.fonts&&['400 1em "IBM Plex Sans Arabic"','700 1em Cairo'].map(f=>document.fonts.load(f,'ا1'))</script>`;
 
 // بقية الخطوط المستخدمة أعلى كل صفحة
 const built = await readdir(join(dist, 'assets'));
@@ -91,7 +94,7 @@ for (const page of pages) {
   const prefix = page.noindex ? `${basePath}/` : depth ? '../'.repeat(depth) : './';
   html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+\.css)"[^>]*>/, (_, file) => {
     if (file !== cssFile) throw new Error(`ملف تنسيق غير متوقع: ${file}`);
-    return `${fontTags(page.lang, prefix)}\n    <style>${cssFor(page.lang).replaceAll('url(./', `url(${prefix}assets/`)}</style>`;
+    return `${fontTags(page.lang, prefix)}\n    <style>${cssFor(page.lang).replaceAll('url(./', `url(${prefix}assets/`)}</style>${fontsReady(page.lang)}`;
   });
   if (!page.hydrate) {
     html = html
