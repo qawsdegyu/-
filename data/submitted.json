@@ -52,7 +52,7 @@
     "book-answers/unit-2/": "baa14966af4f4094",
     "book-answers/unit-3/": "92877a71546ca32c",
     "book-answers/unit-4/": "eaab94033e51b0d8",
-    "daily/": "a8f27a4d5b91de45",
+    "daily/": "779393ad29c8dd0f",
     "tools/journal-entry/": "5584fa0251477be3",
     "tools/financial-statements/": "ef4f95929c6d63ef",
     "tools/ratios/": "b470d57e3b137411",
@@ -233,6 +233,11 @@
     {
       "date": "2026-12-31",
       "count": 7,
+      "status": 200
+    },
+    {
+      "date": "2027-01-01",
+      "count": 1,
       "status": 200
     }
   ]
