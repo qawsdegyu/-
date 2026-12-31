@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { toMarkdown } from './markdown.mjs';
+import { lessonText, toMarkdown } from './markdown.mjs';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(rootDir, 'dist');
@@ -87,6 +87,8 @@ const fontTags = (lang, prefix) =>
     .map((f) => `<link rel="preload" as="font" type="font/woff2" href="${prefix}assets/${f}" crossorigin>`)
     .join('\n    ');
 
+/** شرح الدروس كاملاً، يُضاف إلى llms-full.txt */
+const fullLessons = [];
 for (const page of pages) {
   let html = template.replace(SEO, () => page.head).replace('<!--app-->', () => page.body);
   html = html.replace('<html lang="ar-JO" dir="rtl">', `<html lang="${page.lang}" dir="${page.dir}">`);
@@ -112,9 +114,12 @@ for (const page of pages) {
     const url = `${config.siteUrl}/${page.path}`;
     const meta = { title: page.title, description: page.description, url, language: page.lang, updated: dates[page.path].modified };
     const front = Object.entries(meta).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
-    await writeFile(join(dirname(out), 'index.md'), ['---', ...front, '---', '', toMarkdown(page.body, url)].join('\n'));
+    const markdown = toMarkdown(page.body, url);
+    await writeFile(join(dirname(out), 'index.md'), ['---', ...front, '---', '', markdown].join('\n'));
+    if (page.path.startsWith('lessons/')) fullLessons.push(lessonText(markdown, url));
   }
 }
+if (fullLessons.length) files['llms-full.txt'] += ['## شرح الدروس كاملاً', '', ...fullLessons].join('\n');
 for (const [name, content] of Object.entries(files)) await writeFile(join(dist, name), content);
 
 // بصمة النسخة المنشورة: يتأكد منها submit.mjs قبل أن يبلّغ محركات البحث

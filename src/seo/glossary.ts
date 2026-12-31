@@ -7,6 +7,9 @@ export interface Term {
   lesson: string;
 }
 
+/** معرّف المصطلح داخل صفحة القاموس */
+export const termId = (t: Term) => t.en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+
 const t = (lesson: string, ar: string, en: string, def: string): Term => ({ lesson, ar, en, def });
 
 export const GLOSSARY: Term[] = [

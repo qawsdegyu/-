@@ -1,7 +1,7 @@
 import { JO_ACADEMY_COURSES, SCHOOLS, TEACHER_INFO, coursePrice } from '../data/siteData';
 import type { Video } from '../data/videos';
 import { OFFICIAL } from '../data/official';
-import type { Term } from './glossary';
+import { termId, type Term } from './glossary';
 import { SEMESTER_NAME, type Semester } from './lessonIndex';
 import type { QA } from './lessons';
 import type { PageDef, PageMeta } from './pages/types';
@@ -29,6 +29,8 @@ const JO_FULL: Node = {
     'https://www.instagram.com/joacademyjo',
   ],
 };
+const SUBJECT: Node = { '@type': 'Thing', name: 'الثقافة المالية' };
+const isProfile = (page: PageDef) => !!page.schemaType && page.schemaType !== 'CollectionPage';
 const LEVEL = 'الصف الثاني عشر (التوجيهي الأردني)';
 
 /** 28:56 ← PT28H56M */
@@ -44,6 +46,7 @@ export function createSchema(site: string) {
   const abs = (path: string) => `${site}/${path.replace(/^\.?\//, '')}`;
   const personId = abs('#person');
   const siteId = abs('#website');
+  const termUrl = (t: Term) => `${abs('glossary/')}#${termId(t)}`;
   const pageId = (path: string) => `${abs(path)}#webpage`;
   /** بعض الأدوات تقرأ كل وسم وحده، فنكتب الاسم مع المعرّف */
   const byPerson = { '@type': 'Person', '@id': personId, name: TEACHER_INFO.shortName, url: abs('') };
@@ -106,7 +109,7 @@ export function createSchema(site: string) {
     ),
   });
 
-  const webPage = (page: PageDef, meta: PageMeta, image: string): Node => ({
+  const webPage = (page: PageDef, meta: PageMeta, image: string, main?: string): Node => ({
     '@type': page.schemaType ?? 'WebPage',
     '@id': pageId(page.path),
     url: abs(page.path),
@@ -114,12 +117,16 @@ export function createSchema(site: string) {
     description: page.description,
     inLanguage: page.lang ?? 'ar-JO',
     isPartOf: { '@id': siteId },
-    about: byPerson,
+    publisher: byPerson,
     primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) },
     datePublished: stamp(meta.published),
     dateModified: stamp(meta.modified),
     ...(page.path ? { breadcrumb: { '@id': `${abs(page.path)}#breadcrumb` } } : {}),
-    ...(page.schemaType && page.schemaType !== 'CollectionPage' ? { mainEntity: person } : {}),
+    // صفحات التعريف عن الأستاذ، وصفحات الشرح عن موضوعها. وmainEntity يربط الصفحة بمادتها الموصوفة في وسم آخر
+    ...(isProfile(page)
+      ? { about: byPerson, mainEntity: person }
+      : { about: page.topics?.length ? page.topics.map((name) => ({ '@type': 'Thing', name })) : SUBJECT }),
+    ...(main ? { mainEntity: { '@id': main } } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
   });
@@ -134,8 +141,10 @@ export function createSchema(site: string) {
     dateModified: stamp(meta.modified),
   });
 
+  const videoId = (v: Video) => `https://www.youtube.com/watch?v=${v.id}`;
   const video = (v: Video): Node => ({
     '@type': 'VideoObject',
+    '@id': videoId(v),
     name: `${v.title} مع الأستاذ مختار ياسين`,
     description: v.description,
     thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
@@ -150,7 +159,7 @@ export function createSchema(site: string) {
   const learning = (
     page: PageDef,
     meta: PageMeta,
-    o: { type: string; teaches: string[]; image: string; article?: boolean; book?: Semester }
+    o: { type: string; teaches: string[]; image: string; article?: boolean; book?: Semester; video?: Video; terms?: Term[] }
   ): Node => ({
     '@type': o.article ? ['Article', 'LearningResource'] : 'LearningResource',
     '@id': `${abs(page.path)}#content`,
@@ -161,6 +170,10 @@ export function createSchema(site: string) {
     educationalLevel: LEVEL,
     learningResourceType: o.type,
     teaches: o.teaches,
+    isPartOf: { '@id': siteId },
+    ...(o.video ? { video: { '@id': videoId(o.video) } } : {}),
+    // مصطلحات الدرس كما هي معرّفة في صفحة القاموس
+    ...(o.terms?.length ? { mentions: o.terms.map((t) => ({ '@type': 'DefinedTerm', '@id': termUrl(t), name: t.ar })) } : {}),
     isAccessibleForFree: true,
     // الكتاب الذي بُني عليه الشرح، كما هو مذكور في مراجع الدرس
     ...(o.book
@@ -201,7 +214,7 @@ export function createSchema(site: string) {
     '@id': `${abs(page.path)}#terms`,
     name: page.label,
     inLanguage: ['ar', 'en'],
-    hasDefinedTerm: list.map((t) => ({ '@type': 'DefinedTerm', name: t.ar, alternateName: t.en, description: t.def })),
+    hasDefinedTerm: list.map((t) => ({ '@type': 'DefinedTerm', '@id': termUrl(t), url: termUrl(t), name: t.ar, alternateName: t.en, description: t.def })),
   });
 
   const courses = (): Node[] =>

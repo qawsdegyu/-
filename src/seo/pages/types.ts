@@ -40,6 +40,8 @@ export interface PageDef {
   /** ملف تفاعلي من src/tools، والصفحة تبقى مقروءة كاملة بدونه */
   script?: string;
   faq?: QA[];
+  /** موضوع الصفحة في البيانات المنظمة، وبدونه يكون المادة نفسها */
+  topics?: string[];
   /** تُكمل React تشغيلها في المتصفح. باقي الصفحات HTML ثابت */
   hydrate?: boolean;
   view: (ctx: PageCtx) => ReactNode;

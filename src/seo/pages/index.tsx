@@ -72,11 +72,12 @@ const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
   parents: [GUIDE_CRUMB],
   script: 'lesson',
   faq: lesson.faq,
+  topics: [lesson.name],
   view: (ctx) => <LessonView ctx={ctx} lesson={lesson} />,
   nodes(s, meta) {
     const [main] = videosFor(lesson.key);
     return [
-      s.learning(this, meta, { type: 'شرح درس', teaches: [lesson.name], image: lessonImage(lesson.slug), article: true, book: unitOf(lesson.unit).semester }),
+      s.learning(this, meta, { type: 'شرح درس', teaches: [lesson.name], image: lessonImage(lesson.slug), article: true, book: unitOf(lesson.unit).semester, video: main, terms: GLOSSARY.filter((g) => g.lesson === lesson.key) }),
       ...(main ? [s.video(main)] : []),
     ];
   },
@@ -90,6 +91,7 @@ const summaries: PageDef[] = UNITS.map((u) => ({
   type: 'article',
   share: `ملخص ${u.ordinal}`,
   parents: [GUIDE_CRUMB],
+  topics: lessonsOf(u.no).map((l) => l.name),
   view: (ctx) => <SummaryView ctx={ctx} unit={u.no} />,
   nodes(s, meta) {
     return [
@@ -128,6 +130,7 @@ const questions: PageDef[] = [
       share: `أسئلة ${u.ordinal} مع الإجابات`,
       parents: [GUIDE_CRUMB, QUESTIONS_CRUMB],
       script: 'mcq',
+      topics: lessonsOf(u.no).map((l) => l.name),
       view: (ctx) => <UnitQuestionsView ctx={ctx} unit={u.no} />,
       nodes(s, meta) {
         return [

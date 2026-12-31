@@ -2,7 +2,7 @@
 // يعمل على HTML الذي تولّده React فقط: وسوم مغلقة وخصائص بين علامتي اقتباس.
 const VOID = new Set(['img', 'br', 'hr', 'input', 'source', 'meta', 'link', 'wbr']);
 const SKIP = new Set(['script', 'style', 'svg', 'button', 'input', 'select', 'textarea', 'form', 'img']);
-const SKIP_CLASS = /\b(doc-crumbs|doc-toc|lesson-toc|skip-link|no-print)\b/;
+const SKIP_CLASS = /\b(doc-crumbs|doc-toc|lesson-toc|skip-link|no-print|lesson-steps|lesson-unit)\b/;
 const INLINE = new Set(['a', 'b', 'strong', 'em', 'i', 'span', 'small', 'time', 'bdi', 'br', 'code', 'sub', 'sup', 'mark', 'label', 'abbr']);
 
 const decode = (s) =>
@@ -99,7 +99,7 @@ export function toMarkdown(html, pageUrl) {
       const details = find(n, 'dd').map((d) => tidy(blocks(d.children).join(' ')));
       return [terms.map((t, i) => `- **${t}:** ${details[i] ?? ''}`).join('\n')];
     }
-    if (n.tag === 'summary' && n.children.every((c) => isInline(c) || hidden(c))) return [wrap(inline(n.children), '**')];
+    if (n.tag === 'summary' && n.children.every((c) => isInline(c) || hidden(c))) return [wrap(inline(n.children).replaceAll('**', ''), '**')];
     return blocks(n.children);
   };
 
@@ -125,4 +125,12 @@ export function toMarkdown(html, pageUrl) {
   }
 
   return blocks(parse(main).children).join('\n\n') + '\n';
+}
+
+/** عنوان الدرس وشرحه بأمثلته وجداوله، دون الملخص والأسئلة الشائعة لأنهما مذكوران قبله في الملف نفسه */
+export function lessonText(markdown, url) {
+  const title = /^# (.+)$/m.exec(markdown)?.[1];
+  const [body] = markdown.slice(markdown.search(/^## /m)).split(/^## (?:فيديوهات أخرى على الدرس|ملخص مصور للدرس)$/m);
+  if (!title || body.trim().length < 300) throw new Error(`${url}: لم يُستخرج شرح الدرس`);
+  return `### ${title}\n\nالرابط: ${url}\n\n${body.trim().replace(/^(#{2,4}) /gm, '##$1 ')}\n`;
 }

@@ -1,4 +1,4 @@
-import { GLOSSARY } from '../glossary';
+import { GLOSSARY, termId } from '../glossary';
 import { LESSON_INDEX, UNITS, lessonsOf } from '../lessonIndex';
 import { GUIDE_CRUMB, Shell } from './Shell';
 import type { PageCtx } from './types';
@@ -28,7 +28,7 @@ export function GlossaryView({ ctx }: { ctx: PageCtx }) {
               </h3>
               <dl className="glossary">
                 {GLOSSARY.filter((g) => g.lesson === l.key).map((g) => (
-                  <div key={g.ar} id={g.en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}>
+                  <div key={g.ar} id={termId(g)}>
                     <dt>
                       {g.ar} <bdi lang="en">{g.en}</bdi>
                     </dt>

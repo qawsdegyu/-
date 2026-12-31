@@ -145,11 +145,11 @@ test('النسخة النصية من الصفحة', () => {
   const md = toMarkdown(
     `<header>القائمة</header><main><nav class="doc-crumbs">المسار</nav><h1>العنوان<span>، تكملة</span></h1>
     <p>نص <strong>مهم</strong>، و<a href="../about/">رابط</a> &amp; <a href="https://wa.me/962700000000">واتساب</a></p>
-    <svg aria-hidden="true"><path d="M0 0"></path></svg><script type="module">x</script>
+    <ol class="lesson-steps"><li>تنقل</li></ol><svg aria-hidden="true"><path d="M0 0"></path></svg><script type="module">x</script>
     <div><span>1</span><h2>الوحدة<span>اسمها</span></h2></div>
     <ul><li><a href="#x"><b>بطاقة</b><small>وصف</small></a></li><li>ثانٍ<ul><li>فرعي</li></ul></li></ul>
     <table><caption>جدول</caption><thead><tr><th scope="col">أ</th><th>ب</th></tr></thead><tbody><tr><td>1|2</td><td><br/>3</td></tr></tbody></table>
-    <details><summary>سؤال</summary><p>جواب</p></details></main><footer>التذييل</footer>`,
+    <details><summary><b>1</b> سؤال</summary><p>جواب</p></details></main><footer>التذييل</footer>`,
     'https://example.com/lessons/'
   );
   assert.equal(
@@ -170,7 +170,7 @@ test('النسخة النصية من الصفحة', () => {
 | --- | --- |
 | 1\\|2 | 3 |
 
-**سؤال**
+**1 سؤال**
 
 جواب
 `

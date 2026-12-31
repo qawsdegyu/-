@@ -12,7 +12,7 @@ import {
 } from './data/siteData';
 import { videosFor } from './data/videos';
 import { GLOSSARY } from './seo/glossary';
-import { unitOf } from './seo/lessonIndex';
+import { SEMESTER_NAME, UNITS, unitOf } from './seo/lessonIndex';
 import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
 import type { PageCtx, PageDef, PageMeta } from './seo/pages/types';
@@ -187,16 +187,21 @@ export function render({ config, dates, assets }: RenderInput) {
 
 const jsonLd = (node: Node) => JSON.stringify({ '@context': 'https://schema.org', ...node }).replace(/</g, '\\u003c');
 
-const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => [
+const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => {
+  const nodes = page.nodes?.(schema, meta) ?? [];
+  // المادة التي تقدمها الصفحة: الشرح أو الأداة أو القاموس، ومعرّفها يبدأ برابط الصفحة نفسها
+  const main = nodes.map((n) => String(n['@id'] ?? '')).find((id) => id.startsWith(`${schema.abs(page.path)}#`));
+  return [
   schema.website,
   // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
   schema.person,
-  schema.webPage(page, meta, image),
+  schema.webPage(page, meta, image, main),
   ...(page.schemaType ? [schema.plainPage(page, meta)] : []),
   ...(page.path ? [schema.crumbs(page)] : []),
-  ...(page.nodes?.(schema, meta) ?? []),
+  ...nodes,
   ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
-];
+  ];
+};
 
 function head(
   page: PageDef,
@@ -351,8 +356,17 @@ function llms(site: string) {
     '',
     ...FAQ_ITEMS.map((f) => `- **${f.question}:** ${faqAnswer(f)}`),
     '',
-    '## الصفحات الرئيسية والدروس',
-    ...PAGES.map((p) => `- [${p.label}](${site}/${p.path}): ${LESSON_PAGES.find((l) => p.path === `lessons/${l.slug}/`)?.answer ?? p.description}`),
+    `لقراءة أي صفحة نصاً بلا تصميم أضف index.md إلى رابطها، مثل: ${site}/lessons/ledger/index.md`,
+    '',
+    '## الصفحات الرئيسية',
+    ...PAGES.filter((p) => !/^(lessons|summaries)\/|^questions\/unit-/.test(p.path)).map((p) => `- [${p.label}](${site}/${p.path}): ${p.description}`),
+    '',
+    ...UNITS.flatMap((u) => [
+      `## ${u.ordinal}: ${u.name} (${SEMESTER_NAME[u.semester]})`,
+      ...LESSON_PAGES.filter((l) => l.unit === u.no).map((l) => `- [${l.name}](${site}/lessons/${l.slug}/): ${l.answer}`),
+      ...PAGES.filter((p) => p.path === `summaries/unit-${u.no}/` || p.path === `questions/unit-${u.no}/`).map((p) => `- [${p.label}](${site}/${p.path}): ${p.description}`),
+      '',
+    ]),
     '',
     '## الدورات على جو أكاديمي',
     ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، ${c.duration}، ${c.price}`),
@@ -366,7 +380,7 @@ function llms(site: string) {
     '',
     ...citation(site),
     '## ملف المحتوى الكامل',
-    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 كاملةً مع أسئلتها الشائعة، القاموس المالي، والأسئلة الشائعة.`,
+    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 وأسئلتها الشائعة، ثم شرح كل درس كاملاً بجداوله وأمثلته، والقاموس المالي، والأسئلة الشائعة.`,
     '',
   ].join('\n');
 }

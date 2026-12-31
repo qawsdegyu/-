@@ -69,6 +69,11 @@ for (const page of pages) {
     types = graph.map((n) => [n['@type']].flat().join('+'));
     // جوجل يشترط عنصرين على الأقل في مسار الصفحة
     if (graph.some((n) => n['@type'] === 'BreadcrumbList' && n.itemListElement.length < 2)) bad('مسار الصفحة فيه عنصر واحد');
+    // كل معرّف تشير إليه الصفحة معرّف في وسومها، والدرس موضوعه الدرس لا الأستاذ
+    const wp = graph.find((n) => n['@id']?.endsWith('#webpage'));
+    const own = new Set(graph.map((n) => n['@id']));
+    for (const id of [wp?.mainEntity?.['@id'], ...graph.map((n) => n.video?.['@id'])]) if (id && !own.has(id)) bad(`معرّف غير معرّف: ${id}`);
+    if (/^(lessons|summaries)/.test(page) && (!wp?.mainEntity || [wp.about].flat().some((a) => a['@type'] === 'Person'))) bad('موضوع الصفحة خطأ في البيانات المنظمة');
     // يجب أن يكون كل سؤال وجواب في البيانات المنظمة ظاهراً في الصفحة نفسها
     for (const f of graph.filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity)) {
       if (!flat(text).includes(flat(f.name)) || !flat(text).includes(flat(f.acceptedAnswer.text))) bad(`سؤال غير ظاهر: ${f.name}`);
