@@ -245,6 +245,11 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
               <a href={questionsUrl} className="btn btn-gold">
                 أسئلة اختيار من متعدد على الدرس
               </a>
+              {lesson.unit === 1 && (
+                <a href={`${root}book-answers/unit-1/#${lesson.slug}`} className="btn btn-glass-dark">
+                  حل أسئلة الكتاب
+                </a>
+              )}
               {tools.map((t) => (
                 <a key={t.path} href={root + t.path} className="btn btn-glass-dark">
                   {t.name}

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { TXNS, fmt, ledger, neg, type Line } from './example';
+import { TXNS, fmt, ledger, neg, type Line, type Txn } from './example';
 
 /** عناصر مشتركة بين صفحات الشرح والملخصات والأدوات */
 
@@ -105,14 +105,16 @@ export function Formula({ name, top, bottom, percent }: { name: string; top: str
 /** صفحة حساب في دفتر الأستاذ: المدين على اليمين والدائن على اليسار */
 export function LedgerPage({
   account,
+  txns = TXNS,
   periodEnd,
   nextPeriod,
 }: {
   account: string;
+  txns?: Txn[];
   periodEnd: string;
   nextPeriod: string;
 }) {
-  const l = ledger(account);
+  const l = ledger(account, txns);
   const total = fmt(Math.max(l.debitTotal, l.creditTotal));
   const carried = ['رصيد مرحّل', '', periodEnd];
   const side = (rows: typeof l.debit, prefix: string): ReactNode[][] =>
@@ -126,7 +128,7 @@ export function LedgerPage({
   while (debitRows.length < creditRows.length) debitRows.push(blank);
   while (creditRows.length < debitRows.length) creditRows.push(blank);
   const head = ['المبلغ', 'البيان', 'رقم القيد', 'التاريخ'];
-  const opening = l.balance && (
+  const opening = l.balance !== 0 && (
     <p>
       في أول يوم من المدة التالية ({nextPeriod}) يظهر المبلغ نفسه <strong>رصيداً مدوّراً</strong> في الجانب{' '}
       {l.balance > 0 ? 'المدين' : 'الدائن'}: {fmt(Math.abs(l.balance))} دينار.

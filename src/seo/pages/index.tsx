@@ -7,6 +7,7 @@ import { GLOSSARY } from '../glossary';
 import { UNITS, lessonsOf, unitOf } from '../lessonIndex';
 import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
+import { BOOK1, BookAnswersView } from './BookAnswersView';
 import { BOOKS, BookChangesView } from './BookChangesView';
 import { DAY, DailyView } from './DailyView';
 import { EN, EnglishView } from './EnglishView';
@@ -232,6 +233,29 @@ export const PAGES: PageDef[] = [
   ...lessons,
   ...summaries,
   ...questions,
+  {
+    path: 'book-answers/unit-1/',
+    label: 'حل أسئلة الكتاب: الوحدة الأولى',
+    title: BOOK1.title,
+    description: BOOK1.description,
+    type: 'article',
+    share: 'حل أسئلة الكتاب: الوحدة الأولى',
+    parents: [GUIDE_CRUMB],
+    faq: BOOK1.faq,
+    topics: lessonsOf(1).map((l) => l.name),
+    view: (ctx) => <BookAnswersView ctx={ctx} />,
+    nodes(s, meta) {
+      return [
+        s.learning(this, meta, {
+          type: 'حل أسئلة الكتاب',
+          teaches: lessonsOf(1).map((l) => l.name),
+          image: shareImage(this.path),
+          article: true,
+          book: 1,
+        }),
+      ];
+    },
+  },
   daily,
   ...tools,
   {

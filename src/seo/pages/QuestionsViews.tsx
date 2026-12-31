@@ -155,6 +155,11 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
       <p className="mcq-bar" role="status">
         اختر إجابتك ليظهر لك التصحيح والتفسير.
       </p>
+      {unit === 1 && (
+        <p>
+          تبحث عن أسئلة الكتاب نفسها؟ هذا <a href={`${root}book-answers/unit-1/`}>حل أسئلة كتاب الوحدة الأولى</a>.
+        </p>
+      )}
       {lessonsOf(unit).map((l) => (
         <section key={l.slug} className="mcq-group" aria-labelledby={l.slug}>
           <h2 id={l.slug}>أسئلة {l.name}</h2>

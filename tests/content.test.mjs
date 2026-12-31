@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toMarkdown } from '../scripts/markdown.mjs';
+import { MCQ, NAJAH, NOOR, SMART, UNION } from '../src/seo/bookAnswers.ts';
 import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
@@ -13,6 +14,14 @@ import { parseNumber } from '../src/tools/number.ts';
 import { computeRatios, conflicts } from '../src/tools/ratiosCore.ts';
 import { build, guessKind } from '../src/tools/statementsCore.ts';
 import { readJson } from '../automation/lib.mjs';
+
+test('حلول الكتاب: كل قيد متوازن، وكل إجابة تبدأ بحرفها', () => {
+  const sum = (lines) => lines.reduce((s, l) => s + l.amount, 0);
+  for (const t of [UNION, SMART, NAJAH, NOOR].flat()) assert.equal(sum(t.debit), sum(t.credit), `${t.date} ${t.text}`);
+  for (const x of Object.values(MCQ).flat()) assert.match(x.a, /^(أ|ب|جـ|د)\) /, x.q);
+  const letters = Object.values(MCQ).map((list) => list.map((x) => x.a.replace('ـ', '')[0]).join(''));
+  assert.deepEqual(letters, ['بدبجأ', 'بدجأ', 'أبأدب', 'أجب', 'جببب', 'ددبب', 'أدججأبجد']);
+});
 
 test('بنك الأسئلة: 8 أسئلة لكل درس، وأربعة خيارات مختلفة، وإجابة صحيحة', () => {
   for (const l of LESSON_INDEX) assert.equal(questionsOf(l.key).length, 8, l.name);

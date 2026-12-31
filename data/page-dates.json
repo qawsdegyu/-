@@ -15,37 +15,37 @@
     "modified": "2026-12-31"
   },
   "resources/": {
-    "hash": "7eab5a6b5920c829",
+    "hash": "e56606b0bef0b93e",
     "published": "2026-12-26",
     "modified": "2026-12-31"
   },
   "lessons/accounting-cycle/": {
-    "hash": "9d177e30f001489e",
+    "hash": "4902fd17f8a1ed93",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/double-entry/": {
-    "hash": "2f77e818c9bd882f",
+    "hash": "e2e1c1c967cd9655",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/journal-entries/": {
-    "hash": "b61c3703db2c2a70",
+    "hash": "10621cf2562b64c1",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/general-journal/": {
-    "hash": "ce592dcea2c99cc6",
+    "hash": "1de51a0d1b574ea9",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/ledger/": {
-    "hash": "13b346c0c87d03ca",
+    "hash": "bbef601a37b094b8",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/trial-balance/": {
-    "hash": "e29b5ccd138404ee",
+    "hash": "b4d95aa40157c7f0",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -200,7 +200,7 @@
     "modified": "2026-12-31"
   },
   "questions/unit-1/": {
-    "hash": "2da3456f81df2cc7",
+    "hash": "87f87895107231ac",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -232,6 +232,11 @@
   "questions/unit-7/": {
     "hash": "62e70ce226e95be9",
     "published": "2026-12-25",
+    "modified": "2026-12-31"
+  },
+  "book-answers/unit-1/": {
+    "hash": "7b0789a23fd370f5",
+    "published": "2026-12-31",
     "modified": "2026-12-31"
   },
   "daily/": {

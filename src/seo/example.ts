@@ -128,9 +128,9 @@ export interface LedgerRow {
   amount: number;
 }
 
-export function ledger(account: string) {
+export function ledger(account: string, txns: Txn[] = TXNS) {
   const pick = (own: 'debit' | 'credit', other: 'debit' | 'credit'): LedgerRow[] =>
-    TXNS.flatMap((t) =>
+    txns.flatMap((t) =>
       t[own]
         .filter((l) => l.account === account)
         .map((l) => ({
@@ -147,10 +147,10 @@ export function ledger(account: string) {
   return { debit, credit, debitTotal, creditTotal, balance: debitTotal - creditTotal };
 }
 
-export function trialBalance() {
-  const accounts = [...new Set(TXNS.flatMap((t) => [...t.debit, ...t.credit].map((l) => l.account)))];
+export function trialBalance(txns: Txn[] = TXNS) {
+  const accounts = [...new Set(txns.flatMap((t) => [...t.debit, ...t.credit].map((l) => l.account)))];
   const rows = accounts.map((account) => {
-    const l = ledger(account);
+    const l = ledger(account, txns);
     return { account, balance: l.balance, debit: l.debitTotal, credit: l.creditTotal };
   });
   return {

@@ -2454,6 +2454,10 @@ html[dir='ltr'] .en-about {
   color: rgba(226, 232, 240, 0.72);
 }
 
+.doc-hero .doc-byline a {
+  color: inherit;
+}
+
 /* الفيديو داخل الإطار الذهبي نفسه الذي يحيط بصورة الأستاذ في الرئيسية */
 .lesson-stage {
   margin: 0;
