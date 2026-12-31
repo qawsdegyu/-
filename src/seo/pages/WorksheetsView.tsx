@@ -51,7 +51,8 @@ export function WorksheetsView({ ctx }: { ctx: PageCtx }) {
         حلول الكتاب:{' '}
         <a href={`${root}book-answers/unit-1/`}>الوحدة الأولى</a>، و
         <a href={`${root}book-answers/unit-2/`}>الوحدة الثانية</a>، و
-        <a href={`${root}book-answers/unit-3/`}>الوحدة الثالثة</a> (مع اختبار نهاية كل وحدة).
+        <a href={`${root}book-answers/unit-3/`}>الوحدة الثالثة</a>، و
+        <a href={`${root}book-answers/unit-4/`}>الوحدة الرابعة</a> (مع اختبار نهاية كل وحدة).
       </p>
       <p>
         معك نسخة أقدم؟ راجع <a href={`${root}book-2008-vs-2009/`}>الفرق بين كتاب 2008 وكتاب 2009</a> قبل أن تدرس منها.

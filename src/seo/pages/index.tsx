@@ -9,6 +9,7 @@ import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
 import { BOOK1, BOOK2, BookAnswers2View, BookAnswersView } from './BookAnswersView';
 import { BOOK3, BookAnswers3View } from './BookAnswersUnit3View';
+import { BOOK4, BookAnswers4View } from './BookAnswersUnit4View';
 import { BOOKS, BookChangesView } from './BookChangesView';
 import { DAY, DailyView } from './DailyView';
 import { EN, EnglishView } from './EnglishView';
@@ -238,6 +239,7 @@ export const PAGES: PageDef[] = [
     { unit: 1 as const, meta: BOOK1, label: 'حل أسئلة الكتاب: الوحدة الأولى', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswersView ctx={ctx} /> },
     { unit: 2 as const, meta: BOOK2, label: 'حل أسئلة الكتاب: الوحدة الثانية', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers2View ctx={ctx} /> },
     { unit: 3 as const, meta: BOOK3, label: 'حل أسئلة الكتاب: الوحدة الثالثة', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers3View ctx={ctx} /> },
+    { unit: 4 as const, meta: BOOK4, label: 'حل أسئلة الكتاب: الوحدة الرابعة', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers4View ctx={ctx} /> },
   ].map(
     (b): PageDef => ({
       path: `book-answers/unit-${b.unit}/`,
@@ -257,7 +259,7 @@ export const PAGES: PageDef[] = [
             teaches: lessonsOf(b.unit).map((l) => l.name),
             image: shareImage(this.path),
             article: true,
-            book: 1,
+            book: b.unit >= 4 ? 2 : 1,
           }),
         ];
       },

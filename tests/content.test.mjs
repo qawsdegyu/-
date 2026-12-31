@@ -16,6 +16,8 @@ import {
   UNIT2_MCQ,
   UNIT2_TRUE_FALSE,
   UNIT3_MCQ,
+  UNIT4_MCQ,
+  UNIT4_TRUE_FALSE,
 } from '../src/seo/bookAnswers.ts';
 import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
@@ -34,13 +36,15 @@ test('حلول الكتاب: كل قيد متوازن، وكل إجابة تبد
   for (const t of [UNION, SMART, NAJAH, NOOR, UNIT2_CLOSING_TXNS].flat()) {
     assert.equal(sum(t.debit), sum(t.credit), `${t.date} ${t.text}`);
   }
-  for (const x of [...Object.values(MCQ), ...Object.values(UNIT2_MCQ), ...Object.values(UNIT3_MCQ)].flat()) {
+  for (const x of [...Object.values(MCQ), ...Object.values(UNIT2_MCQ), ...Object.values(UNIT3_MCQ), ...Object.values(UNIT4_MCQ)].flat()) {
     assert.match(x.a, /^(أ|ب|جـ|د)\) /, x.q);
   }
   const letters = (group) => Object.values(group).map((list) => list.map((x) => x.a.replace('ـ', '')[0]).join(''));
   assert.deepEqual(letters(MCQ), ['بدبجأ', 'بدجأ', 'أبأدب', 'أجب', 'جببب', 'ددبب', 'أدججأبجد']);
   assert.deepEqual(letters(UNIT2_MCQ), ['دأبأ', 'ببجأ', 'دب', 'دجب', 'دبأجبجببدجأب']);
   assert.deepEqual(letters(UNIT3_MCQ), ['جبب', 'بجد', 'أجب', 'أجج', 'بججججببج']);
+  assert.deepEqual(letters(UNIT4_MCQ), ['بأ', 'ددج', 'دأدأب']);
+  assert.equal(UNIT4_TRUE_FALSE.length, 6);
   assert.equal(UNIT2_TRUE_FALSE.length, 8);
 
   const adala = build(ADALA_ROWS);

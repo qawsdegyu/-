@@ -15,7 +15,7 @@
     "modified": "2026-12-31"
   },
   "resources/": {
-    "hash": "26a8ee6980026ff8",
+    "hash": "580bbae5f919d50a",
     "published": "2026-12-26",
     "modified": "2026-12-31"
   },
@@ -90,17 +90,17 @@
     "modified": "2026-12-31"
   },
   "lessons/international-financial-institutions/": {
-    "hash": "e03c1ae799cadeb7",
+    "hash": "fd44845ad8480364",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/international-monetary-fund/": {
-    "hash": "70f332a7ac25102a",
+    "hash": "150ae7e2044d740b",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/world-bank/": {
-    "hash": "e3e228ef0524978a",
+    "hash": "fe1c7e9749dac94b",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -215,7 +215,7 @@
     "modified": "2026-12-31"
   },
   "questions/unit-4/": {
-    "hash": "16384d75d55f59e6",
+    "hash": "3b37ab0131b948d3",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -246,6 +246,11 @@
   },
   "book-answers/unit-3/": {
     "hash": "92877a71546ca32c",
+    "published": "2026-12-31",
+    "modified": "2026-12-31"
+  },
+  "book-answers/unit-4/": {
+    "hash": "eaab94033e51b0d8",
     "published": "2026-12-31",
     "modified": "2026-12-31"
   },
@@ -280,7 +285,7 @@
     "modified": "2026-12-31"
   },
   "semester-2/": {
-    "hash": "7b8c6cf759e048d6",
+    "hash": "067ad34bde90e09e",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },

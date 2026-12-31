@@ -53,6 +53,11 @@ export function Semester2View({ ctx }: { ctx: PageCtx }) {
             <a href={`${root}questions/unit-${u.no}/`} className="btn btn-ivory">
               أسئلة {u.ordinal}
             </a>
+            {u.no === 4 && (
+              <a href={`${root}book-answers/unit-4/`} className="btn btn-ivory">
+                حل أسئلة الكتاب
+              </a>
+            )}
           </div>
         </section>
       ))}
