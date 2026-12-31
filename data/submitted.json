@@ -4,13 +4,13 @@
     "": "a88f4c5f2c247aad",
     "financial-literacy/": "3bd0820746b6df33",
     "courses/": "7bf8256b403097b0",
-    "resources/": "7eab5a6b5920c829",
-    "lessons/accounting-cycle/": "9d177e30f001489e",
-    "lessons/double-entry/": "2f77e818c9bd882f",
-    "lessons/journal-entries/": "b61c3703db2c2a70",
-    "lessons/general-journal/": "ce592dcea2c99cc6",
-    "lessons/ledger/": "13b346c0c87d03ca",
-    "lessons/trial-balance/": "e29b5ccd138404ee",
+    "resources/": "e56606b0bef0b93e",
+    "lessons/accounting-cycle/": "4902fd17f8a1ed93",
+    "lessons/double-entry/": "e2e1c1c967cd9655",
+    "lessons/journal-entries/": "10621cf2562b64c1",
+    "lessons/general-journal/": "1de51a0d1b574ea9",
+    "lessons/ledger/": "bbef601a37b094b8",
+    "lessons/trial-balance/": "b4d95aa40157c7f0",
     "lessons/financial-statements/": "5e052eb32657ebf3",
     "lessons/closing-accounts/": "1cd62223f3156ee5",
     "lessons/financial-analysis/": "b3c35f5890a0ef69",
@@ -41,13 +41,14 @@
     "summaries/unit-6/": "7aabbcdd9e4354e2",
     "summaries/unit-7/": "985d04b9b5e3a36c",
     "questions/": "c0f4dc20f3565c01",
-    "questions/unit-1/": "2da3456f81df2cc7",
+    "questions/unit-1/": "87f87895107231ac",
     "questions/unit-2/": "22763e956e1a6bf7",
     "questions/unit-3/": "979900a80800fdb2",
     "questions/unit-4/": "16384d75d55f59e6",
     "questions/unit-5/": "52100413325e62e8",
     "questions/unit-6/": "4eb9f4373d86a171",
     "questions/unit-7/": "62e70ce226e95be9",
+    "book-answers/unit-1/": "7b0789a23fd370f5",
     "daily/": "a8f27a4d5b91de45",
     "tools/journal-entry/": "5584fa0251477be3",
     "tools/financial-statements/": "ef4f95929c6d63ef",
@@ -209,6 +210,11 @@
     {
       "date": "2026-12-31",
       "count": 4,
+      "status": 200
+    },
+    {
+      "date": "2026-12-31",
+      "count": 9,
       "status": 200
     }
   ]
