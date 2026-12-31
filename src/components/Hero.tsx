@@ -6,7 +6,7 @@ const GOALS = [
   { href: '#lessons', icon: BookOpen, name: 'أفهم درساً', text: `${LESSON_INDEX.length} درساً مشروحاً بالترتيب` },
   { href: './questions/', icon: ClipboardCheck, name: 'أحل أسئلة', text: 'تصحيح فوري وامتحان تجريبي' },
   { href: './videos/', icon: Play, name: 'أحضر فيديو', text: 'مرتبة بحسب الدرس' },
-  { href: '#bag', icon: FileText, name: 'أوراق عمل والكتاب', text: 'ملفات جاهزة للفتح والطباعة' },
+  { href: './resources/', icon: FileText, name: 'الكتاب والدوسية وأوراق العمل', text: 'ملفات جاهزة للفتح والطباعة' },
 ];
 
 export function Hero() {
@@ -20,7 +20,7 @@ export function Hero() {
             <h1 className="hero-title">
               {TEACHER_INFO.name}
               <span className="sr-only">، </span>
-              <span className="hero-role gold-gradient-text">أستاذ ثقافة مالية توجيهي</span>
+              <span className="hero-role gold-gradient-text">أستاذ الثقافة المالية والمحاسبة لتوجيهي الأردن</span>
             </h1>
             <p className="home-lead">
               {TEACHER_INFO.name} معلم أردني يدرّس الثقافة المالية والمحاسبة لطلبة التوجيهي منذ {TEACHER_INFO.experienceYears} عاماً، على منصة جو أكاديمي وفي ثلاث مدارس خاصة. هنا تجد دروس كتاب الثقافة المالية للفصلين، وعددها {LESSON_INDEX.length} درساً، مشروحة بالترتيب، ومع كل درس ملخص وأسئلة مع الحل. الشرح مجاني وبدون تسجيل، ويناسب طلبة حقل الأعمال وحقل اللغات والقانون.

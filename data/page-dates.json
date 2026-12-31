@@ -1,23 +1,23 @@
 {
   "": {
-    "hash": "789593b2adb5fef3",
+    "hash": "9570dfb1ce480517",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "financial-literacy/": {
-    "hash": "dc3bc231565c40f9",
+    "hash": "9875184a6e6b9a01",
     "published": "2026-12-25",
-    "modified": "2026-12-30"
+    "modified": "2026-12-31"
   },
   "courses/": {
-    "hash": "a96409f44fab6e20",
+    "hash": "e3a2c1b4f9000a8a",
     "published": "2026-12-25",
-    "modified": "2026-12-30"
+    "modified": "2026-12-31"
   },
   "resources/": {
-    "hash": "ae632e7d09f89d27",
+    "hash": "591ca9a0bb116d6e",
     "published": "2026-12-26",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "lessons/accounting-cycle/": {
     "hash": "a8c50f6c4bcda23d",
@@ -160,39 +160,39 @@
     "modified": "2026-12-28"
   },
   "summaries/unit-1/": {
-    "hash": "652bc96448ba2b37",
+    "hash": "fe27f3020117d03e",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-2/": {
-    "hash": "13ee65280877ce38",
+    "hash": "a414991b0f49d6d0",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-3/": {
-    "hash": "5fb628168b446ed4",
+    "hash": "cf7ee5c679b3fafb",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-4/": {
-    "hash": "cdb91e8320ad8c81",
+    "hash": "972eb8df7d5fd335",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-5/": {
-    "hash": "d6e4efbeb7b4c91d",
+    "hash": "28327683d37ae84f",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-6/": {
-    "hash": "9ffcfa9540c5a581",
+    "hash": "6e5d23e26031d39b",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "summaries/unit-7/": {
-    "hash": "53471faad827e8e7",
+    "hash": "ff0df1d7396b2071",
     "published": "2026-12-25",
-    "modified": "2026-12-28"
+    "modified": "2026-12-31"
   },
   "questions/": {
     "hash": "47d9be172c8d6041",
@@ -275,14 +275,14 @@
     "modified": "2026-12-28"
   },
   "about/": {
-    "hash": "c7e7d61cd29186ab",
+    "hash": "dfa90c2ec36094f2",
     "published": "2026-12-30",
-    "modified": "2026-12-30"
+    "modified": "2026-12-31"
   },
   "contact/": {
-    "hash": "ae628af50746e34f",
+    "hash": "24aadcf24971313d",
     "published": "2026-12-30",
-    "modified": "2026-12-30"
+    "modified": "2026-12-31"
   },
   "en/": {
     "hash": "537f11e3f399c898",

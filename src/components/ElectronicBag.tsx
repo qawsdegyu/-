@@ -271,7 +271,9 @@ export function ElectronicBag({
                       className="btn btn-obsidian"
                       style={{ padding: '9px 16px', fontSize: '0.86rem', whiteSpace: 'nowrap' }}
                     >
-                      <span>فتح ورقة العمل (PDF)</span>
+                      <span>
+                        فتح ورقة العمل <span className="sr-only">{ws.title} </span>(PDF)
+                      </span>
                       <ExternalLink size={15} />
                     </a>
                   </div>
@@ -347,7 +349,9 @@ export function ElectronicBag({
                     className="btn btn-gold"
                     style={{ width: '100%' }}
                   >
-                    <span>ابدأ الامتحان الآن</span>
+                    <span>
+                      ابدأ <span className="sr-only">{exam.title} </span>الامتحان الآن
+                    </span>
                     <ExternalLink size={15} />
                   </a>
                 </article>
