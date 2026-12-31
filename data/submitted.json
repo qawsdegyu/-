@@ -1,10 +1,10 @@
 {
   "site": "https://www.mukhtaryassin.com",
   "pages": {
-    "": "789593b2adb5fef3",
-    "financial-literacy/": "dc3bc231565c40f9",
-    "courses/": "a96409f44fab6e20",
-    "resources/": "ae632e7d09f89d27",
+    "": "9570dfb1ce480517",
+    "financial-literacy/": "9875184a6e6b9a01",
+    "courses/": "e3a2c1b4f9000a8a",
+    "resources/": "591ca9a0bb116d6e",
     "lessons/accounting-cycle/": "a8c50f6c4bcda23d",
     "lessons/double-entry/": "b5a65c3e04fd2184",
     "lessons/journal-entries/": "a324bfbdd5180791",
@@ -33,13 +33,13 @@
     "lessons/fiscal-policy-effects/": "ed9f84d26e0c57f8",
     "lessons/monetary-policy-effects/": "2d12782c5e0eb659",
     "lessons/trade-and-industrial-policy/": "fb90986a4d81f243",
-    "summaries/unit-1/": "652bc96448ba2b37",
-    "summaries/unit-2/": "13ee65280877ce38",
-    "summaries/unit-3/": "5fb628168b446ed4",
-    "summaries/unit-4/": "cdb91e8320ad8c81",
-    "summaries/unit-5/": "d6e4efbeb7b4c91d",
-    "summaries/unit-6/": "9ffcfa9540c5a581",
-    "summaries/unit-7/": "53471faad827e8e7",
+    "summaries/unit-1/": "fe27f3020117d03e",
+    "summaries/unit-2/": "a414991b0f49d6d0",
+    "summaries/unit-3/": "cf7ee5c679b3fafb",
+    "summaries/unit-4/": "972eb8df7d5fd335",
+    "summaries/unit-5/": "28327683d37ae84f",
+    "summaries/unit-6/": "6e5d23e26031d39b",
+    "summaries/unit-7/": "ff0df1d7396b2071",
     "questions/": "47d9be172c8d6041",
     "questions/unit-1/": "3de671736694f010",
     "questions/unit-2/": "9bfade1155ef916e",
@@ -56,8 +56,8 @@
     "videos/": "f41ccdd3b97bf0c3",
     "semester-2/": "32288e2910ab553e",
     "book-2008-vs-2009/": "e4065e5edadd726f",
-    "about/": "c7e7d61cd29186ab",
-    "contact/": "ae628af50746e34f",
+    "about/": "dfa90c2ec36094f2",
+    "contact/": "24aadcf24971313d",
     "en/": "537f11e3f399c898"
   },
   "log": [
@@ -194,6 +194,11 @@
     {
       "date": "2026-12-31",
       "count": 2,
+      "status": 200
+    },
+    {
+      "date": "2026-12-31",
+      "count": 13,
       "status": 200
     }
   ]
