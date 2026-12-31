@@ -245,7 +245,7 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
               <a href={questionsUrl} className="btn btn-gold">
                 أسئلة اختيار من متعدد على الدرس
               </a>
-              {(lesson.unit === 1 || lesson.unit === 2) && (
+              {lesson.unit <= 3 && (
                 <a href={`${root}book-answers/unit-${lesson.unit}/#${lesson.slug}`} className="btn btn-glass-dark">
                   حل أسئلة الكتاب
                 </a>

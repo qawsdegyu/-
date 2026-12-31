@@ -15,7 +15,7 @@
     "modified": "2026-12-31"
   },
   "resources/": {
-    "hash": "621efddef8134887",
+    "hash": "26a8ee6980026ff8",
     "published": "2026-12-26",
     "modified": "2026-12-31"
   },
@@ -70,22 +70,22 @@
     "modified": "2026-12-31"
   },
   "lessons/financial-markets/": {
-    "hash": "b20750c584265e2c",
+    "hash": "11f5f15a3a96f19b",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/financial-assets/": {
-    "hash": "701e5f06f08462ba",
+    "hash": "fcd0b2c372d23032",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/central-bank-monetary-policy/": {
-    "hash": "3d81e12f1c5eab22",
+    "hash": "2de9c00af7318f4c",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/banking-financial-stability/": {
-    "hash": "0b7f3558e1227e12",
+    "hash": "60458729764ccb49",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -210,7 +210,7 @@
     "modified": "2026-12-31"
   },
   "questions/unit-3/": {
-    "hash": "979900a80800fdb2",
+    "hash": "62f00dda827dfc45",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -241,6 +241,11 @@
   },
   "book-answers/unit-2/": {
     "hash": "baa14966af4f4094",
+    "published": "2026-12-31",
+    "modified": "2026-12-31"
+  },
+  "book-answers/unit-3/": {
+    "hash": "92877a71546ca32c",
     "published": "2026-12-31",
     "modified": "2026-12-31"
   },

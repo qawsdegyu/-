@@ -47,7 +47,7 @@ export const BOOK1 = {
   ] as QA[],
 };
 
-function Answers({ items }: { items: Answer[] }) {
+export function Answers({ items }: { items: Answer[] }) {
   return (
     <ol>
       {items.map((x) => (
@@ -59,6 +59,14 @@ function Answers({ items }: { items: Answer[] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+export function Explain({ root, slug, name, page }: { root: string; slug: string; name: string; page: string }) {
+  return (
+    <p>
+      الأسئلة في {page} من الكتاب. الشرح: <a href={`${root}lessons/${slug}/`}>{name}</a>
+    </p>
   );
 }
 

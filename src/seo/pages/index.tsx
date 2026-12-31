@@ -8,6 +8,7 @@ import { UNITS, lessonsOf, unitOf } from '../lessonIndex';
 import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
 import { BOOK1, BOOK2, BookAnswers2View, BookAnswersView } from './BookAnswersView';
+import { BOOK3, BookAnswers3View } from './BookAnswersUnit3View';
 import { BOOKS, BookChangesView } from './BookChangesView';
 import { DAY, DailyView } from './DailyView';
 import { EN, EnglishView } from './EnglishView';
@@ -236,6 +237,7 @@ export const PAGES: PageDef[] = [
   ...[
     { unit: 1 as const, meta: BOOK1, label: 'حل أسئلة الكتاب: الوحدة الأولى', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswersView ctx={ctx} /> },
     { unit: 2 as const, meta: BOOK2, label: 'حل أسئلة الكتاب: الوحدة الثانية', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers2View ctx={ctx} /> },
+    { unit: 3 as const, meta: BOOK3, label: 'حل أسئلة الكتاب: الوحدة الثالثة', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers3View ctx={ctx} /> },
   ].map(
     (b): PageDef => ({
       path: `book-answers/unit-${b.unit}/`,
