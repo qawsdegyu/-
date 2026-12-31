@@ -141,6 +141,7 @@ export function LessonGuides() {
             </a>
           ))}
           <a href="./glossary/">قاموس المصطلحات</a>
+          <a href="./semester-2/">دروس الفصل الثاني</a>
           <a href="./financial-literacy/">دليل المادة الكامل</a>
         </nav>
       </div>

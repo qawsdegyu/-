@@ -463,12 +463,15 @@ export function ElectronicBag({
             <EmptySearchState onReset={() => setQuery('')} />
           )}
         </div>
-        <p className="bag-more" hidden={activeTab !== 'videos'}>
+        <nav
+          className="bag-more"
+          aria-label="روابط الحقيبة الكاملة بدون JavaScript"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}
+        >
+          <a href="./resources/">الكتاب وأوراق العمل والدوسية في صفحة واحدة</a>
+          <a href="./resources/#exams">جميع الامتحانات المحوسبة (15 امتحاناً)</a>
           <a href="./videos/">كل فيديوهات الدروس مرتبة بحسب الوحدة</a>
-        </p>
-        <p className="bag-more" hidden={activeTab === 'videos'}>
-          <a href="./resources/">الكتاب وأوراق العمل ودوسية الملخصات في صفحة واحدة</a>
-        </p>
+        </nav>
 
         {TEXTBOOKS.map((book) => (
           <article key={book.grade} className="textbook-showcase" hidden={activeTab !== 'textbook'}>

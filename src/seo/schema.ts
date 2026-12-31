@@ -45,11 +45,31 @@ const stamp = (day: string) => `${day}T00:00:00+03:00`;
 export function createSchema(site: string) {
   const abs = (path: string) => `${site}/${path.replace(/^\.?\//, '')}`;
   const personId = abs('#person');
+  const orgId = abs('#organization');
   const siteId = abs('#website');
+  const serviceId = abs('#service');
   const termUrl = (t: Term) => `${abs('glossary/')}#${termId(t)}`;
   const pageId = (path: string) => `${abs(path)}#webpage`;
   /** بعض الأدوات تقرأ كل وسم وحده، فنكتب الاسم مع المعرّف */
   const byPerson = { '@type': 'Person', '@id': personId, name: TEACHER_INFO.shortName, url: abs('') };
+  const byOrg = { '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': orgId, name: `${TEACHER_INFO.name} — الثقافة المالية والمحاسبة`, url: abs('') };
+  const personSameAs = [
+    TEACHER_INFO.joAcademyProfile,
+    'https://www.youtube.com/@mukhtaryassen87',
+    'https://www.instagram.com/mukhtar_yassen',
+    'https://www.threads.com/@mukhtar_yassen',
+    'https://www.facebook.com/profile.php?id=100063463481268',
+    'https://linktr.ee/mokhtaryaseen',
+    abs('about/'),
+  ];
+
+  const nccdOrg: Node = {
+    '@type': 'GovernmentOrganization',
+    name: 'المركز الوطني لتطوير المناهج',
+    alternateName: 'National Center for Curriculum Development (NCCD)',
+    url: 'https://www.nccd.gov.jo',
+    address: { '@type': 'PostalAddress', addressCountry: 'JO' },
+  };
 
   const person: Node = {
     '@type': 'Person',
@@ -57,25 +77,91 @@ export function createSchema(site: string) {
     name: TEACHER_INFO.shortName,
     honorificPrefix: 'الأستاذ',
     alternateName: ['الأستاذ مختار ياسين', 'أ. مختار ياسين', 'Mukhtar Yassin', 'Mukhtar Yassen', 'Mukhtar Yaseen'],
-    jobTitle: 'معلم الثقافة المالية والمحاسبة للتوجيهي',
-    description: `أستاذ ثقافة مالية ومحاسبة لطلبة التوجيهي في الأردن بخبرة ${TEACHER_INFO.experienceYears} عاماً، عبر منصة جو أكاديمي والمدارس الخاصة.`,
+    jobTitle: `معلم الثقافة المالية والمحاسبة للتوجيهي — ${TEACHER_INFO.nccdRole}`,
+    description: `${TEACHER_INFO.nccdRole}، وأستاذ الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن بخبرة ${TEACHER_INFO.experienceYears} عاماً، عبر منصة جو أكاديمي والمدارس الخاصة.`,
     url: abs(''),
     mainEntityOfPage: { '@id': pageId('') },
     image: abs('images/teacher-portrait.jpg'),
-    contactPoint: { '@type': 'ContactPoint', contactType: 'أسئلة الطلبة والتسجيل', url: abs('contact/'), availableLanguage: 'ar' },
-    knowsLanguage: 'ar',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'أسئلة الطلبة والتسجيل', url: abs('contact/'), availableLanguage: ['ar', 'en'] },
+    knowsLanguage: ['ar', 'en'],
     knowsAbout: ['الثقافة المالية', 'المحاسبة', 'الدورة المحاسبية', 'القيد المزدوج', 'القوائم المالية', 'النسب المالية', 'التوجيهي الأردني'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'اعتماد تدقيق مناهج وطنية',
+      name: TEACHER_INFO.nccdRole,
+      recognizedBy: nccdOrg,
+    },
     worksFor: [
       JO,
-      ...SCHOOLS.map((s) => ({ '@type': 'School', name: s.name, address: { '@type': 'PostalAddress', addressCountry: 'JO' } })),
+      byOrg,
+      ...SCHOOLS.map((s) => ({ '@type': 'School', name: s.name, address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' } })),
     ],
-    sameAs: [
-      TEACHER_INFO.joAcademyProfile,
-      'https://www.youtube.com/@mukhtaryassen87',
-      'https://www.instagram.com/mukhtar_yassen',
-      'https://www.threads.com/@mukhtar_yassen',
-      'https://www.facebook.com/profile.php?id=100063463481268',
-      'https://linktr.ee/mokhtaryaseen',
+    sameAs: personSameAs,
+  };
+
+  const org: Node = {
+    '@type': ['EducationalOrganization', 'LocalBusiness'],
+    '@id': orgId,
+    name: `${TEACHER_INFO.name} — الثقافة المالية والمحاسبة`,
+    alternateName: ['أكاديمية مختار ياسين', 'Mukhtar Yassin Academy'],
+    description:
+      'منصة تعليمية متخصصة بمادتي الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن (عمّان والمحافظات): شرح مجاني لـ 28 درساً، بنك 224 سؤالاً، أدوات محاسبية تفاعلية، ودورات جو أكاديمي.',
+    url: abs(''),
+    logo: abs('icon-192.png'),
+    image: abs('images/og-mukhtar-yassin.jpg'),
+    founder: byPerson,
+    priceRange: '0 - 60 JOD',
+    currenciesAccepted: 'JOD',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Amman',
+      addressRegion: 'Amman',
+      addressCountry: 'JO',
+    },
+    areaServed: { '@type': 'Country', name: 'Jordan' },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'استفسارات الطلبة والتسجيل في المراكز والدورات',
+      url: abs('contact/'),
+      availableLanguage: ['ar', 'en'],
+    },
+    sameAs: personSameAs,
+  };
+
+  const service: Node = {
+    '@type': 'Service',
+    '@id': serviceId,
+    name: 'تدريس الثقافة المالية والمحاسبة للتوجيهي الأردني (أونلاين ووجاهي)',
+    serviceType: 'خدمات تعليمية وتدريب لطلبة التوجيهي (حقل الأعمال وحقل اللغات والقانون)',
+    description:
+      'شرح مجاني لجميع دروس الثقافة المالية الـ 28 وبنك أسئلة و3 أدوات محاسبية تفاعلية، إضافة إلى دورات تأسيسية مجانية ومسجلة وتفاعلية عبر جو أكاديمي والتدريس في عمّان والأردن.',
+    url: abs('courses/'),
+    provider: byOrg,
+    areaServed: { '@type': 'Country', name: 'Jordan' },
+    availableChannel: [
+      { '@type': 'ServiceChannel', serviceUrl: abs('financial-literacy/'), name: 'الشرح والأدوات المجانية عبر الموقع' },
+      { '@type': 'ServiceChannel', serviceUrl: TEACHER_INFO.joAcademyProfile, name: 'الدورات المحوسبة عبر جو أكاديمي' },
+      { '@type': 'ServiceChannel', serviceUrl: abs('contact/'), name: 'التواصل والاستفسار عبر واتساب والمراكز' },
+    ],
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'الشرح والأدوات وبنك الأسئلة والدورة التأسيسية',
+        price: 0,
+        priceCurrency: 'JOD',
+        url: abs('financial-literacy/'),
+      },
+      {
+        '@type': 'Offer',
+        name: 'دورات الثقافة المالية التفاعلية والمسجلة والتكميلي على جو أكاديمي',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: 0,
+          maxPrice: 60,
+          priceCurrency: 'JOD',
+        },
+        url: abs('courses/'),
+      },
     ],
   };
 
@@ -85,8 +171,9 @@ export function createSchema(site: string) {
     url: abs(''),
     name: TEACHER_INFO.name,
     alternateName: ['مختار ياسين', 'Mukhtar Yassin', ...(site ? [new URL(site).hostname.replace(/^www\./, '')] : [])],
-    inLanguage: 'ar-JO',
-    publisher: byPerson,
+    inLanguage: ['ar-JO', 'en'],
+    publisher: byOrg,
+    creator: byPerson,
   };
 
   const faq = (items: QA[], path: string, lang: string): Node => ({
@@ -126,7 +213,7 @@ export function createSchema(site: string) {
     ...(isProfile(page)
       ? { about: byPerson, mainEntity: person }
       : { about: page.topics?.length ? page.topics.map((name) => ({ '@type': 'Thing', name })) : SUBJECT }),
-    ...(main ? { mainEntity: { '@id': main } } : {}),
+    ...(!isProfile(page) && main ? { mainEntity: { '@id': main } } : {}),
     // لا يُنسب للأستاذ إلا بعد أن يراجع الدروس فعلاً ويُكتب التاريخ في site.config.json
     ...(meta.reviewedOn && page.path.startsWith('lessons/') ? { reviewedBy: byPerson, lastReviewed: meta.reviewedOn } : {}),
   });
@@ -241,7 +328,7 @@ export function createSchema(site: string) {
       };
     });
 
-  return { abs, person, website, joAcademy: JO_FULL, faq, crumbs, webPage, plainPage, video, learning, app, terms, courses };
+  return { abs, person, org, service, website, joAcademy: JO_FULL, faq, crumbs, webPage, plainPage, video, learning, app, terms, courses };
 }
 
 export type Schema = ReturnType<typeof createSchema>;

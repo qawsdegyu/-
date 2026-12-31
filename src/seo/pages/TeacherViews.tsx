@@ -233,6 +233,11 @@ export function ContactView({ ctx }: { ctx: PageCtx }) {
         هذه هي الحسابات المرتبطة بهذا الموقع. إذا وصلتك رسالة من حساب آخر باسم الأستاذ، فتأكد منه عبر واتساب قبل أن
         ترسل معلوماتك أو تدفع أي مبلغ. ولمعرفة المزيد عن الأستاذ افتح <a href={`${root}about/`}>صفحة التعريف به</a>.
       </p>
+      <address style={{ fontStyle: 'normal', marginTop: '12px', color: 'var(--ink-700)' }}>
+        <strong>نطاق التدريس الميداني والإلكتروني:</strong> عمّان والمملكة الأردنية الهاشمية (مدارس سكاي الوطنية، مدارس
+        ألفا الدولية، مدارس الشوف الدولية، ومنصة جو أكاديمي) —{' '}
+        <Ext href={TEACHER_INFO.whatsappDirect}>مراسلة الأستاذ عبر واتساب</Ext>.
+      </address>
 
       <Faq items={CONTACT.faq} />
     </Shell>

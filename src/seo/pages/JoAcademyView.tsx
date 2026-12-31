@@ -33,6 +33,10 @@ export const JO = {
       a: `المسجلة تشاهدها في أي وقت وسعرها ${recorded} للفصل. التفاعلية تحمل على المنصة وسم 6G وسعرها ${live} للفصل.`,
     },
     {
+      q: 'ما هي باقات المدارس والتكميلي على جو أكاديمي؟',
+      a: `تتوفر لطلبة المدارس المشتركة بالبرنامج دورة المدارس ببطاقة المدرسة (${courseHours('c-schools-2009')} ساعة)، ولطلبة جيل 2008 دورات التكميلي والتكميلي المكثف بسعر ${old}.`,
+    },
+    {
       q: 'هل هذا موقع جو أكاديمي الرسمي؟',
       a: 'لا، هذا موقع الأستاذ مختار ياسين. التسجيل والدفع يتمان على موقع جو أكاديمي نفسه.',
     },
@@ -47,12 +51,15 @@ export function JoAcademyView({ ctx }: { ctx: PageCtx }) {
       <Table
         caption="دورات مختار ياسين المختارة على جو أكاديمي، والأسعار بالدينار الأردني (JOD)"
         head={['الدورة', 'النوع', 'المدة', 'السعر']}
-        rows={JO_ACADEMY_COURSES.map((c) => [
-          <Ext href={c.url}>{c.title}</Ext>,
-          c.badge,
-          <span data-live="">{c.duration}</span>,
-          c.price,
-        ])}
+        rows={JO_ACADEMY_COURSES.map((c) => {
+          const val = c.id === 'c-schools-2009' ? undefined : coursePrice(c.id);
+          return [
+            <Ext href={c.url}>{c.title}</Ext>,
+            c.badge,
+            <span data-live="">{c.duration}</span>,
+            val !== undefined ? <data value={String(val)}>{c.price}</data> : c.price,
+          ];
+        })}
       />
       <p>
         دورات الفصل الثاني ما زالت تُضاف إليها الحصص، فمدتها ستزيد. الأسعار قد تتغير، والسعر المعتمد هو الظاهر

@@ -170,9 +170,13 @@ export function CoursesSection() {
                       <Clock size={15} />
                       <span>{course.duration}</span>
                     </span>
-                    <span className="font-display" style={{ fontWeight: 800, color: 'var(--ink-900)', fontSize: '1rem' }}>
+                    <data
+                      value={course.isFree ? '0' : course.price.replace(/[^\d.]/g, '') || '0'}
+                      className="font-display"
+                      style={{ fontWeight: 800, color: 'var(--ink-900)', fontSize: '1rem' }}
+                    >
                       {course.price}
-                    </span>
+                    </data>
                   </div>
 
                   <a
@@ -198,6 +202,9 @@ export function CoursesSection() {
               عرض كل الدورات هنا ({regularCourses.length})
             </button>
           )}
+          <a href="./courses/#comparison" className="btn btn-ivory">
+            جدول الأسعار والمقارنة الكاملة ({JO_ACADEMY_COURSES.length} باقات)
+          </a>
           <a
             href={TEACHER_INFO.joAcademyProfile}
             target="_blank"

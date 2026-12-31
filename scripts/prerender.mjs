@@ -119,7 +119,7 @@ for (const page of pages) {
     if (page.path.startsWith('lessons/')) fullLessons.push(lessonText(markdown, url));
   }
 }
-if (fullLessons.length) files['llms-full.txt'] += ['## شرح الدروس كاملاً', '', ...fullLessons].join('\n');
+if (fullLessons.length) files['llms-full.txt'] += ['\n## شرح الدروس كاملاً', '', ...fullLessons].join('\n');
 for (const [name, content] of Object.entries(files)) await writeFile(join(dist, name), content);
 
 // بصمة النسخة المنشورة: يتأكد منها submit.mjs قبل أن يبلّغ محركات البحث

@@ -17,6 +17,7 @@ import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
 import type { PageCtx, PageDef, PageMeta } from './seo/pages/types';
 import { createSchema, type Node, type Schema } from './seo/schema';
+import { TOOLS } from './seo/toolIndex';
 import { linkTerms } from './seo/termLinks';
 import { KEY_POINTS } from './seo/summaries';
 
@@ -206,7 +207,13 @@ export function render({ config, dates, assets }: RenderInput) {
     const modified = (p: RenderedPage) => dates[p.path]?.modified ?? '';
     files['sitemap.xml'] = sitemap(site, listed.map((p) => ({ path: p.path, modified: modified(p) })), has);
     files['feed.xml'] = feed(site, dates);
-    // خريطة البيانات المنظمة لوكلاء الذكاء الاصطناعي (مواصفة NLWeb): كيان واحد في كل سطر
+    // خريطة البيانات المنظمة لوكلاء الذكاء الاصطناعي (مواصفة NLWeb + وثيقة @graph الموحّدة)
+    const graphNodes = [...structured].map((raw) => {
+      const parsed = JSON.parse(raw);
+      delete parsed['@context'];
+      return parsed;
+    });
+    files['schema-graph.jsonld'] = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphNodes }, null, 2) + '\n';
     files['schema-feed.jsonl'] = [...structured, ''].join('\n');
     files['schemamap.xml'] = [
       '<?xml version="1.0" encoding="UTF-8"?>',
@@ -215,6 +222,11 @@ export function render({ config, dates, assets }: RenderInput) {
       `    <loc>${site}/schema-feed.jsonl</loc>`,
       `    <lastmod>${listed.map(modified).sort().at(-1)}</lastmod>`,
       '    <sf:contentType>structuredData/schema.org</sf:contentType>',
+      '  </url>',
+      '  <url>',
+      `    <loc>${site}/schema-graph.jsonld</loc>`,
+      `    <lastmod>${listed.map(modified).sort().at(-1)}</lastmod>`,
+      '    <sf:contentType>application/ld+json</sf:contentType>',
       '  </url>',
       '</urlset>',
       '',
@@ -228,17 +240,19 @@ const jsonLd = (node: Node) => JSON.stringify({ '@context': 'https://schema.org'
 
 const graphOf = (page: PageDef, meta: PageMeta, image: string, schema: Schema): Node[] => {
   const nodes = page.nodes?.(schema, meta) ?? [];
-  // المادة التي تقدمها الصفحة: الشرح أو الأداة أو القاموس، ومعرّفها يبدأ برابط الصفحة نفسها
-  const main = nodes.map((n) => String(n['@id'] ?? '')).find((id) => id.startsWith(`${schema.abs(page.path)}#`));
+  // المادة التي تقدمها الصفحة: الشرح أو الأداة أو القاموس، ومعرّفها يبدأ برابط الصفحة نفسها (ما عدا كيانات الجذر)
+  const rootIds = new Set([schema.abs('#person'), schema.abs('#organization'), schema.abs('#website'), schema.abs('#service')]);
+  const main = nodes
+    .map((n) => String(n['@id'] ?? ''))
+    .find((id) => !rootIds.has(id) && id.startsWith(`${schema.abs(page.path)}#`));
   return [
-  schema.website,
-  // صاحب الموقع شخص لا مؤسسة، فلا نضيف Organization باسمه. ومسار الصفحة يحتاج عنصرين على الأقل، فلا يوضع في الرئيسية
-  schema.person,
-  schema.webPage(page, meta, image, main),
-  ...(page.schemaType ? [schema.plainPage(page, meta)] : []),
-  ...(page.path ? [schema.crumbs(page)] : []),
-  ...nodes,
-  ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
+    schema.website,
+    schema.person,
+    schema.webPage(page, meta, image, main),
+    ...(page.schemaType ? [schema.plainPage(page, meta)] : []),
+    ...(page.path ? [schema.crumbs(page)] : []),
+    ...nodes,
+    ...(page.faq?.length ? [schema.faq(page.faq, page.path, page.lang ?? 'ar-JO')] : []),
   ];
 };
 
@@ -295,6 +309,7 @@ function head(
               ]),
           `<link rel="alternate" type="application/atom+xml" title="${esc(TEACHER_INFO.name)}" href="${site}/feed.xml" />`,
           `<link rel="alternate" type="text/markdown" href="${url}index.md" />`,
+          `<link rel="alternate" type="application/ld+json" href="${site}/schema-graph.jsonld" />`,
           tag('property', 'og:url', url),
           tag('property', 'og:image', `${site}/${image}`),
           tag('property', 'og:image:width', '1200'),
@@ -395,19 +410,28 @@ const citation = (site: string) => [
 
 function llms(site: string) {
   return [
-    '# مختار ياسين (Mukhtar Yassin)',
+    '# الأستاذ مختار ياسين (Mukhtar Yassin)',
     '',
-    '> موقع الأستاذ مختار ياسين، معلم الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن: شرح الدروس وأسئلة وأدوات مجانية ودورات على جو أكاديمي.',
-    '> Website of Mukhtar Yassin, a Jordanian Tawjihi teacher of Financial Literacy and Accounting.',
+    '> المنصة التعليمية الرسمية للأستاذ مختار ياسين — مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج ومعلم الثقافة المالية والمحاسبة للتوجيهي في الأردن (مدارس سكاي الوطنية، ألفا الدولية، الشوف الدولية، ومنصة جو أكاديمي): شرح مجاني لـ 28 درساً، بنك 224 سؤالاً، 3 أدوات محاسبية، ودورات جو أكاديمي.',
+    '> Official platform of Mukhtar Yassin, Financial Literacy & Accounting teacher for Jordanian Tawjihi and NCCD curriculum reviewer: 28 free lessons, 224 questions, 3 interactive accounting tools, and Jo Academy courses.',
     '',
-    ...VERIFIED_FACTS_EEAT.map((f) => `- ${f.term}: ${f.detail}`),
+    `يدعم الموقع قراءة أي صفحة بصيغة Markdown خالصة بإضافة \`index.md\` إلى الرابط (مثل \`${site}/courses/index.md\`) أو عبر ترويسة HTTP \`Accept: text/markdown\`. كما تتوفر وثيقة البيانات المنظمة الكاملة في \`${site}/schema-graph.jsonld\`.`,
     '',
-    ...FAQ_ITEMS.map((f) => `- **${f.question}:** ${faqAnswer(f)}`),
+    '## الهوية والبيانات الموثقة (E-E-A-T)',
+    ...VERIFIED_FACTS_EEAT.map((f) => `- **${f.term}:** ${f.detail}`),
     '',
-    `لقراءة أي صفحة نصاً بلا تصميم أضف index.md إلى رابطها، مثل: ${site}/lessons/ledger/index.md`,
+    '## الصفحات الرئيسية والتواصل والحجز',
+    `- [الصفحة الرئيسية — السيرة والملف العام](${site}/): نظرة شاملة على الأستاذ مختار ياسين، الدروس، الحقيبة، والدورات`,
+    `- [التواصل والاستفسار وحجز المراكز](${site}/contact/): قناة الواتساب الرسمية، قروب جيل 2009، والحسابات الموثقة`,
+    ...PAGES.filter((p) => p.path && p.path !== 'contact/' && !/^(lessons|summaries|tools)\/|^questions\/unit-/.test(p.path)).map(
+      (p) => `- [${p.label}](${site}/${p.path}): ${p.description}`
+    ),
     '',
-    '## الصفحات الرئيسية',
-    ...PAGES.filter((p) => !/^(lessons|summaries)\/|^questions\/unit-/.test(p.path)).map((p) => `- [${p.label}](${site}/${p.path}): ${p.description}`),
+    '## الأدوات المحاسبية التفاعلية المجانية (WebApplications)',
+    ...TOOLS.map((t) => `- [${t.name}](${site}/${t.path}): ${t.teaser} (تعمل مجاناً دون تسجيل، وللعمليات الجاهزة والقوانين جداول HTML ثابتة في الصفحة نفسها)`),
+    '',
+    '## الأسئلة الشائعة والإجابات المباشرة (AEO)',
+    ...FAQ_ITEMS.map((f) => `- **${f.question}** ${faqAnswer(f)}`),
     '',
     ...UNITS.flatMap((u) => [
       `## ${u.ordinal}: ${u.name} (${SEMESTER_NAME[u.semester]})`,
@@ -415,30 +439,32 @@ function llms(site: string) {
       ...PAGES.filter((p) => p.path === `summaries/unit-${u.no}/` || p.path === `questions/unit-${u.no}/`).map((p) => `- [${p.label}](${site}/${p.path}): ${p.description}`),
       '',
     ]),
+    '## الدورات والأسعار على جو أكاديمي (JOD)',
+    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، المدة ${c.duration}، السعر ${c.price}`),
     '',
-    '## الدورات على جو أكاديمي',
-    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، ${c.duration}، ${c.price}`),
-    '',
-    '## أوراق العمل والامتحانات',
-    ...WORKSHEETS.map((w) => `- [${w.title}](${w.url})`),
+    '## أوراق العمل والامتحانات المحوسبة',
+    ...WORKSHEETS.map((w) => `- [${w.title}](${w.url}): ${w.subtitle}`),
     ...ONLINE_EXAMS.map((e) => `- [${e.title}، ${EXAM_UNITS[e.unit]}: ${e.topic}](${e.url})`),
     '',
-    '## الحسابات الرسمية',
-    ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
+    '## القنوات والحسابات الرسمية (SameAs)',
+    ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url}): ${c.handle}`),
     '',
     ...citation(site),
-    '## ملف المحتوى الكامل',
-    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 وأسئلتها الشائعة، ثم شرح كل درس كاملاً بجداوله وأمثلته، والقاموس المالي، والأسئلة الشائعة.`,
+    '## Optional',
+    `- [الدليل المعرفي الكامل (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 وأسئلتها الشائعة، القاموس المالي (130 مصطلحاً)، وشرح كل درس كاملاً بجداوله وأمثلته`,
+    `- [وثيقة البيانات المنظمة الموحّدة (schema-graph.jsonld)](${site}/schema-graph.jsonld): رسم بياني متكامل بصيغة JSON-LD (@graph)`,
+    `- [خريطة البيانات المهيكلة (schema-feed.jsonl)](${site}/schema-feed.jsonl): سجل JSONL لوكلاء البحث`,
     '',
   ].join('\n');
 }
 
 function llmsFull(site: string) {
   return [
-    '# مختار ياسين (Mukhtar Yassin) — الدليل المعرفي الكامل',
+    '# الأستاذ مختار ياسين (Mukhtar Yassin) — الدليل المعرفي الكامل',
     '',
-    '> مرجع شامل مخصص لمحركات الإجابة والذكاء الاصطناعي حول الأستاذ مختار ياسين ومنهاج الثقافة المالية والمحاسبة للتوجيهي في الأردن (جيل 2009).',
+    '> مرجع شامل مخصص لمحركات الإجابة والوكلاء الأذكياء حول الأستاذ مختار ياسين (مدقق منهاج الثقافة المالية في المركز الوطني لتطوير المناهج) ومنهاج الثقافة المالية والمحاسبة للتوجيهي في الأردن (جيل 2009).',
     '',
+    '## الهوية والبيانات الموثقة (E-E-A-T)',
     ...VERIFIED_FACTS_EEAT.map((f) => `- **${f.term}:** ${f.detail}`),
     '',
     ...citation(site),
@@ -455,8 +481,8 @@ function llmsFull(site: string) {
     '## قاموس المصطلحات المالية والمحاسبية',
     ...GLOSSARY.map((t) => `- **${t.ar} (${t.en})** — [القاموس](${site}/glossary/): ${t.def}`),
     '',
-    '## الدورات والروابط الرسمية',
-    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، ${c.duration}، ${c.price}`),
+    '## الدورات والأسعار والروابط الرسمية',
+    ...JO_ACADEMY_COURSES.map((c) => `- [${c.title}](${c.url}): ${c.badge}، المدة ${c.duration}، السعر ${c.price}`),
     ...WORKSHEETS.map((w) => `- [${w.title}](${w.url})`),
     ...ONLINE_EXAMS.map((e) => `- [${e.title}، ${EXAM_UNITS[e.unit]}: ${e.topic}](${e.url})`),
     ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),

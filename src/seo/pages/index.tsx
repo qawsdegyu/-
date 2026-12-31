@@ -59,7 +59,7 @@ const home: PageDef = {
       <App />
     </StrictMode>
   ),
-  nodes: (s) => [s.joAcademy],
+  nodes: (s) => [s.org, s.service, s.joAcademy],
 };
 
 const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
@@ -203,6 +203,7 @@ export const PAGES: PageDef[] = [
     share: 'دليل الثقافة المالية للتوجيهي',
     faq: GUIDE.faq,
     view: (ctx) => <GuideView ctx={ctx} />,
+    nodes: (s) => [s.service],
   },
   {
     path: 'courses/',
@@ -214,7 +215,7 @@ export const PAGES: PageDef[] = [
     share: 'دورات مختار ياسين على جو أكاديمي',
     faq: JO.faq,
     view: (ctx) => <JoAcademyView ctx={ctx} />,
-    nodes: (s) => [s.joAcademy, ...s.courses()],
+    nodes: (s) => [s.org, s.service, s.joAcademy, ...s.courses()],
   },
   {
     path: 'resources/',
@@ -289,7 +290,7 @@ export const PAGES: PageDef[] = [
     share: 'من هو الأستاذ مختار ياسين؟',
     faq: ABOUT.faq,
     view: (ctx) => <AboutView ctx={ctx} />,
-    nodes: (s) => [s.joAcademy],
+    nodes: (s) => [s.org, s.joAcademy],
   },
   {
     path: 'contact/',
@@ -301,6 +302,7 @@ export const PAGES: PageDef[] = [
     share: 'تواصل مع الأستاذ مختار ياسين',
     faq: CONTACT.faq,
     view: (ctx) => <ContactView ctx={ctx} />,
+    nodes: (s) => [s.org, s.service],
   },
   {
     path: 'en/',
@@ -313,7 +315,7 @@ export const PAGES: PageDef[] = [
     lang: 'en',
     faq: EN.faq,
     view: (ctx) => <EnglishView ctx={ctx} />,
-    nodes: (s) => [s.joAcademy],
+    nodes: (s) => [s.org, s.service, s.joAcademy],
   },
 ];
 

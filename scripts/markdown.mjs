@@ -3,7 +3,7 @@
 const VOID = new Set(['img', 'br', 'hr', 'input', 'source', 'meta', 'link', 'wbr']);
 const SKIP = new Set(['script', 'style', 'svg', 'button', 'input', 'select', 'textarea', 'form', 'img']);
 const SKIP_CLASS = /\b(doc-crumbs|doc-toc|lesson-toc|skip-link|no-print|lesson-steps|lesson-unit)\b/;
-const INLINE = new Set(['a', 'b', 'strong', 'em', 'i', 'span', 'small', 'time', 'bdi', 'br', 'code', 'sub', 'sup', 'mark', 'label', 'abbr']);
+const INLINE = new Set(['a', 'b', 'strong', 'em', 'i', 'span', 'small', 'time', 'data', 'bdi', 'br', 'code', 'sub', 'sup', 'mark', 'label', 'abbr']);
 
 const decode = (s) =>
   s
