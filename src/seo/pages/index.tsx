@@ -4,7 +4,7 @@ import { FAQ_ITEMS, faqAnswer } from '../../data/siteData';
 import { videosFor } from '../../data/videos';
 import { DAILY } from '../daily';
 import { GLOSSARY } from '../glossary';
-import { UNITS, lessonsOf } from '../lessonIndex';
+import { UNITS, lessonsOf, unitOf } from '../lessonIndex';
 import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
 import { BOOKS, BookChangesView } from './BookChangesView';
@@ -76,7 +76,7 @@ const lessons: PageDef[] = LESSON_PAGES.map((lesson) => ({
   nodes(s, meta) {
     const [main] = videosFor(lesson.key);
     return [
-      s.learning(this, meta, { type: 'شرح درس', teaches: [lesson.name], image: lessonImage(lesson.slug), article: true }),
+      s.learning(this, meta, { type: 'شرح درس', teaches: [lesson.name], image: lessonImage(lesson.slug), article: true, book: unitOf(lesson.unit).semester }),
       ...(main ? [s.video(main)] : []),
     ];
   },
@@ -98,6 +98,7 @@ const summaries: PageDef[] = UNITS.map((u) => ({
         teaches: lessonsOf(u.no).map((l) => l.name),
         image: shareImage(this.path),
         article: true,
+        book: u.semester,
       }),
     ];
   },

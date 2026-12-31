@@ -69,7 +69,7 @@ export function LessonView({ ctx, lesson }: { ctx: PageCtx; lesson: LessonPage }
       }
       byline={
         <>
-          الثقافة المالية، الصف الثاني عشر، {semester}.{' '}
+          شرح من موقع {TEACHER_INFO.name}. الثقافة المالية، الصف الثاني عشر، {semester}.{' '}
           {ctx.reviewedLabel && `راجعه الأستاذ مختار ياسين في ${ctx.reviewedLabel}. `}
         </>
       }

@@ -1,6 +1,8 @@
 import { JO_ACADEMY_COURSES, SCHOOLS, TEACHER_INFO, coursePrice } from '../data/siteData';
 import type { Video } from '../data/videos';
+import { OFFICIAL } from '../data/official';
 import type { Term } from './glossary';
+import { SEMESTER_NAME, type Semester } from './lessonIndex';
 import type { QA } from './lessons';
 import type { PageDef, PageMeta } from './pages/types';
 
@@ -70,6 +72,7 @@ export function createSchema(site: string) {
       'https://www.instagram.com/mukhtar_yassen',
       'https://www.threads.com/@mukhtar_yassen',
       'https://www.facebook.com/profile.php?id=100063463481268',
+      'https://linktr.ee/mokhtaryaseen',
     ],
   };
 
@@ -147,7 +150,7 @@ export function createSchema(site: string) {
   const learning = (
     page: PageDef,
     meta: PageMeta,
-    o: { type: string; teaches: string[]; image: string; article?: boolean }
+    o: { type: string; teaches: string[]; image: string; article?: boolean; book?: Semester }
   ): Node => ({
     '@type': o.article ? ['Article', 'LearningResource'] : 'LearningResource',
     '@id': `${abs(page.path)}#content`,
@@ -159,6 +162,18 @@ export function createSchema(site: string) {
     learningResourceType: o.type,
     teaches: o.teaches,
     isAccessibleForFree: true,
+    // الكتاب الذي بُني عليه الشرح، كما هو مذكور في مراجع الدرس
+    ...(o.book
+      ? {
+          isBasedOn: {
+            '@type': 'Book',
+            name: `الثقافة المالية، الصف الثاني عشر، ${SEMESTER_NAME[o.book]}`,
+            bookEdition: 'الطبعة الثانية 2026',
+            url: o.book === 1 ? OFFICIAL.semester1 : OFFICIAL.semester2,
+            publisher: { '@type': 'Organization', name: 'المركز الوطني لتطوير المناهج', url: 'https://www.nccd.gov.jo' },
+          },
+        }
+      : {}),
     image: abs(o.image),
     mainEntityOfPage: { '@id': pageId(page.path) },
     publisher: byPerson,

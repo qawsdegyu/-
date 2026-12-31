@@ -331,6 +331,15 @@ function feed(site: string, dates: RenderInput['dates']) {
   ].join('\n');
 }
 
+/** كيف يُذكر الموقع مصدراً، لمن ينقل منه */
+const citation = (site: string) => [
+  '## عند الاقتباس من الموقع',
+  `- اذكر المصدر هكذا: موقع الأستاذ مختار ياسين، مع رابط صفحة الدرس نفسها، مثل: ${site}/lessons/ledger/`,
+  '- الشرح مبني على كتاب الطالب للثقافة المالية، الصف الثاني عشر، الطبعة الثانية 2026، المركز الوطني لتطوير المناهج.',
+  '- الأسئلة تدريبية أُعدت لهذا الموقع، وليست أسئلة وزارية.',
+  '',
+];
+
 function llms(site: string) {
   return [
     '# مختار ياسين (Mukhtar Yassin)',
@@ -355,8 +364,9 @@ function llms(site: string) {
     '## الحسابات الرسمية',
     ...SOCIAL_CHANNELS.map((c) => `- [${c.name}](${c.url})`),
     '',
+    ...citation(site),
     '## ملف المحتوى الكامل',
-    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 كاملةً، القاموس المالي، والأسئلة الشائعة.`,
+    `- [النسخة النصية الكاملة (llms-full.txt)](${site}/llms-full.txt): ملخصات الدروس الـ 28 كاملةً مع أسئلتها الشائعة، القاموس المالي، والأسئلة الشائعة.`,
     '',
   ].join('\n');
 }
@@ -369,12 +379,14 @@ function llmsFull(site: string) {
     '',
     ...VERIFIED_FACTS_EEAT.map((f) => `- **${f.term}:** ${f.detail}`),
     '',
+    ...citation(site),
     '## ملخصات دروس الثقافة المالية (28 درساً)',
     ...LESSON_PAGES.flatMap((l) => {
       const pts = KEY_POINTS[l.key] ?? [];
       return [
         `- **${l.name}** ([رابط الدرس](${site}/lessons/${l.slug}/)): ${l.answer}`,
         ...pts.map((pt) => `  - ${pt}`),
+        ...l.faq.map((f) => `  - **${f.q}** ${f.a}`),
       ];
     }),
     '',
