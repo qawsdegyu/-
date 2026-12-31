@@ -175,7 +175,15 @@ export function Shell({
                 <p className="doc-answer">{answer}</p>
                 {extra}
                 <p className="doc-byline">
-                  {byline} آخر تحديث: <time dateTime={ctx.updated}>{ctx.updatedLabel}</time>
+                  {byline ? (
+                    <>{byline} </>
+                  ) : (
+                    <>
+                      إعداد وتدقيق المحتوى: <a href={`${root}about/`}>{TEACHER_INFO.name}</a> ({TEACHER_INFO.nccdRole}) •{' '}
+                      <a href={`${root}about/#methodology`}>منهجية التوثيق</a> •{' '}
+                    </>
+                  )}
+                  آخر تحديث: <time dateTime={ctx.updated}>{ctx.updatedLabel}</time>
                 </p>
               </div>
               {media}
@@ -202,8 +210,9 @@ export function Shell({
                 <a href={root}>{TEACHER_INFO.name}، أستاذ ثقافة مالية توجيهي</a>
               </p>
               <p>
-                يدرّس الثقافة المالية والمحاسبة للتوجيهي منذ {TEACHER_INFO.experienceYears} عاماً، عبر جو
-                أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.
+                {TEACHER_INFO.nccdRole}، ومعلم الثقافة المالية والمحاسبة للتوجيهي منذ {TEACHER_INFO.experienceYears}{' '}
+                عاماً، عبر جو أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.{' '}
+                <a href={`${root}about/#methodology`}>مصادر الأرقام ومنهجية الإعداد</a>.
               </p>
             </div>
             <div className="doc-actions">

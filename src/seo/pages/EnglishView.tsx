@@ -12,7 +12,7 @@ export const EN = {
   description:
     'Mukhtar Yassin teaches Financial Literacy and Accounting to Jordanian Tawjihi students on Jo Academy and in private schools. Free lessons, questions and tools.',
   h1: 'Mukhtar Yassin, Financial Literacy and Accounting Teacher in Jordan',
-  answer: `Mukhtar Yassin (مختار ياسين) teaches Financial Literacy and Accounting to Jordanian Tawjihi (Grade 12) students. He has ${TEACHER_INFO.experienceYears} years of experience, teaches on Jo Academy and in three private schools, and offers free written explanations of all 28 lessons on this site.`,
+  answer: `Mukhtar Yassin (مختار ياسين) teaches Financial Literacy and Accounting to Jordanian Tawjihi (Grade 12) students and serves as the Financial Literacy Curriculum Reviewer at Jordan's National Center for Curriculum Development (NCCD). With ${TEACHER_INFO.experienceYears} years of experience on Jo Academy and in three private schools, he offers free written explanations of all 28 lessons and 224 solved questions on this site.`,
   faq: [
     {
       q: 'Who takes Financial Literacy in Tawjihi?',
@@ -81,11 +81,15 @@ export function EnglishView({ ctx }: { ctx: PageCtx }) {
               />
               <ul>
                 <li>Subjects: Financial Literacy (الثقافة المالية) and Accounting (المحاسبة).</li>
+                <li>
+                  Curriculum Authority: Financial Literacy Curriculum Reviewer at Jordan&apos;s National Center for Curriculum Development (NCCD).
+                </li>
                 <li>Schools: Sky National Schools, Alfa International Schools and Chouf International Schools.</li>
                 <li>Online: courses and computer-based exams on Jo Academy, and free lessons on YouTube.</li>
                 <li>
                   Results, according to his résumé: more than 100 students among the top Tawjihi ranks in Jordan and more
-                  than 2,000 full marks in the subject.
+                  than 2,000 full marks in the subject.{' '}
+                  <a href={`${root}about/#methodology`}>Sources and verification methodology (Arabic)</a>.
                 </li>
                 <li>His name is also spelled Mukhtar Yassen or Mukhtar Yaseen.</li>
               </ul>

@@ -38,8 +38,11 @@ export function CareerCVShowcase() {
             <h2 className="section-title">من هو الأستاذ مختار ياسين؟</h2>
           </div>
           <p className="section-subtitle">
-            أستاذ ثقافة مالية ومحاسبة لطلبة التوجيهي في الأردن بخبرة {TEACHER_INFO.experienceYears} سنة. يدرّس على منصة
-            جو أكاديمي وفي مدارس سكاي الوطنية وألفا الدولية والشوف الدولية.
+            {TEACHER_INFO.nccdRole}، وأستاذ الثقافة المالية والمحاسبة لطلبة التوجيهي في الأردن بخبرة{' '}
+            {TEACHER_INFO.experienceYears} سنة في مدارس سكاي الوطنية وألفا الدولية والشوف الدولية ومنصة جو أكاديمي.{' '}
+            <a href="./about/#methodology" style={{ fontWeight: 700, color: 'var(--sapphire-600)' }}>
+              مصادر الأرقام ومنهجية التوثيق
+            </a>
           </p>
         </div>
 
@@ -82,9 +85,13 @@ export function CareerCVShowcase() {
                 fontSize: '0.84rem',
                 fontWeight: 700,
                 marginBottom: '20px',
+                lineHeight: 1.6,
               }}
             >
-              {TEACHER_INFO.role}
+              <div>{TEACHER_INFO.role}</div>
+              <div style={{ color: '#F8FAFC', fontWeight: 600, fontSize: '0.8rem', marginTop: '4px' }}>
+                {TEACHER_INFO.nccdRole}
+              </div>
             </div>
 
             <div className="cv-scorecard">
