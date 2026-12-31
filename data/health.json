@@ -2,20 +2,16 @@
   "last": {
     "date": "2026-12-31",
     "site": "https://www.mukhtaryassin.com",
-    "pages": 60,
+    "pages": 61,
     "links": 47,
     "videos": 16,
-    "ms": 127,
+    "ms": 83,
     "problems": [],
     "unknown": [
-      "https://youtu.be/dJTHEDMbpDc?si=30CFtWU1Uk0fqGq_ (429)",
-      "https://youtu.be/_l2NF3QAIng?si=XE7Co61rV2gjmZbh (429)",
-      "https://youtu.be/azh-8838atc?si=s59bjuY_nO7ic2WP (429)",
-      "https://youtu.be/nHw1giicCKw?si=-fBU3AyqfFSoY948 (429)",
+      "https://nccd.gov.jo/EBV4.0/Root_Storage/AR/2026-2027 book/Financial culture/G12/1/الثقافة المالية 12 ف1  .pdf (لم يرد)",
       "https://nccd.gov.jo/EBV4.0/Root_Storage/AR/2026-2027 book/Financial culture/G12/2/الثقافة المالية 12 ف2.pdf (لم يرد)",
       "https://www.imf.org/ar/about/factsheets/imf-at-a-glance (403)",
       "https://www.nccd.gov.jo/ar/pages/TextBooksGrade/83 (لم يرد)",
-      "https://nccd.gov.jo/EBV4.0/Root_Storage/AR/2026-2027 book/Financial culture/G12/1/الثقافة المالية 12 ف1  .pdf (لم يرد)",
       "https://www.cbj.gov.jo/Default/Ar (لم يرد)",
       "https://mof.gov.jo/Default/Ar (لم يرد)",
       "https://www.mit.gov.jo/Default/Ar (لم يرد)",
@@ -61,8 +57,8 @@
     },
     {
       "date": "2026-12-31",
-      "pages": 60,
-      "ms": 127,
+      "pages": 61,
+      "ms": 83,
       "problems": 0
     }
   ]
