@@ -1,7 +1,7 @@
 {
   "site": "https://www.mukhtaryassin.com",
   "pages": {
-    "": "f70b59a2ec4c46a8",
+    "": "789593b2adb5fef3",
     "financial-literacy/": "dc3bc231565c40f9",
     "courses/": "a96409f44fab6e20",
     "resources/": "ae632e7d09f89d27",
@@ -17,13 +17,13 @@
     "lessons/financial-ratios/": "8ed57242a833e1e6",
     "lessons/financial-markets/": "c35b10d09e02b2e3",
     "lessons/financial-assets/": "3a83aba6a54cf92a",
-    "lessons/central-bank-monetary-policy/": "3f2343ff339dafc1",
+    "lessons/central-bank-monetary-policy/": "cf57fc201137472b",
     "lessons/banking-financial-stability/": "f07bcb8d35655945",
     "lessons/international-financial-institutions/": "cbc8f5325415c89a",
     "lessons/international-monetary-fund/": "8cbe1c5a36bdc8ab",
-    "lessons/world-bank/": "66629ad00a3de98b",
+    "lessons/world-bank/": "490319b3594008ec",
     "lessons/financial-sustainability/": "71bc85204096458a",
-    "lessons/financial-sustainability-challenges/": "dcaeb452ab79421e",
+    "lessons/financial-sustainability-challenges/": "33676f135b986cd2",
     "lessons/green-economy/": "f91c1dc9b8f6d37b",
     "lessons/generative-ai/": "8753d0675538c827",
     "lessons/generative-ai-in-finance/": "6162186abe802eda",
@@ -179,6 +179,11 @@
     {
       "date": "2026-12-31",
       "count": 1,
+      "status": 200
+    },
+    {
+      "date": "2026-12-31",
+      "count": 4,
       "status": 200
     }
   ]
