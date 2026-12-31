@@ -17,6 +17,7 @@ import { LESSON_PAGES } from './seo/lessons';
 import { NOT_FOUND, PAGES, lessonImage, shareImage } from './seo/pages';
 import type { PageCtx, PageDef, PageMeta } from './seo/pages/types';
 import { createSchema, type Node, type Schema } from './seo/schema';
+import { linkTerms } from './seo/termLinks';
 import { KEY_POINTS } from './seo/summaries';
 
 export interface SiteConfig {
@@ -137,7 +138,8 @@ export function render({ config, dates, assets }: RenderInput) {
       title: page.title,
       description: page.description,
       head: head(page, meta, image, { site, graph, config, noindex, basePath }),
-      body: page.hydrate ? html : spaced(html),
+      // البصمة من النص قبل الروابط، فإضافة رابط لا تعني أن الشرح تغيّر
+      body: page.hydrate ? html : spaced(linkTerms(html, ctx.root, page.path)),
       lang: page.lang ?? 'ar-JO',
       dir: page.lang === 'en' ? 'ltr' : 'rtl',
       hydrate: page.hydrate ?? false,

@@ -6,6 +6,7 @@ import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
 import { KEY_POINTS } from '../src/seo/summaries.ts';
+import { MAX_LINKS, TERM_SLUGS, linkTerms } from '../src/seo/termLinks.ts';
 import { challengeQuery, readChallenge } from '../src/tools/challenge.ts';
 import { DRILLS, DRILL_ACCOUNTS } from '../src/tools/journalData.ts';
 import { parseNumber } from '../src/tools/number.ts';
@@ -31,6 +32,19 @@ test('سؤال اليوم: أيام مرتبة بلا تكرار، وكل سؤا
     assert.ok(ids.has(d.id), d.id);
     assert.ok(i === 0 || d.date > days[i - 1].date, d.date);
   });
+});
+
+test('روابط المصطلحات: لكل درس مصطلح، ولا رابط داخل عنوان أو رابط آخر أو إلى الصفحة نفسها', () => {
+  assert.deepEqual([...TERM_SLUGS].sort(), LESSON_INDEX.map((l) => l.slug).sort());
+  const wrap = (inner) => `<main><section>${inner}</section></main>`;
+  const run = (inner, path = 'lessons/ledger/') => linkTerms(wrap(inner), '../../', path);
+  const once = '<h2>ميزان المراجعة</h2><p>دفتر الأستاذ <b>وميزان المراجعة</b> ثم ميزان المراجعة.</p>';
+  assert.equal(run(once), wrap('<h2>ميزان المراجعة</h2><p>دفتر الأستاذ <b><a href="../../lessons/trial-balance/">وميزان المراجعة</a></b> ثم ميزان المراجعة.</p>'));
+  assert.equal(run('<p><a href="x">ميزان المراجعة</a></p>'), wrap('<p><a href="x">ميزان المراجعة</a></p>'));
+  assert.match(run('<p>السياسة المالية التوسعية</p>'), /fiscal-policy-effects/);
+  assert.equal(run('<p>ميزان المراجعة</p>', 'questions/unit-1/'), wrap('<p>ميزان المراجعة</p>'));
+  const all = LESSON_INDEX.map((l) => `<p>${l.name}</p>`).join('');
+  assert.equal(run(all).match(/<a /g).length, MAX_LINKS);
 });
 
 test('رابط التحدي: يعيد الأسئلة نفسها بترتيبها، ويهمل الرابط الخاطئ', () => {
