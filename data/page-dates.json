@@ -15,7 +15,7 @@
     "modified": "2026-12-31"
   },
   "resources/": {
-    "hash": "e56606b0bef0b93e",
+    "hash": "621efddef8134887",
     "published": "2026-12-26",
     "modified": "2026-12-31"
   },
@@ -50,22 +50,22 @@
     "modified": "2026-12-31"
   },
   "lessons/financial-statements/": {
-    "hash": "5e052eb32657ebf3",
+    "hash": "a52a76739c97558d",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/closing-accounts/": {
-    "hash": "1cd62223f3156ee5",
+    "hash": "b94f7e5824ef45cf",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/financial-analysis/": {
-    "hash": "b3c35f5890a0ef69",
+    "hash": "cd886573d3809323",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
   "lessons/financial-ratios/": {
-    "hash": "2454723fe4b08e0d",
+    "hash": "64277d074c69c5cf",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -205,7 +205,7 @@
     "modified": "2026-12-31"
   },
   "questions/unit-2/": {
-    "hash": "22763e956e1a6bf7",
+    "hash": "d01da25319fee238",
     "published": "2026-12-25",
     "modified": "2026-12-31"
   },
@@ -236,6 +236,11 @@
   },
   "book-answers/unit-1/": {
     "hash": "7b0789a23fd370f5",
+    "published": "2026-12-31",
+    "modified": "2026-12-31"
+  },
+  "book-answers/unit-2/": {
+    "hash": "baa14966af4f4094",
     "published": "2026-12-31",
     "modified": "2026-12-31"
   },

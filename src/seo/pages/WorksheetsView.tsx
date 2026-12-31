@@ -48,7 +48,9 @@ export function WorksheetsView({ ctx }: { ctx: PageCtx }) {
         </li>
       </ul>
       <p className="doc-gap">
-        حلول الكتاب: <a href={`${root}book-answers/unit-1/`}>حل أسئلة الوحدة الأولى واختبار نهايتها</a>.
+        حلول الكتاب:{' '}
+        <a href={`${root}book-answers/unit-1/`}>حل أسئلة الوحدة الأولى</a> و
+        <a href={`${root}book-answers/unit-2/`}>حل أسئلة الوحدة الثانية</a> (مع اختبار نهاية كل وحدة).
       </p>
       <p>
         معك نسخة أقدم؟ راجع <a href={`${root}book-2008-vs-2009/`}>الفرق بين كتاب 2008 وكتاب 2009</a> قبل أن تدرس منها.

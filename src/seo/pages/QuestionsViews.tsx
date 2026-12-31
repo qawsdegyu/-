@@ -155,9 +155,9 @@ export function UnitQuestionsView({ ctx, unit }: { ctx: PageCtx; unit: UnitNo })
       <p className="mcq-bar" role="status">
         اختر إجابتك ليظهر لك التصحيح والتفسير.
       </p>
-      {unit === 1 && (
+      {(unit === 1 || unit === 2) && (
         <p>
-          تبحث عن أسئلة الكتاب نفسها؟ هذا <a href={`${root}book-answers/unit-1/`}>حل أسئلة كتاب الوحدة الأولى</a>.
+          تبحث عن أسئلة الكتاب نفسها؟ هذا <a href={`${root}book-answers/unit-${unit}/`}>حل أسئلة كتاب {u.ordinal}</a>.
         </p>
       )}
       {lessonsOf(unit).map((l) => (

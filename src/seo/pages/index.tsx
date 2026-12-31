@@ -7,7 +7,7 @@ import { GLOSSARY } from '../glossary';
 import { UNITS, lessonsOf, unitOf } from '../lessonIndex';
 import { LESSON_PAGES, type QA } from '../lessons';
 import { SUMMARY_META } from '../summaries';
-import { BOOK1, BookAnswersView } from './BookAnswersView';
+import { BOOK1, BOOK2, BookAnswers2View, BookAnswersView } from './BookAnswersView';
 import { BOOKS, BookChangesView } from './BookChangesView';
 import { DAY, DailyView } from './DailyView';
 import { EN, EnglishView } from './EnglishView';
@@ -233,29 +233,34 @@ export const PAGES: PageDef[] = [
   ...lessons,
   ...summaries,
   ...questions,
-  {
-    path: 'book-answers/unit-1/',
-    label: 'حل أسئلة الكتاب: الوحدة الأولى',
-    title: BOOK1.title,
-    description: BOOK1.description,
-    type: 'article',
-    share: 'حل أسئلة الكتاب: الوحدة الأولى',
-    parents: [GUIDE_CRUMB],
-    faq: BOOK1.faq,
-    topics: lessonsOf(1).map((l) => l.name),
-    view: (ctx) => <BookAnswersView ctx={ctx} />,
-    nodes(s, meta) {
-      return [
-        s.learning(this, meta, {
-          type: 'حل أسئلة الكتاب',
-          teaches: lessonsOf(1).map((l) => l.name),
-          image: shareImage(this.path),
-          article: true,
-          book: 1,
-        }),
-      ];
-    },
-  },
+  ...[
+    { unit: 1 as const, meta: BOOK1, label: 'حل أسئلة الكتاب: الوحدة الأولى', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswersView ctx={ctx} /> },
+    { unit: 2 as const, meta: BOOK2, label: 'حل أسئلة الكتاب: الوحدة الثانية', view: (ctx: PageDef['view'] extends (a: infer A) => unknown ? A : never) => <BookAnswers2View ctx={ctx} /> },
+  ].map(
+    (b): PageDef => ({
+      path: `book-answers/unit-${b.unit}/`,
+      label: b.label,
+      title: b.meta.title,
+      description: b.meta.description,
+      type: 'article',
+      share: b.label,
+      parents: [GUIDE_CRUMB],
+      faq: b.meta.faq,
+      topics: lessonsOf(b.unit).map((l) => l.name),
+      view: b.view,
+      nodes(s, meta) {
+        return [
+          s.learning(this, meta, {
+            type: 'حل أسئلة الكتاب',
+            teaches: lessonsOf(b.unit).map((l) => l.name),
+            image: shareImage(this.path),
+            article: true,
+            book: 1,
+          }),
+        ];
+      },
+    })
+  ),
   daily,
   ...tools,
   {

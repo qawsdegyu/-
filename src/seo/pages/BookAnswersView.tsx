@@ -1,8 +1,25 @@
 import { TEACHER_INFO } from '../../data/siteData';
 import { OFFICIAL } from '../../data/official';
-import { MCQ, NAJAH, NOOR, SMART, UNION, type Answer } from '../bookAnswers';
+import { computeRatios, show } from '../../tools/ratiosCore';
+import { build, type Result } from '../../tools/statementsCore';
+import {
+  ADALA_ROWS,
+  AMAL_ROWS,
+  MCQ,
+  NAJAH,
+  NOOR,
+  PETRA_RATIOS,
+  SMART,
+  UFUQ,
+  UNION,
+  UNIT2_CLOSING_CAPITAL,
+  UNIT2_CLOSING_TXNS,
+  UNIT2_MCQ,
+  UNIT2_TRUE_FALSE,
+  type Answer,
+} from '../bookAnswers';
 import { fmt, trialBalance, type Txn } from '../example';
-import { EntryBox, Ext, LedgerPage, Table } from '../kit';
+import { EntryBox, Ext, LedgerPage, Statement, Table } from '../kit';
 import type { QA } from '../lessons';
 import { Faq, GUIDE_CRUMB, Shell } from './Shell';
 import type { PageCtx } from './types';
@@ -75,6 +92,343 @@ function Trial({ caption, rows }: { caption: string; rows: [account: string, bal
       rows={rows.filter(([, b]) => b).map(([name, b]) => [b > 0 ? fmt(b) : '', b < 0 ? fmt(-b) : '', name])}
       foot={[fmt(total), fmt(total), 'الإجمالي']}
     />
+  );
+}
+
+function StatementSuite({
+  company,
+  periodLabel,
+  bsDateLabel,
+  result,
+  isLetter = 'أ',
+  eqLetter = 'ب',
+  bsLetter = 'جـ',
+}: {
+  company: string;
+  periodLabel?: string;
+  bsDateLabel?: string;
+  result: Result;
+  isLetter?: string;
+  eqLetter?: string;
+  bsLetter?: string;
+}) {
+  const period = periodLabel ? ` ${periodLabel}` : '';
+  const bsDate = bsDateLabel ? ` ${bsDateLabel}` : '';
+  const profit = result.netIncome >= 0;
+  return (
+    <>
+      <Statement
+        caption={`${isLetter}- قائمة الدخل ل${company}${period} (بالدينار)`}
+        rows={[
+          { label: 'الإيرادات', title: true },
+          ...result.revenues.map((l) => ({ label: l.name, amount: l.amount })),
+          { label: 'إجمالي الإيرادات', amount: result.totalRevenue, strong: true },
+          { label: 'المصروفات', title: true },
+          ...result.expenses.map((l) => ({ label: l.name, amount: l.amount })),
+          { label: 'إجمالي المصروفات', amount: result.totalExpense, minus: true, strong: true },
+          { label: profit ? 'صافي الربح' : 'صافي الخسارة', amount: Math.abs(result.netIncome), minus: !profit, strong: true },
+        ]}
+      />
+      <Statement
+        caption={`${eqLetter}- قائمة حقوق الملكية ل${company}${period} (بالدينار)`}
+        rows={[
+          { label: 'رأس المال في بداية المدة', amount: result.capital },
+          { label: profit ? 'يُضاف: صافي الربح' : 'يُخصم: صافي الخسارة', amount: Math.abs(result.netIncome), minus: !profit },
+          { label: 'يُخصم: المسحوبات الشخصية', amount: result.drawings, minus: true },
+          { label: 'رأس المال في نهاية المدة (صافي حقوق الملكية)', amount: result.equity, strong: true },
+        ]}
+      />
+      <div className="doc-t">
+        <Statement
+          caption={`${bsLetter}- قائمة المركز المالي — الأصول${bsDate}`}
+          rows={[
+            ...result.groups.flatMap((g) =>
+              g.lines.length === 1 && g.lines[0].name === g.title
+                ? [{ label: g.lines[0].name, amount: g.lines[0].amount }]
+                : [
+                    { label: g.title, title: true as const },
+                    ...g.lines.map((l) => ({ label: l.name, amount: l.amount })),
+                    { label: `مجموع ${g.title}`, amount: g.total, strong: true },
+                  ]
+            ),
+            { label: 'إجمالي الأصول', amount: result.totalAssets, strong: true },
+          ]}
+        />
+        <Statement
+          caption={`${bsLetter}- قائمة المركز المالي — الالتزامات وحقوق الملكية${bsDate}`}
+          rows={[
+            ...result.debts.flatMap((d) =>
+              d.lines.length === 1 && d.lines[0].name === d.title
+                ? [{ label: d.lines[0].name, amount: d.lines[0].amount }]
+                : [
+                    { label: d.title, title: true as const },
+                    ...d.lines.map((l) => ({ label: l.name, amount: l.amount })),
+                    { label: `مجموع ${d.title}`, amount: d.total, strong: true },
+                  ]
+            ),
+            { label: 'مجموع الالتزامات', amount: result.totalLiabilities, strong: true },
+            { label: 'حقوق الملكية', title: true },
+            { label: 'رأس المال في بداية المدة', amount: result.capital },
+            { label: profit ? 'صافي الربح' : 'صافي الخسارة', amount: Math.abs(result.netIncome), minus: !profit },
+            { label: 'المسحوبات الشخصية', amount: result.drawings, minus: true },
+            { label: 'صافي حقوق الملكية', amount: result.equity, strong: true },
+            { label: 'إجمالي الالتزامات وحقوق الملكية', amount: result.totalLiabilities + result.equity, strong: true },
+          ]}
+        />
+      </div>
+    </>
+  );
+}
+
+export const BOOK2 = {
+  title: 'حل أسئلة كتاب الثقافة المالية توجيهي 2009: الوحدة الثانية',
+  description:
+    'حل أسئلة الوحدة الثانية من كتاب الثقافة المالية للصف الثاني عشر: أسئلة «أقيّم تعلّمي» للدروس الأربعة واختبار نهاية الوحدة، مع القوائم وقيود الإقفال والنسب.',
+  h1: 'حل أسئلة كتاب الثقافة المالية: الوحدة الثانية',
+  answer:
+    'هنا حل أسئلة «أقيّم تعلّمي» للدروس الأربعة في الوحدة الثانية وحل اختبار نهاية الوحدة، أي الصفحات من 60 إلى 101 في كتاب الفصل الأول، مع القوائم المالية الثلاث وقيود الإقفال وحساب ملخص الدخل والنسب المالية. حل السؤال وحدك أولاً، ثم قارن.',
+  faq: [
+    {
+      q: 'ما الذي تشمله صفحة حلول الوحدة الثانية؟',
+      a: 'تشمل حلول أسئلة «أقيّم تعلّمي» لدروس القوائم المالية وإقفال الحسابات والتحليل المالي والنسب المالية، بالإضافة إلى حل أسئلة اختبار نهاية الوحدة الثانية كاملاً.',
+    },
+    {
+      q: 'لماذا ينخفض رأس المال أحياناً مع وجود صافي ربح؟',
+      a: 'لأن المسحوبات الشخصية تُطرح في قائمة حقوق الملكية؛ فإذا سحب المالك مبلغاً أكبر من صافي الربح، مثل سؤال مؤسسة العدالة، ينخفض رأس المال في نهاية المدة.',
+    },
+    {
+      q: 'هل تُقرَّب النسب المالية في الكتاب إلى منزلة واحدة أم منزلتين؟',
+      a: 'يقرّب الكتاب بعض الأمثلة لمنزلة عشرية واحدة أو عدد صحيح، بينما تعرض حاسبة الموقع منزلتين عشريتين لدقة أكبر، وذكرنا هنا النتيجتين لتتأكد من حلك.',
+    },
+  ] as QA[],
+};
+
+export function BookAnswers2View({ ctx }: { ctx: PageCtx }) {
+  const { root } = ctx;
+  const explain = (slug: string, name: string, page: string) => (
+    <p>
+      الأسئلة في {page} من الكتاب. الشرح: <a href={`${root}lessons/${slug}/`}>{name}</a>
+    </p>
+  );
+
+  const adala = build(ADALA_ROWS);
+  const amal = build(AMAL_ROWS);
+
+  const closingRevenue = UNIT2_CLOSING_TXNS[0].debit[0].amount;
+  const closingExpense = UNIT2_CLOSING_TXNS[1].credit[0].amount;
+  const closingProfit = closingRevenue - closingExpense;
+  const closingDrawings = UNIT2_CLOSING_TXNS[3].credit[0].amount;
+  const newCapital = UNIT2_CLOSING_CAPITAL + closingProfit - closingDrawings;
+
+  const ufuqTotalRev = UFUQ.revenues.reduce((s, r) => s + r.amount, 0);
+  const ufuqTotalExp = UFUQ.expenses.reduce((s, e) => s + e.amount, 0);
+  const ufuqNi = ufuqTotalRev - ufuqTotalExp;
+  const ufuqEq = UFUQ.capital + UFUQ.retainedEarnings + ufuqNi;
+
+  const petraMeta: Record<string, { law: string; sub: string; oneDec: string }> = {
+    current: { law: 'الأصول المتداولة ÷ الالتزامات المتداولة', sub: '35,300 ÷ 3,700', oneDec: '9.5 مرة' },
+    npm: { law: '(صافي الربح ÷ الإيرادات) × 100%', sub: '(15,000 ÷ 95,000) × 100%', oneDec: '15.8%' },
+    roa: { law: '(صافي الربح ÷ إجمالي الأصول) × 100%', sub: '(15,000 ÷ 53,300) × 100%', oneDec: '28.1%' },
+    roe: { law: '(صافي الربح ÷ حقوق الملكية) × 100%', sub: '(15,000 ÷ 37,600) × 100%', oneDec: '39.9%' },
+  };
+  const petraRows = computeRatios(PETRA_RATIOS)
+    .filter((r) => r.def.id in petraMeta && r.value !== undefined)
+    .map((r, i) => {
+      const m = petraMeta[r.def.id];
+      return [
+        `${i + 1}. ${r.def.name}`,
+        m.law,
+        <bdi dir="ltr" style={{ whiteSpace: 'nowrap' }}>
+          {m.sub}
+        </bdi>,
+        <strong>{show(r.value!, r.def.percent)}</strong>,
+        m.oneDec,
+        r.def.read(r.value!),
+      ];
+    });
+
+  return (
+    <Shell
+      ctx={ctx}
+      parents={[GUIDE_CRUMB]}
+      crumb="حل أسئلة الوحدة الثانية"
+      h1={BOOK2.h1}
+      answer={BOOK2.answer}
+      byline={
+        <>
+          إعداد موقع <a href={`${root}about/`}>{TEACHER_INFO.name}</a> • الثقافة المالية، الصف الثاني عشر، الفصل الأول •
+        </>
+      }
+    >
+      <p className="doc-gap">
+        نص الأسئلة هنا مختصر. افتح <Ext href={OFFICIAL.semester1}>كتاب الفصل الأول (PDF)</Ext> على رقم الصفحة لتقرأ السؤال
+        كاملاً.
+      </p>
+
+      <h2 id="financial-statements">حل أسئلة الدرس الأول: القوائم المالية (صفحة 71 و72)</h2>
+      {explain('financial-statements', 'القوائم المالية', 'صفحة 71 و72')}
+      <h3 className="doc-gap">السؤال الأول: القوائم المالية الثلاث لمؤسسة العدالة</h3>
+      <StatementSuite company="مؤسسة العدالة" periodLabel="عن المدة المنتهية بتاريخ 2024/12/31" bsDateLabel="في 2024/12/31" result={adala} />
+      <p>
+        لاحظ أن المسحوبات الشخصية ({fmt(adala.drawings)} دينار) أكبر من صافي الربح ({fmt(adala.netIncome)} دينار)، لذا
+        هبط رأس المال من {fmt(adala.capital)} إلى {fmt(adala.equity)} دينار؛ وهذا طبيعي محاسبياً عندما يسحب المالك أكثر من
+        ربح السنة. يتساوى جانبا المركز المالي عند {fmt(adala.totalAssets)} دينار.
+      </p>
+      <h3 className="doc-gap">السؤال الثاني: اختيار من متعدد</h3>
+      <Answers items={UNIT2_MCQ.l1} />
+
+      <h2 id="closing-accounts">حل أسئلة الدرس الثاني: إقفال الحسابات (صفحة 79)</h2>
+      {explain('closing-accounts', 'إقفال الحسابات', 'صفحة 79')}
+      <h3 className="doc-gap">السؤال الأول: قيود الإقفال وتحديد رأس المال الجديد</h3>
+      <Entries txns={UNIT2_CLOSING_TXNS} />
+      <LedgerPage account="ملخص الدخل" txns={UNIT2_CLOSING_TXNS} periodEnd="نهاية المدة" nextPeriod="المدة التالية" />
+      <p>
+        رأس المال الجديد:{' '}
+        <bdi dir="ltr" style={{ whiteSpace: 'nowrap' }}>
+          {`${fmt(UNIT2_CLOSING_CAPITAL)} + ${fmt(closingProfit)} − ${fmt(closingDrawings)} = ${fmt(newCapital)}`}
+        </bdi>{' '}
+        <strong>دينار</strong>. (أُقفل حساب ملخص الدخل ورصيده صفر لأن مجموع مدينه يساوي مجموع دائنه عند {fmt(closingRevenue)} دينار).
+      </p>
+      <h3 className="doc-gap">السؤال الثاني: خطوات إقفال الحسابات بالتسلسل</h3>
+      <ol>
+        <li>
+          <strong>إقفال حسابات الإيرادات:</strong> تُجعل الإيرادات مدينة وحساب ملخص الدخل دائناً (من حـ/ الإيرادات إلى حـ/
+          ملخص الدخل).
+        </li>
+        <li>
+          <strong>إقفال حسابات المصروفات:</strong> يُجعل حساب ملخص الدخل مديناً والمصروفات دائنة (من حـ/ ملخص الدخل إلى حـ/
+          المصروفات).
+        </li>
+        <li>
+          <strong>تحديد صافي الربح أو الخسارة:</strong> مقارنة مجموع الإيرادات والمصروفات في حساب ملخص الدخل؛ فإن زادت
+          الإيرادات فربح، وإن زادت المصروفات فخسارة.
+        </li>
+        <li>
+          <strong>إقفال ملخص الدخل في رأس المال:</strong> في حالة الربح من حـ/ ملخص الدخل إلى حـ/ رأس المال، وفي حالة
+          الخسارة من حـ/ رأس المال إلى حـ/ ملخص الدخل.
+        </li>
+        <li>
+          <strong>إقفال المسحوبات الشخصية (إن وُجدت):</strong> من حـ/ رأس المال إلى حـ/ المسحوبات الشخصية.
+        </li>
+      </ol>
+      <h3 className="doc-gap">السؤال الثالث: اختيار من متعدد</h3>
+      <Answers items={UNIT2_MCQ.l2} />
+
+      <h2 id="financial-analysis">حل أسئلة الدرس الثالث: التحليل المالي (صفحة 83)</h2>
+      {explain('financial-analysis', 'التحليل المالي', 'صفحة 83')}
+      <h3 className="doc-gap">السؤال الأول: تعريف التحليل المالي</h3>
+      <p>
+        عملية تقييم الأداء المالي للمؤسسة بدراسة بياناتها ومعلوماتها المالية (مثل الميزانية العمومية، وقائمة الدخل، وقائمة
+        التدفقات النقدية) وتحليل العلاقات المالية بين عناصرها المختلفة؛ لفهم مستوى الأداء وتقييم الكفاءة التشغيلية والربحية،
+        وتحديد نقاط القوة والضعف، واتخاذ قرارات اقتصادية صائبة (صفحة 80).
+      </p>
+      <h3 className="doc-gap">السؤال الثاني: تفسير عبارة «التحليل المالي يعزّز الشفافية داخل المؤسسة»</h3>
+      <p>
+        لأنه يوفّر بيانات مالية دقيقة وموثوقة تُقدّم للمُلّاك والمستثمرين والمساهمين صورة واضحة عن كيفية استخدام الأموال
+        ومستوى الأداء ونقاط القوة والضعف، مما يرفع الثقة ويدعم المساءلة (صفحة 82).
+      </p>
+      <h3 className="doc-gap">السؤال الثالث: اختيار من متعدد</h3>
+      <Answers items={UNIT2_MCQ.l3} />
+
+      <h2 id="financial-ratios">حل أسئلة الدرس الرابع: التحليل المالي والنسب (صفحة 95)</h2>
+      {explain('financial-ratios', 'النسب المالية', 'صفحة 95')}
+      <h3 className="doc-gap">السؤال الأول: المقصود بالنسب المالية</h3>
+      <p>
+        أساليب تحليلية تُستخدم في تقييم أداء المؤسسات استناداً إلى بيانات القوائم المالية؛ إذ تربط بين بنودها بعلاقات رقمية
+        توضّح الوضع المالي بدقة وتساعد على اتخاذ قرارات سليمة (صفحة 84).
+      </p>
+      <h3 className="doc-gap">السؤال الثاني: أهمية نسبة العائد على حقوق الملكية للمستثمرين</h3>
+      <p>
+        لأنها تقيس قدرة الشركة على تحقيق الأرباح مقارنة بأموال الملاك والمساهمين، فهي تمثّل العائد الذي يحصل عليه
+        المستثمرون لقاء استثماراتهم في الشركة، وكلما ارتفعت زادت جاذبية الاستثمار (صفحة 89).
+      </p>
+      <h3 className="doc-gap">السؤال الثالث: تعليل قدرة النسب المالية على كشف الوضع المالي الحقيقي</h3>
+      <p>
+        لأنها تحوّل الأرقام المجردة في القوائم إلى مؤشرات واضحة تقيس السيولة والربحية والمديونية، فتكشف نقاط القوة والضعف
+        وتتيح مقارنة الأداء زمنياً ومع شركات القطاع لاتخاذ قرارات مبنية على بيانات صحيحة (صفحة 84).
+      </p>
+      <h3 className="doc-gap">السؤال الرابع: اختيار من متعدد</h3>
+      <Answers items={UNIT2_MCQ.l4} />
+
+      <h2 id="unit-test">حل اختبار نهاية الوحدة الثانية (صفحة 96–101)</h2>
+      <h3 className="doc-gap">السؤال الأول: قائمتا الدخل والمركز المالي لمؤسسة الأفق (صفحة 96)</h3>
+      <Statement
+        caption={`أ- قائمة الدخل ل${UFUQ.company} (بالدينار)`}
+        rows={[
+          { label: 'الإيرادات', title: true },
+          ...UFUQ.revenues.map((r) => ({ label: r.name, amount: r.amount })),
+          { label: 'إجمالي الإيرادات', amount: ufuqTotalRev, strong: true },
+          { label: 'المصروفات', title: true },
+          ...UFUQ.expenses.map((e) => ({ label: e.name, amount: e.amount })),
+          { label: 'إجمالي المصروفات', amount: ufuqTotalExp, minus: true, strong: true },
+          { label: 'صافي الربح', amount: ufuqNi, strong: true },
+        ]}
+      />
+      <div className="doc-t">
+        <Statement
+          caption={`ب- قائمة المركز المالي ل${UFUQ.company} — الأصول`}
+          rows={[
+            { label: 'أصول المؤسسة', amount: UFUQ.assets },
+            { label: 'إجمالي الأصول', amount: UFUQ.assets, strong: true },
+          ]}
+        />
+        <Statement
+          caption={`ب- قائمة المركز المالي ل${UFUQ.company} — الالتزامات وحقوق الملكية`}
+          rows={[
+            { label: 'الالتزامات (غير مذكورة في السؤال)', amount: 0 },
+            { label: 'رأس المال في بداية السنة المالية', amount: UFUQ.capital },
+            { label: 'الأرباح المحتجزة', amount: UFUQ.retainedEarnings },
+            { label: 'صافي الربح', amount: ufuqNi },
+            { label: 'إجمالي حقوق الملكية', amount: ufuqEq, strong: true },
+            { label: 'إجمالي الالتزامات وحقوق الملكية', amount: ufuqEq, strong: true },
+          ]}
+        />
+      </div>
+      <p>
+        لم يذكر السؤال التزامات ولا تفاصيل للأصول، وبإضافة صافي الربح ({fmt(ufuqNi)}) إلى الأرباح المحتجزة السابقة (
+        {fmt(UFUQ.retainedEarnings)}) ورأس المال ({fmt(UFUQ.capital)}) يتساوى الطرفان عند {fmt(ufuqEq)} دينار.
+      </p>
+
+      <h3 className="doc-gap">السؤال الثاني: القوائم المالية الثلاث لمؤسسة الأمل للطباعة والنشر (صفحة 96)</h3>
+      <StatementSuite company="مؤسسة الأمل للطباعة والنشر" result={amal} />
+      <p>
+        صافي الربح {fmt(amal.netIncome)} دينار، وصافي حقوق الملكية {fmt(amal.equity)} دينار، ويتوازن المركز المالي عند{' '}
+        {fmt(amal.totalAssets)} دينار (<bdi dir="ltr">{`${fmt(amal.totalLiabilities)} + ${fmt(amal.equity)}`}</bdi>).
+      </p>
+
+      <h3 className="doc-gap">السؤال الثالث: صح أم خطأ (صفحة 97)</h3>
+      <ol>
+        {UNIT2_TRUE_FALSE.map((x) => (
+          <li key={x.q}>
+            {x.q}: <strong>{x.ok ? '✓ (صح)' : '✗ (خطأ)'}.</strong> {x.why}
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="doc-gap">السؤال الرابع: اختيار من متعدد (صفحة 97–99)</h3>
+      <Answers items={UNIT2_MCQ.test} />
+
+      <h3 className="doc-gap">السؤال الخامس: النسب المالية لمؤسسة البترا للخدمات السياحية (صفحة 100 و101)</h3>
+      <Table
+        caption="النسب المالية لمؤسسة البترا في 2023/12/31"
+        head={['المطلوب', 'القانون', 'التعويض', 'منزلتان عشريتان', 'منزلة واحدة', 'القراءة']}
+        rows={petraRows}
+        wide
+      />
+
+      <div className="doc-actions">
+        <a href={`${root}questions/unit-2/`} className="btn btn-gold">
+          أسئلة إضافية على الوحدة الثانية
+        </a>
+        <a href={`${root}tools/financial-statements/`} className="btn btn-ivory">
+          حاسبة القوائم المالية
+        </a>
+        <a href={`${root}tools/ratios/`} className="btn btn-ivory">
+          حاسبة النسب المالية
+        </a>
+      </div>
+      <Faq items={BOOK2.faq} />
+    </Shell>
   );
 }
 

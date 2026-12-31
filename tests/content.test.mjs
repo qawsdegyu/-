@@ -2,7 +2,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toMarkdown } from '../scripts/markdown.mjs';
-import { MCQ, NAJAH, NOOR, SMART, UNION } from '../src/seo/bookAnswers.ts';
+import {
+  ADALA_ROWS,
+  AMAL_ROWS,
+  MCQ,
+  NAJAH,
+  NOOR,
+  PETRA_RATIOS,
+  SMART,
+  UFUQ,
+  UNION,
+  UNIT2_CLOSING_TXNS,
+  UNIT2_MCQ,
+  UNIT2_TRUE_FALSE,
+} from '../src/seo/bookAnswers.ts';
 import { GLOSSARY } from '../src/seo/glossary.ts';
 import { LESSON_INDEX } from '../src/seo/lessonIndex.ts';
 import { LETTERS, QUESTIONS, questionsOf } from '../src/seo/questions.ts';
@@ -17,10 +30,41 @@ import { readJson } from '../automation/lib.mjs';
 
 test('حلول الكتاب: كل قيد متوازن، وكل إجابة تبدأ بحرفها', () => {
   const sum = (lines) => lines.reduce((s, l) => s + l.amount, 0);
-  for (const t of [UNION, SMART, NAJAH, NOOR].flat()) assert.equal(sum(t.debit), sum(t.credit), `${t.date} ${t.text}`);
-  for (const x of Object.values(MCQ).flat()) assert.match(x.a, /^(أ|ب|جـ|د)\) /, x.q);
-  const letters = Object.values(MCQ).map((list) => list.map((x) => x.a.replace('ـ', '')[0]).join(''));
-  assert.deepEqual(letters, ['بدبجأ', 'بدجأ', 'أبأدب', 'أجب', 'جببب', 'ددبب', 'أدججأبجد']);
+  for (const t of [UNION, SMART, NAJAH, NOOR, UNIT2_CLOSING_TXNS].flat()) {
+    assert.equal(sum(t.debit), sum(t.credit), `${t.date} ${t.text}`);
+  }
+  for (const x of [...Object.values(MCQ), ...Object.values(UNIT2_MCQ)].flat()) {
+    assert.match(x.a, /^(أ|ب|جـ|د)\) /, x.q);
+  }
+  const letters = (group) => Object.values(group).map((list) => list.map((x) => x.a.replace('ـ', '')[0]).join(''));
+  assert.deepEqual(letters(MCQ), ['بدبجأ', 'بدجأ', 'أبأدب', 'أجب', 'جببب', 'ددبب', 'أدججأبجد']);
+  assert.deepEqual(letters(UNIT2_MCQ), ['دأبأ', 'ببجأ', 'دب', 'دجب', 'دبأجبجببدجأب']);
+  assert.equal(UNIT2_TRUE_FALSE.length, 8);
+
+  const adala = build(ADALA_ROWS);
+  assert.equal(adala.balanced, true);
+  assert.equal(adala.netIncome, 40000);
+  assert.equal(adala.equity, 165000);
+  assert.equal(adala.totalAssets, 295000);
+  assert.equal(adala.totalLiabilities + adala.equity, 295000);
+
+  const amal = build(AMAL_ROWS);
+  assert.equal(amal.balanced, true);
+  assert.equal(amal.netIncome, 130000);
+  assert.equal(amal.equity, 330000);
+  assert.equal(amal.totalAssets, 480000);
+  assert.equal(amal.totalLiabilities + amal.equity, 480000);
+
+  const ufuqNi = sum(UFUQ.revenues) - sum(UFUQ.expenses);
+  assert.equal(ufuqNi, 160000);
+  assert.equal(UFUQ.assets, UFUQ.capital + UFUQ.retainedEarnings + ufuqNi);
+
+  assert.deepEqual(conflicts(PETRA_RATIOS), []);
+  const petra = Object.fromEntries(computeRatios(PETRA_RATIOS).map((r) => [r.def.id, Math.round(r.value * 100) / 100]));
+  assert.equal(petra.current, 9.54);
+  assert.equal(petra.npm, 15.79);
+  assert.equal(petra.roa, 28.14);
+  assert.equal(petra.roe, 39.89);
 });
 
 test('بنك الأسئلة: 8 أسئلة لكل درس، وأربعة خيارات مختلفة، وإجابة صحيحة', () => {
