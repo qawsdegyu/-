@@ -68,7 +68,6 @@ export function createSchema(site: string) {
     name: 'المركز الوطني لتطوير المناهج',
     alternateName: 'National Center for Curriculum Development (NCCD)',
     url: 'https://www.nccd.gov.jo',
-    address: { '@type': 'PostalAddress', addressCountry: 'JO' },
   };
 
   const person: Node = {
@@ -82,7 +81,13 @@ export function createSchema(site: string) {
     url: abs(''),
     mainEntityOfPage: { '@id': pageId('') },
     image: abs('images/teacher-portrait.jpg'),
-    contactPoint: { '@type': 'ContactPoint', contactType: 'أسئلة الطلبة والتسجيل', url: abs('contact/'), availableLanguage: ['ar', 'en'] },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'أسئلة الطلبة والتسجيل',
+      telephone: '+962-7-9616-9709',
+      url: abs('contact/'),
+      availableLanguage: ['ar', 'en'],
+    },
     knowsLanguage: ['ar', 'en'],
     knowsAbout: ['الثقافة المالية', 'المحاسبة', 'الدورة المحاسبية', 'القيد المزدوج', 'القوائم المالية', 'النسب المالية', 'التوجيهي الأردني'],
     hasCredential: {
@@ -110,6 +115,7 @@ export function createSchema(site: string) {
     logo: abs('icon-192.png'),
     image: abs('images/og-mukhtar-yassin.jpg'),
     founder: byPerson,
+    telephone: '+962-7-9616-9709',
     priceRange: '0 - 60 JOD',
     currenciesAccepted: 'JOD',
     address: {
@@ -122,6 +128,7 @@ export function createSchema(site: string) {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'استفسارات الطلبة والتسجيل في المراكز والدورات',
+      telephone: '+962-7-9616-9709',
       url: abs('contact/'),
       availableLanguage: ['ar', 'en'],
     },
