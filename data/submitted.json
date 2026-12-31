@@ -23,9 +23,9 @@
     "lessons/international-monetary-fund/": "ddc519778cf88894",
     "lessons/world-bank/": "463221502009db3e",
     "lessons/financial-sustainability/": "be7b41b28af4f29f",
-    "lessons/financial-sustainability-challenges/": "ccbeffffce3147e6",
+    "lessons/financial-sustainability-challenges/": "0d15243e7d642aa0",
     "lessons/green-economy/": "7cba7aa316404e97",
-    "lessons/generative-ai/": "bdec039c09aa6c92",
+    "lessons/generative-ai/": "465c95305d08a42b",
     "lessons/generative-ai-in-finance/": "f2e35e14f971324b",
     "lessons/ai-data-privacy/": "cd51d3761e4a570c",
     "lessons/ai-business-ethics/": "96b93123e9e371a5",
@@ -189,6 +189,11 @@
     {
       "date": "2026-12-31",
       "count": 28,
+      "status": 200
+    },
+    {
+      "date": "2026-12-31",
+      "count": 2,
       "status": 200
     }
   ]
